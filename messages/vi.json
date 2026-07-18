@@ -1,0 +1,517 @@
+{
+  "meta": {
+    "siteName": "Quant Percent",
+    "home": {
+      "title": "Quant Percent — Định lượng hóa thị trường Việt Nam",
+      "description": "Quant Percent phát triển các mô hình đầu tư có hệ thống và nền tảng phân tích thị trường dựa trên toán học, thống kê và học máy."
+    },
+    "market": {
+      "title": "Market Intelligence",
+      "description": "Dashboard công khai: trạng thái thị trường, regime, xác suất, biến động và rủi ro cho VN-Index, VN30 và VN30F1M."
+    },
+    "models": {
+      "title": "Mô hình định lượng",
+      "description": "Danh mục các mô hình nghiên cứu định lượng của Quant Percent: dự báo, regime, biến động và rủi ro."
+    },
+    "performance": {
+      "title": "Hiệu suất",
+      "description": "Báo cáo hiệu suất minh bạch: equity curve, drawdown, chỉ số rủi ro, phân biệt rõ backtest và paper trading."
+    },
+    "approach": {
+      "title": "Phương pháp khoa học",
+      "description": "Quy trình nghiên cứu của Quant Percent: dữ liệu, giả thuyết, mô hình hóa, kiểm định ngoài mẫu, mô phỏng và giám sát."
+    },
+    "about": {
+      "title": "Về chúng tôi",
+      "description": "Quant Percent là tổ chức nghiên cứu định lượng, phát triển các hệ thống đầu tư và nền tảng phân tích dành cho thị trường tài chính Việt Nam."
+    },
+    "contact": {
+      "title": "Liên hệ",
+      "description": "Liên hệ Quant Percent về hợp tác nghiên cứu, dữ liệu, công nghệ hoặc đăng ký quan tâm."
+    },
+    "legal": {
+      "title": "Thông tin pháp lý",
+      "description": "Điều khoản sử dụng và các cảnh báo quan trọng về nội dung nghiên cứu định lượng của Quant Percent."
+    },
+    "privacy": {
+      "title": "Chính sách bảo mật",
+      "description": "Cách Quant Percent thu thập, sử dụng và bảo vệ dữ liệu cá nhân của bạn."
+    },
+    "status": {
+      "title": "Trạng thái hệ thống",
+      "description": "Trạng thái vận hành của các dịch vụ dữ liệu và mô hình Quant Percent."
+    }
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "market": "Market Intelligence",
+    "models": "Mô hình",
+    "performance": "Hiệu suất",
+    "approach": "Phương pháp",
+    "about": "Về chúng tôi",
+    "contact": "Liên hệ",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "language": "Ngôn ngữ"
+  },
+  "footer": {
+    "tagline": "Định lượng hóa thị trường Việt Nam.",
+    "philosophy": "Mathematics. Data. Discipline.",
+    "nav": "Điều hướng",
+    "resources": "Tài nguyên",
+    "legalNav": "Pháp lý",
+    "systemStatus": "Trạng thái hệ thống",
+    "legal": "Thông tin pháp lý",
+    "privacy": "Chính sách bảo mật",
+    "disclaimer": "Quant Percent hiện là một tổ chức nghiên cứu định lượng. Nội dung trên website chỉ nhằm mục đích cung cấp thông tin và nghiên cứu, không cấu thành khuyến nghị đầu tư cá nhân, chào mời đầu tư hoặc cam kết về lợi nhuận.",
+    "copyright": "© {year} Quant Percent. Bảo lưu mọi quyền."
+  },
+  "common": {
+    "mockNotice": "Dữ liệu minh họa (mock) — phục vụ phát triển giao diện, không phải dữ liệu thị trường thật.",
+    "illustrative": "Minh họa",
+    "dataState": {
+      "loading": "Đang tải dữ liệu…",
+      "error": "Không tải được dữ liệu. Vui lòng thử lại.",
+      "empty": "Chưa có dữ liệu để hiển thị.",
+      "stale": "Dữ liệu chưa được cập nhật mới nhất.",
+      "partial": "Một phần dữ liệu tạm thời không khả dụng.",
+      "maintenance": "Hệ thống đang bảo trì. Vui lòng quay lại sau.",
+      "unavailable": "Mô hình tạm thời không khả dụng.",
+      "retry": "Thử lại"
+    },
+    "freshness": {
+      "dataAsOf": "Dữ liệu đến",
+      "generatedAt": "Tạo lúc",
+      "updated": "Cập nhật",
+      "delayedBy": "Trễ {minutes} phút",
+      "source": "Nguồn",
+      "modelVersion": "Phiên bản mô hình"
+    },
+    "regime": {
+      "bullish": "Dòng tiền tăng",
+      "bullish_transition": "Chuyển pha tăng",
+      "bearish": "Dòng tiền giảm",
+      "bearish_transition": "Chuyển pha giảm",
+      "sideways": "Đi ngang",
+      "turbulent": "Hỗn loạn"
+    },
+    "riskState": {
+      "low": "Thấp",
+      "moderate": "Trung bình",
+      "elevated": "Cao hơn bình thường",
+      "high": "Cao"
+    },
+    "signal": {
+      "bullish": "Bullish",
+      "neutral": "Neutral",
+      "defensive": "Defensive",
+      "high_risk": "High Risk",
+      "low_conviction": "Low Conviction"
+    },
+    "modelStatus": {
+      "active": "Đang vận hành",
+      "paper_trading": "Paper trading",
+      "experimental": "Thử nghiệm",
+      "archived": "Lưu trữ"
+    },
+    "resultType": {
+      "backtest": "Backtest",
+      "out_of_sample": "Out-of-sample",
+      "walk_forward": "Walk-forward",
+      "paper_trading": "Paper trading",
+      "live": "Live trading"
+    },
+    "horizonDays": "{count} ngày",
+    "viewDetails": "Xem chi tiết",
+    "viewAll": "Xem tất cả",
+    "learnMore": "Tìm hiểu thêm",
+    "comingSoon": "Sắp có",
+    "notAvailable": "Chưa có dữ liệu",
+    "search": "Tìm kiếm",
+    "all": "Tất cả",
+    "previous": "Trước",
+    "next": "Sau",
+    "page": "Trang {page} / {total}"
+  },
+  "glossary": {
+    "regime": "Trạng thái thống kê của thị trường (tăng, giảm, đi ngang, hỗn loạn) được phân loại bằng mô hình xác suất.",
+    "probabilityUp": "Xác suất mô hình ước lượng cho kịch bản thị trường tăng trong chân trời dự báo.",
+    "volatility": "Mức dao động của lợi suất, quy đổi theo năm. Biến động cao đồng nghĩa rủi ro ngắn hạn cao hơn.",
+    "riskState": "Đánh giá tổng hợp mức rủi ro hiện tại dựa trên biến động, drawdown và trạng thái thị trường.",
+    "forecastInterval": "Khoảng giá trị mà mô hình kỳ vọng chứa kết quả thực tế với độ tin cậy cho trước (ví dụ 95%).",
+    "drawdown": "Mức sụt giảm từ đỉnh gần nhất của đường vốn. Đo lường tổn thất tối đa đã trải qua.",
+    "var": "Value at Risk — mức lỗ ước tính không bị vượt quá với độ tin cậy cho trước trong một khoảng thời gian.",
+    "es": "Expected Shortfall — mức lỗ trung bình trong các kịch bản xấu vượt ngưỡng VaR.",
+    "sharpe": "Lợi suất vượt trội trên mỗi đơn vị rủi ro tổng thể. Cao hơn là tốt hơn.",
+    "sortino": "Tương tự Sharpe nhưng chỉ phạt biến động giảm.",
+    "calmar": "Lợi suất năm hóa chia cho drawdown tối đa.",
+    "profitFactor": "Tổng lãi chia tổng lỗ. Trên 1 nghĩa là có lãi ròng.",
+    "winRate": "Tỷ lệ giao dịch có lãi trên tổng số giao dịch.",
+    "turnover": "Mức độ luân chuyển danh mục — giao dịch càng nhiều chi phí càng lớn.",
+    "exposure": "Tỷ lệ thời gian hệ thống nắm giữ vị thế trên thị trường.",
+    "basis": "Chênh lệch giữa giá hợp đồng tương lai và chỉ số cơ sở.",
+    "coverage": "Tỷ lệ giá trị thực tế nằm trong khoảng dự báo — kiểm tra độ tin cậy của khoảng.",
+    "monteCarlo": "Mô phỏng hàng nghìn kịch bản ngẫu nhiên từ phân phối lợi suất để ước lượng phân phối kết quả.",
+    "bootstrap": "Lấy mẫu lại chuỗi lợi suất lịch sử để ước lượng khoảng tin cậy của các chỉ số.",
+    "downsideProbability": "Xác suất ước lượng cho kịch bản lợi suất âm trong chân trời đánh giá.",
+    "modelConsensus": "Mức độ đồng thuận giữa các mô hình độc lập về trạng thái thị trường hiện tại."
+  },
+  "home": {
+    "hero": {
+      "title": "Định lượng hóa thị trường Việt Nam.",
+      "description": "Quant Percent phát triển các mô hình đầu tư có hệ thống và nền tảng phân tích thị trường dựa trên toán học, thống kê và học máy.",
+      "primaryCta": "Khám phá thị trường",
+      "secondaryCta": "Xem các mô hình"
+    },
+    "pulse": {
+      "title": "Market pulse",
+      "regime": "Regime",
+      "probabilityUp": "Xác suất tăng",
+      "volatility": "Biến động",
+      "riskState": "Trạng thái rủi ro"
+    },
+    "numbers": {
+      "eyebrow": "Quant Percent by the numbers",
+      "title": "Năng lực nghiên cứu hiện tại",
+      "models": "mô hình định lượng đã được phát triển",
+      "strategies": "chiến lược đang được đánh giá",
+      "horizons": "chân trời dự báo (1–20 ngày)",
+      "validation": "Kiểm định bằng Monte Carlo và bootstrap",
+      "focus": "Tập trung vào thị trường Việt Nam"
+    },
+    "systems": {
+      "eyebrow": "Research systems",
+      "title": "Các hệ thống nghiên cứu",
+      "description": "Mỗi hệ thống giải một bài toán riêng — dự báo, nhận diện trạng thái, xếp hạng hoặc quản trị rủi ro — và chỉ công khai đầu ra đã được kiểm duyệt.",
+      "viewAllModels": "Xem tất cả mô hình"
+    },
+    "approach": {
+      "eyebrow": "Scientific approach",
+      "title": "Nghiên cứu có quy trình",
+      "description": "Mọi mô hình đi qua cùng một chuỗi kiểm chứng trước khi được công bố đầu ra.",
+      "steps": {
+        "data": { "name": "Dữ liệu", "text": "Thu thập, làm sạch và quản lý phiên bản dữ liệu." },
+        "hypothesis": { "name": "Giả thuyết", "text": "Kiểm định thống kê trước khi mô hình hóa." },
+        "modeling": { "name": "Mô hình hóa", "text": "Thống kê, học máy và mô hình chuỗi thời gian." },
+        "validation": { "name": "Kiểm định ngoài mẫu", "text": "Walk-forward và so sánh benchmark." },
+        "simulation": { "name": "Monte Carlo & bootstrap", "text": "Ước lượng bất định và rủi ro tương lai." },
+        "paper": { "name": "Paper trading", "text": "Vận hành mô phỏng trong điều kiện thực." },
+        "monitoring": { "name": "Giám sát", "text": "Theo dõi trôi dạt mô hình và chất lượng dữ liệu." }
+      },
+      "cta": "Tìm hiểu phương pháp"
+    },
+    "performance": {
+      "eyebrow": "Performance",
+      "title": "Hiệu suất đi kèm điều kiện kiểm định",
+      "description": "Kết quả luôn được gắn nhãn backtest, out-of-sample hoặc paper trading — kèm drawdown, chi phí giao dịch và giai đoạn đánh giá.",
+      "cta": "Xem hiệu suất"
+    },
+    "cta": {
+      "title": "Quan tâm đến tương lai của đầu tư định lượng tại Việt Nam?",
+      "contact": "Liên hệ Quant Percent",
+      "register": "Đăng ký quan tâm"
+    }
+  },
+  "market": {
+    "title": "Market Intelligence",
+    "description": "Đầu ra công khai của các mô hình định lượng: trạng thái thị trường, xác suất, dự báo và rủi ro. Cập nhật theo lịch dữ liệu.",
+    "tabs": {
+      "overview": "Tổng quan",
+      "vnindex": "VN-Index",
+      "vn30": "VN30",
+      "vn30f1m": "VN30F1M",
+      "stocks": "Cổ phiếu VN30",
+      "risk": "Rủi ro"
+    },
+    "overview": {
+      "marketState": "Tình trạng thị trường",
+      "modelConsensus": "Đồng thuận mô hình",
+      "systemStatus": "Trạng thái hệ thống",
+      "operational": "Hoạt động bình thường",
+      "probabilityDown": "Xác suất giảm",
+      "signal": "Trạng thái công khai"
+    },
+    "chart": {
+      "price": "Giá",
+      "volume": "Khối lượng",
+      "return": "Lợi suất",
+      "history": "Lịch sử giá",
+      "forecastTitle": "Dự báo nhiều chân trời",
+      "forecastCenter": "Dự báo trung tâm",
+      "interval": "Khoảng dự báo {level}",
+      "actual": "Giá thực tế",
+      "currentDrawdown": "Drawdown hiện tại",
+      "riskScore": "Điểm rủi ro",
+      "forecastHistory": "Lịch sử dự báo",
+      "expectedReturn": "Lợi suất kỳ vọng",
+      "viewModel": "Xem mô hình"
+    },
+    "vn30f1m": {
+      "notice": "Trang này chỉ hiển thị thông tin được phép công khai: giá thị trường, basis, biến động, regime và hiệu suất tổng hợp. Không hiển thị tín hiệu vào lệnh, vị thế hoặc tham số chiến lược.",
+      "basis": "Basis",
+      "systemState": "Trạng thái hệ thống công khai",
+      "aggregatePerformance": "Hiệu suất tổng hợp"
+    },
+    "stocks": {
+      "searchPlaceholder": "Tìm mã cổ phiếu…",
+      "columns": {
+        "ticker": "Mã",
+        "price": "Giá",
+        "change": "Thay đổi",
+        "regime": "Regime",
+        "probabilityUp": "P(tăng)",
+        "volatility": "Biến động",
+        "risk": "Rủi ro",
+        "rank": "Hạng"
+      },
+      "filterRegime": "Lọc theo regime",
+      "noResults": "Không có mã nào khớp bộ lọc."
+    },
+    "risk": {
+      "title": "Risk dashboard",
+      "currentDrawdown": "Drawdown hiện tại",
+      "rollingDrawdown": "Drawdown 60 phiên",
+      "volatility": "Biến động",
+      "var": "VaR 95% (1 ngày)",
+      "es": "Expected Shortfall 95%",
+      "downsideProbability": "Xác suất giảm",
+      "mcDistribution": "Phân phối drawdown Monte Carlo",
+      "mcDescription": "Phân phối drawdown tối đa ước lượng từ {n} kịch bản mô phỏng trong 250 phiên tới.",
+      "stress": "Kịch bản căng thẳng",
+      "stressDescription": "Thay đổi ước lượng của danh mục hệ thống trong các kịch bản thị trường bất lợi.",
+      "riskRegime": "Regime rủi ro",
+      "scenarios": {
+        "vol_shock": "Cú sốc biến động",
+        "gap_down": "Gap giảm mạnh đầu phiên",
+        "liquidity_drought": "Cạn kiệt thanh khoản",
+        "regime_flip": "Đảo pha thị trường đột ngột"
+      }
+    }
+  },
+  "models": {
+    "title": "Mô hình",
+    "description": "Danh mục hệ thống nghiên cứu của Quant Percent. Mỗi mô hình chỉ công khai đầu ra đã kiểm duyệt — không công khai đặc trưng, tham số hoặc logic giao dịch.",
+    "filters": {
+      "market": "Thị trường",
+      "category": "Loại bài toán",
+      "status": "Trạng thái"
+    },
+    "categories": {
+      "forecasting": "Dự báo",
+      "regime": "Nhận diện trạng thái",
+      "trading_system": "Hệ thống giao dịch",
+      "ranking": "Xếp hạng",
+      "volatility": "Biến động",
+      "risk": "Rủi ro"
+    },
+    "card": {
+      "market": "Thị trường",
+      "category": "Bài toán",
+      "updated": "Cập nhật",
+      "keyOutput": "Đầu ra chính"
+    },
+    "detail": {
+      "overview": "Tổng quan mô hình",
+      "problem": "Bài toán",
+      "assets": "Tài sản áp dụng",
+      "horizons": "Chân trời dự báo",
+      "version": "Phiên bản",
+      "currentOutput": "Đầu ra hiện tại",
+      "forecastChart": "Biểu đồ dự báo",
+      "historicalForecasts": "Lịch sử dự báo",
+      "historicalDescription": "So sánh dự báo tại từng thời điểm với giá trị thực tế sau đó.",
+      "forecastAt": "Thời điểm dự báo",
+      "predicted": "Dự báo",
+      "actual": "Thực tế",
+      "error": "Sai số",
+      "inInterval": "Trong khoảng",
+      "coverage": "Coverage khoảng dự báo {level}",
+      "description": "Mô tả mô hình",
+      "objective": "Mục tiêu",
+      "intuition": "Trực giác",
+      "modelType": "Loại mô hình",
+      "validation": "Quy trình kiểm định",
+      "outputs": "Loại đầu ra",
+      "limitations": "Hạn chế",
+      "disclosureNote": "Quant Percent không công khai dữ liệu đầu vào cụ thể, bộ đặc trưng, trọng số, tham số hoặc logic giao dịch của mô hình.",
+      "notFound": "Không tìm thấy mô hình."
+    }
+  },
+  "performance": {
+    "title": "Hiệu suất",
+    "description": "Mỗi báo cáo được gắn nhãn rõ loại kết quả — backtest, out-of-sample, walk-forward hoặc paper trading — và không trộn lẫn các loại trong cùng một đường vốn.",
+    "labelNote": "Kết quả mô phỏng không đảm bảo kết quả tương lai. Backtest có thể chịu ảnh hưởng của overfitting.",
+    "strategyCard": {
+      "period": "Giai đoạn",
+      "asset": "Tài sản",
+      "benchmark": "Benchmark"
+    },
+    "detail": {
+      "reportInfo": "Thông tin báo cáo",
+      "period": "Khoảng thời gian",
+      "asset": "Tài sản",
+      "timeframe": "Timeframe",
+      "benchmark": "Benchmark",
+      "fees": "Phí giao dịch",
+      "slippage": "Slippage",
+      "split": "Chia dữ liệu",
+      "status": "Trạng thái",
+      "updated": "Ngày cập nhật",
+      "modelVersion": "Phiên bản mô hình",
+      "equityCurve": "Đường vốn tích lũy",
+      "vsBenchmark": "So với benchmark",
+      "drawdown": "Drawdown",
+      "monthlyReturns": "Lợi suất theo tháng",
+      "rollingVolatility": "Biến động trượt 60 phiên",
+      "rollingSharpe": "Sharpe trượt 252 phiên",
+      "returnDistribution": "Phân phối lợi suất ngày",
+      "monteCarlo": "Mô phỏng Monte Carlo",
+      "monteCarloDescription": "Dải phân vị 5–95% từ {n} kịch bản bootstrap trên lợi suất lịch sử.",
+      "metrics": "Chỉ số",
+      "metricNames": {
+        "totalReturn": "Tổng lợi suất",
+        "annualizedReturn": "Lợi suất năm hóa",
+        "volatility": "Biến động năm hóa",
+        "sharpe": "Sharpe",
+        "sortino": "Sortino",
+        "maxDrawdown": "Drawdown tối đa",
+        "calmar": "Calmar",
+        "winRate": "Tỷ lệ thắng",
+        "profitFactor": "Profit factor",
+        "turnover": "Turnover (năm)",
+        "exposure": "Exposure",
+        "trades": "Số giao dịch",
+        "transactionCost": "Chi phí giao dịch",
+        "benchmarkReturn": "Lợi suất benchmark"
+      },
+      "notFound": "Không tìm thấy chiến lược."
+    }
+  },
+  "approach": {
+    "title": "Phương pháp khoa học",
+    "intro": "Quant Percent nghiên cứu theo một quy trình cố định: dữ liệu → giả thuyết → mô hình → kiểm định ngoài mẫu → mô phỏng → paper trading → giám sát. Không có bước nào được bỏ qua trước khi một mô hình công bố đầu ra.",
+    "sections": {
+      "data": {
+        "title": "Dữ liệu",
+        "items": ["Thu thập dữ liệu từ nguồn được cấp phép", "Kiểm tra chất lượng và tính toàn vẹn", "Điều chỉnh thời gian và lịch giao dịch", "Xử lý giá trị thiếu", "Kiểm tra outlier", "Kiểm tra data leakage", "Quản lý phiên bản dữ liệu"]
+      },
+      "hypothesis": {
+        "title": "Giả thuyết",
+        "items": ["Hình thành giả thuyết có thể kiểm chứng", "Kiểm định thống kê", "Đánh giá ý nghĩa kinh tế", "Phân biệt tương quan với quan hệ có thể khai thác"]
+      },
+      "modeling": {
+        "title": "Mô hình hóa",
+        "items": ["Mô hình thống kê", "Machine learning", "Mô hình chuỗi thời gian", "Mô hình regime", "Mô hình biến động", "Mô hình ensemble"]
+      },
+      "validation": {
+        "title": "Kiểm định",
+        "items": ["Time-series split", "Expanding window", "Rolling window", "Walk-forward", "Out-of-sample", "So sánh benchmark", "Đánh giá độ ổn định mô hình"]
+      },
+      "simulation": {
+        "title": "Mô phỏng",
+        "items": ["Monte Carlo", "Bootstrap", "Stress testing", "Phân tích độ nhạy", "Bất định tham số", "Ước lượng drawdown tương lai"]
+      },
+      "deployment": {
+        "title": "Vận hành",
+        "items": ["Paper trading", "Giám sát mô hình", "Giám sát chất lượng dữ liệu", "Phát hiện drift", "Quản lý phiên bản", "Cơ chế rollback"]
+      }
+    }
+  },
+  "about": {
+    "title": "Về chúng tôi",
+    "whatTitle": "Quant Percent là gì",
+    "whatText": "Quant Percent là tổ chức nghiên cứu định lượng, phát triển các hệ thống đầu tư và nền tảng phân tích dành cho thị trường tài chính Việt Nam. Chúng tôi xây dựng mô hình dự báo, hệ thống nhận diện trạng thái thị trường và công cụ quản trị rủi ro dựa trên toán học, thống kê và học máy.",
+    "whyTitle": "Lý do thành lập",
+    "whyText": "Thị trường Việt Nam đang phát triển nhanh nhưng phần lớn quyết định đầu tư vẫn dựa trên cảm tính và tin đồn. Quant Percent được thành lập với niềm tin rằng dữ liệu có nguồn gốc, phương pháp kiểm định trung thực và kỷ luật thống kê tạo ra lợi thế bền vững hơn bất kỳ dự đoán cảm tính nào.",
+    "focusTitle": "Thị trường tập trung",
+    "focusText": "Chúng tôi tập trung vào thị trường chứng khoán Việt Nam: chỉ số VN-Index, rổ VN30 và hợp đồng tương lai VN30F1M — nơi dữ liệu đủ sâu để nghiên cứu định lượng nghiêm túc.",
+    "philosophyTitle": "Triết lý nghiên cứu",
+    "philosophyText": "Mathematics. Data. Discipline. Mọi tuyên bố định lượng phải đi kèm dữ liệu, giai đoạn đánh giá và phương pháp kiểm định. Dự báo luôn đi kèm bất định. Hiệu suất luôn đi kèm drawdown. Mô hình luôn đi kèm giới hạn.",
+    "approachTitle": "Cách tiếp cận",
+    "approachText": "Mỗi mô hình đi qua chuỗi kiểm chứng cố định — từ kiểm tra chất lượng dữ liệu, kiểm định ngoài mẫu, mô phỏng Monte Carlo đến paper trading — trước khi bất kỳ đầu ra nào được công khai.",
+    "visionTitle": "Tầm nhìn dài hạn",
+    "visionText": "Xây dựng một tổ chức quản lý tài sản định lượng tại Việt Nam dựa trên toán học, dữ liệu, công nghệ và quản trị rủi ro có hệ thống.",
+    "developingTitle": "Các lĩnh vực đang phát triển",
+    "developingItems": ["Mô hình dự báo đa chân trời cho chỉ số và cổ phiếu", "Hệ thống giao dịch định lượng cho phái sinh", "Nền tảng phân tích và xếp hạng cổ phiếu", "Công cụ đo lường và mô phỏng rủi ro", "Hạ tầng dữ liệu và giám sát mô hình"],
+    "note": "Quant Percent hiện chưa triển khai hoạt động quản lý vốn chính thức và không huy động hoặc nhận ủy thác vốn thông qua website này."
+  },
+  "contact": {
+    "title": "Liên hệ",
+    "description": "Bạn quan tâm đến nghiên cứu định lượng, hợp tác dữ liệu, công nghệ hoặc các cơ hội trong tương lai — hãy để lại lời nhắn.",
+    "form": {
+      "name": "Họ tên",
+      "email": "Email",
+      "phone": "Số điện thoại (tùy chọn)",
+      "organization": "Tổ chức (tùy chọn)",
+      "inquiryType": "Loại yêu cầu",
+      "inquiryTypes": {
+        "investor_interest": "Quan tâm đầu tư",
+        "research_collaboration": "Hợp tác nghiên cứu",
+        "data_partnership": "Hợp tác dữ liệu",
+        "technology_partnership": "Hợp tác công nghệ",
+        "general": "Câu hỏi chung"
+      },
+      "message": "Nội dung",
+      "consent": "Tôi đồng ý với chính sách bảo mật của Quant Percent.",
+      "submit": "Gửi lời nhắn",
+      "sending": "Đang gửi…",
+      "success": "Cảm ơn bạn. Chúng tôi đã nhận được lời nhắn và sẽ phản hồi sớm.",
+      "errorGeneric": "Không gửi được lời nhắn. Vui lòng thử lại sau.",
+      "errorRateLimit": "Bạn gửi quá nhanh. Vui lòng thử lại sau ít phút.",
+      "validation": {
+        "nameRequired": "Vui lòng nhập họ tên",
+        "emailRequired": "Vui lòng nhập email",
+        "emailInvalid": "Email không hợp lệ",
+        "inquiryRequired": "Vui lòng chọn loại yêu cầu",
+        "messageRequired": "Vui lòng nhập nội dung",
+        "messageTooShort": "Nội dung tối thiểu 10 ký tự",
+        "consentRequired": "Bạn cần đồng ý chính sách bảo mật để gửi"
+      }
+    },
+    "registerNote": "Đăng ký quan tâm không phải cam kết đầu tư. Quant Percent hiện không huy động vốn; thông tin của bạn chỉ dùng để liên hệ về các cơ hội nghiên cứu và hợp tác trong tương lai."
+  },
+  "legal": {
+    "title": "Thông tin pháp lý",
+    "intro": "Vui lòng đọc kỹ các điều khoản dưới đây trước khi sử dụng nội dung trên website Quant Percent.",
+    "items": [
+      { "title": "Bản chất nội dung", "text": "Quant Percent hiện là một tổ chức nghiên cứu định lượng. Nội dung trên website chỉ nhằm mục đích cung cấp thông tin và nghiên cứu, không cấu thành khuyến nghị đầu tư cá nhân, chào mời đầu tư hoặc cam kết về lợi nhuận." },
+      { "title": "Bất định của dự báo", "text": "Mọi dự báo đều có bất định. Khoảng dự báo và xác suất là ước lượng thống kê, không phải cam kết về kết quả." },
+      { "title": "Kết quả quá khứ", "text": "Kết quả trong quá khứ, bao gồm backtest và paper trading, không đảm bảo kết quả tương lai." },
+      { "title": "Giới hạn của backtest", "text": "Backtest được xây dựng trên dữ liệu lịch sử và có thể chịu ảnh hưởng của overfitting, sai lệch lựa chọn và các giả định về khớp lệnh." },
+      { "title": "Paper trading", "text": "Paper trading là vận hành mô phỏng, khác với giao dịch thực tế về khớp lệnh, thanh khoản, chi phí và yếu tố tâm lý." },
+      { "title": "Độ trễ và điều chỉnh dữ liệu", "text": "Dữ liệu hiển thị có thể bị trễ so với thời gian thực và có thể được điều chỉnh khi nguồn dữ liệu cập nhật." },
+      { "title": "Thay đổi mô hình", "text": "Các mô hình được nghiên cứu liên tục và có thể thay đổi, tạm dừng hoặc gỡ bỏ mà không cần thông báo trước." },
+      { "title": "Trách nhiệm của người dùng", "text": "Người dùng tự chịu trách nhiệm đối với mọi quyết định đầu tư của mình. Giao dịch chứng khoán và phái sinh tiềm ẩn rủi ro mất vốn." },
+      { "title": "Không thay thế tư vấn chuyên môn", "text": "Thông tin trên website không thay thế tư vấn đầu tư, pháp lý hoặc thuế từ người có chuyên môn được cấp phép." }
+    ],
+    "reviewNote": "Nội dung pháp lý này sẽ được rà soát bởi chuyên gia pháp lý tại Việt Nam trước khi website vận hành chính thức."
+  },
+  "privacy": {
+    "title": "Chính sách bảo mật",
+    "intro": "Chính sách này mô tả cách Quant Percent thu thập, sử dụng và bảo vệ dữ liệu cá nhân của bạn khi sử dụng website.",
+    "sections": [
+      { "title": "Dữ liệu chúng tôi thu thập", "text": "Khi bạn gửi biểu mẫu liên hệ, chúng tôi thu thập họ tên, email, số điện thoại và tổ chức (nếu bạn cung cấp), loại yêu cầu và nội dung lời nhắn. Website không yêu cầu tạo tài khoản trong phiên bản hiện tại." },
+      { "title": "Mục đích sử dụng", "text": "Dữ liệu liên hệ chỉ được dùng để phản hồi yêu cầu của bạn và, nếu bạn đăng ký quan tâm, để thông báo về các cơ hội nghiên cứu và hợp tác trong tương lai. Chúng tôi không bán hoặc chia sẻ dữ liệu của bạn cho bên thứ ba vì mục đích quảng cáo." },
+      { "title": "Lưu trữ và bảo vệ", "text": "Dữ liệu được lưu trữ có kiểm soát truy cập và chỉ những người có trách nhiệm mới được xử lý. Chúng tôi áp dụng các biện pháp kỹ thuật hợp lý để chống truy cập trái phép." },
+      { "title": "Thời gian lưu", "text": "Dữ liệu liên hệ được lưu trong thời gian cần thiết để xử lý yêu cầu và tối đa 24 tháng kể từ lần liên hệ cuối, trừ khi pháp luật yêu cầu khác." },
+      { "title": "Quyền của bạn", "text": "Bạn có quyền yêu cầu truy cập, chỉnh sửa hoặc xóa dữ liệu cá nhân của mình bằng cách liên hệ qua biểu mẫu trên website." },
+      { "title": "Cookie", "text": "Website chỉ sử dụng cookie kỹ thuật cần thiết cho hoạt động (ví dụ ghi nhớ ngôn ngữ). Không sử dụng cookie quảng cáo hoặc theo dõi bên thứ ba." }
+    ]
+  },
+  "status": {
+    "title": "Trạng thái hệ thống",
+    "description": "Trạng thái vận hành của các dịch vụ dữ liệu và mô hình. Trang này phản ánh môi trường mock trong giai đoạn phát triển.",
+    "services": "Dịch vụ",
+    "dataFreshness": "Độ mới dữ liệu",
+    "modelStatus": "Trạng thái mô hình",
+    "operational": "Hoạt động",
+    "degraded": "Suy giảm",
+    "down": "Gián đoạn",
+    "lastChecked": "Kiểm tra lúc"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Trang bạn tìm không tồn tại hoặc đã được di chuyển.",
+    "backHome": "Về trang chủ"
+  }
+}

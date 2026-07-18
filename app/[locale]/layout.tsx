@@ -1,0 +1,91 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { IBM_Plex_Mono, Inter } from "next/font/google";
+import { routing } from "@/i18n/routing";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { localeAlternates, SITE_URL } from "@/lib/seo";
+import "../globals.css";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "vietnamese"],
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+});
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: t("home.title"),
+      template: `%s — ${t("siteName")}`,
+    },
+    description: t("home.description"),
+    alternates: localeAlternates(locale, "/"),
+    openGraph: {
+      siteName: t("siteName"),
+      locale: locale === "vi" ? "vi_VN" : "en_US",
+      type: "website",
+    },
+  };
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
+  return (
+    <html
+      lang={locale}
+      className={`${inter.variable} ${plexMono.variable} antialiased`}
+    >
+      <body className="flex min-h-dvh flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Quant Percent",
+              url: SITE_URL,
+              logo: `${SITE_URL}/icon.svg`,
+              description:
+                locale === "vi"
+                  ? "Tổ chức nghiên cứu định lượng cho thị trường tài chính Việt Nam."
+                  : "A quantitative research organization for Vietnam's financial markets.",
+            }),
+          }}
+        />
+        <NextIntlClientProvider>
+          <Header />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}
