@@ -9,7 +9,6 @@ const STATIC_PATHS = [
   "/market-intelligence",
   "/models",
   "/performance",
-  "/scientific-approach",
   "/about",
   "/contact",
   "/legal",

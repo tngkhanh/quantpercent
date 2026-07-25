@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import { localeAlternates } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
+  memberModelCount,
+  previewModelCount,
   publicModels,
-  type ModelCategory,
+  requiresAuth,
   type ModelStatus,
 } from "@/config/models";
 import { Link } from "@/i18n/navigation";
 import { DisclosureBanner } from "@/components/layout/disclosure-banner";
 import { ModelCard } from "@/components/models/model-card";
+import { LockedCard } from "@/components/models/locked-card";
+import { LockedBanner } from "@/components/models/locked-banner";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata({
@@ -22,14 +26,6 @@ export async function generateMetadata({
 }
 
 const MARKETS = ["VNINDEX", "VN30", "VN30F1M"] as const;
-const CATEGORIES: ModelCategory[] = [
-  "forecasting",
-  "regime",
-  "trading_system",
-  "ranking",
-  "volatility",
-  "risk",
-];
 const STATUSES: ModelStatus[] = [
   "active",
   "paper_trading",
@@ -39,7 +35,6 @@ const STATUSES: ModelStatus[] = [
 
 interface Filters {
   market?: string;
-  category?: string;
   status?: string;
 }
 
@@ -47,7 +42,6 @@ function filterHref(current: Filters, patch: Filters) {
   const next = { ...current, ...patch };
   const params = new URLSearchParams();
   if (next.market) params.set("market", next.market);
-  if (next.category) params.set("category", next.category);
   if (next.status) params.set("status", next.status);
   const qs = params.toString();
   return qs ? `/models?${qs}` : "/models";
@@ -94,7 +88,6 @@ export default async function ModelsPage({
   const models = publicModels().filter(
     (m) =>
       (!filters.market || m.markets.includes(filters.market)) &&
-      (!filters.category || m.category === filters.category) &&
       (!filters.status || m.status === filters.status)
   );
 
@@ -125,23 +118,6 @@ export default async function ModelsPage({
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="w-24 shrink-0 text-xs font-medium uppercase tracking-[0.08em] text-dim">
-              {t("filters.category")}
-            </span>
-            <Chip href={filterHref(filters, { category: undefined })} active={!filters.category}>
-              {tc("all")}
-            </Chip>
-            {CATEGORIES.map((c) => (
-              <Chip
-                key={c}
-                href={filterHref(filters, { category: c })}
-                active={filters.category === c}
-              >
-                {t(`categories.${c}`)}
-              </Chip>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="w-24 shrink-0 text-xs font-medium uppercase tracking-[0.08em] text-dim">
               {t("filters.status")}
             </span>
             <Chip href={filterHref(filters, { status: undefined })} active={!filters.status}>
@@ -159,6 +135,11 @@ export default async function ModelsPage({
           </div>
         </div>
 
+        <LockedBanner
+          preview={previewModelCount()}
+          locked={memberModelCount()}
+        />
+
         {models.length === 0 ? (
           <p className="mt-10 border border-border bg-surface p-6 text-sm text-dim">
             {tc("dataState.empty")}
@@ -166,7 +147,13 @@ export default async function ModelsPage({
         ) : (
           <div className="mt-10 grid gap-5 sm:grid-cols-2 desk:grid-cols-3">
             {models.map((m) => (
-              <ModelCard key={m.slug} model={m} />
+              <LockedCard
+                key={m.slug}
+                locked={requiresAuth(m)}
+                slug={m.slug}
+              >
+                <ModelCard model={m} />
+              </LockedCard>
             ))}
           </div>
         )}

@@ -5,13 +5,13 @@ import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { AuthNav } from "@/components/auth/auth-nav";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { key: "market", href: "/market-intelligence" },
   { key: "models", href: "/models" },
   { key: "performance", href: "/performance" },
-  { key: "approach", href: "/scientific-approach" },
   { key: "about", href: "/about" },
 ] as const;
 
@@ -60,10 +60,16 @@ export function Header() {
           })}
           <Link
             href="/contact"
-            className="border border-foreground px-4 py-2 text-[13px] font-medium transition-colors hover:bg-foreground hover:text-background"
+            className={cn(
+              "text-[13px] font-medium tracking-[0.02em] transition-colors",
+              pathname.startsWith("/contact")
+                ? "text-foreground"
+                : "text-dim hover:text-foreground"
+            )}
           >
             {t("contact")}
           </Link>
+          <AuthNav />
           <LanguageSwitcher />
         </nav>
 
@@ -102,6 +108,7 @@ export function Header() {
             >
               {t("contact")}
             </Link>
+            <AuthNav variant="mobile" onNavigate={() => setOpen(false)} />
             <div className="py-6">
               <LanguageSwitcher />
             </div>

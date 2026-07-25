@@ -1,4 +1,5 @@
-import { getStrategyMetrics } from "@/lib/mock/performance";
+import { getMetrics } from "@/lib/performance/reports";
+import { reportFreshness } from "@/lib/performance/freshness";
 import { mockErrorResponse, mockStateFrom } from "@/lib/mock/state";
 
 export async function GET(
@@ -9,7 +10,7 @@ export async function GET(
   const state = mockStateFrom(req);
   const err = mockErrorResponse(state);
   if (err) return err;
-  const metrics = getStrategyMetrics(slug, state);
+  const metrics = getMetrics(slug);
   if (!metrics) return Response.json({ error: "not_found" }, { status: 404 });
-  return Response.json(metrics);
+  return Response.json({ ...reportFreshness(slug), ...metrics });
 }

@@ -162,32 +162,64 @@ export const RiskDashboardSchema = FreshnessSchema.extend({
 });
 export type RiskDashboard = z.infer<typeof RiskDashboardSchema>;
 
+/**
+ * One trade in the equity curve. The research runs record profit per
+ * closed trade without a timestamp, so the series is indexed by trade
+ * number rather than by date.
+ */
 export const EquityPointSchema = z.object({
-  time: z.string(),
+  trade: z.number(),
   equity: z.number(),
-  benchmark: z.number(),
+  equity_pct: z.number(),
   drawdown: z.number(),
+  drawdown_pct: z.number(),
 });
 export type EquityPoint = z.infer<typeof EquityPointSchema>;
 
+export const ResultTypeSchema = z.enum([
+  "backtest",
+  "out_of_sample",
+  "walk_forward",
+  "paper_trading",
+  "live",
+]);
+
+/** One year of an anchored walk-forward run. */
+export const WalkForwardFoldSchema = z.object({
+  fold: z.number(),
+  train_from: z.number(),
+  train_to: z.number(),
+  test_year: z.number(),
+  net_points: z.number(),
+  net_pct: z.number(),
+  trades: z.number(),
+  long: z.number(),
+  short: z.number(),
+  win_rate: z.number(),
+  payoff: z.number(),
+  max_drawdown_points: z.number(),
+  partial_year: z.boolean(),
+});
+export type WalkForwardFold = z.infer<typeof WalkForwardFoldSchema>;
+
 export const PerformanceSeriesSchema = FreshnessSchema.extend({
   strategy_slug: z.string(),
-  result_type: z.enum([
-    "backtest",
-    "out_of_sample",
-    "walk_forward",
-    "paper_trading",
-    "live",
-  ]),
+  result_type: ResultTypeSchema,
+  /** False when the run only exported per-fold aggregates (no trade series). */
+  has_trade_series: z.boolean(),
   points: z.array(EquityPointSchema),
-  monthly_returns: z.array(
-    z.object({ year: z.number(), month: z.number(), value: z.number() })
-  ),
-  rolling_volatility: z.array(z.object({ time: z.string(), value: z.number() })),
-  rolling_sharpe: z.array(z.object({ time: z.string(), value: z.number() })),
   return_distribution: z.array(
     z.object({ bucket: z.number(), count: z.number() })
   ),
+  folds: z.array(WalkForwardFoldSchema).nullable(),
+  /** Share of exits by reason, in percent. */
+  exit_reasons: z
+    .array(z.object({ id: z.string(), share: z.number() }))
+    .nullable(),
+  /** Set when the curve belongs to one representative seed of many. */
+  series_note: z
+    .object({ seed: z.number(), of_seeds: z.number() })
+    .nullable(),
 });
 export type PerformanceSeries = z.infer<typeof PerformanceSeriesSchema>;
 
@@ -197,36 +229,92 @@ export const StrategyMetricsSchema = FreshnessSchema.extend({
   metrics: z.object({
     totalReturn: z.number().nullable(),
     annualizedReturn: z.number().nullable(),
-    volatility: z.number().nullable(),
+    maxDrawdown: z.number().nullable(),
+    winRate: z.number().nullable(),
+    exposure: z.number().nullable(),
+    pctMonths: z.number().nullable(),
+    wrLong: z.number().nullable(),
+    wrShort: z.number().nullable(),
+    netPoints: z.number().nullable(),
+    maxDrawdownPoints: z.number().nullable(),
+    expectancy: z.number().nullable(),
+    avgWin: z.number().nullable(),
+    avgLoss: z.number().nullable(),
+    longPnl: z.number().nullable(),
+    shortPnl: z.number().nullable(),
     sharpe: z.number().nullable(),
     sortino: z.number().nullable(),
-    maxDrawdown: z.number().nullable(),
     calmar: z.number().nullable(),
-    winRate: z.number().nullable(),
     profitFactor: z.number().nullable(),
-    turnover: z.number().nullable(),
-    exposure: z.number().nullable(),
+    payoff: z.number().nullable(),
+    ulcer: z.number().nullable(),
+    upi: z.number().nullable(),
+    equityR2: z.number().nullable(),
     trades: z.number().nullable(),
-    transactionCost: z.number().nullable(),
+    maxConsecutiveLosses: z.number().nullable(),
+    /** Benchmark series was not exported with these runs. */
     benchmarkReturn: z.number().nullable(),
   }),
+  /** 95% confidence interval over seeds, where the run produced one. */
+  confidence_intervals: z
+    .array(
+      z.object({
+        metric: z.string(),
+        mean: z.number(),
+        ci95_lo: z.number(),
+        ci95_hi: z.number(),
+      })
+    )
+    .nullable(),
 });
 export type StrategyMetrics = z.infer<typeof StrategyMetricsSchema>;
 
+/**
+ * Distribution of outcomes across initialisation seeds, plus bootstrap
+ * confidence intervals and transaction-cost sensitivity. Only produced
+ * for runs that were repeated over many seeds.
+ */
 export const SimulationSchema = FreshnessSchema.extend({
   strategy_slug: z.string(),
-  n_paths: z.number(),
-  /** Percentile bands over time: p05/p25/p50/p75/p95 of cumulative return */
-  band: z.array(
-    z.object({
-      time: z.string(),
-      p05: z.number(),
-      p25: z.number(),
-      p50: z.number(),
-      p75: z.number(),
-      p95: z.number(),
-    })
+  n_seeds: z.number(),
+  pct_positive: z.number(),
+  long_bias_seeds: z.number(),
+  short_bias_seeds: z.number(),
+  seed_distribution: z.array(
+    z.object({ bucket: z.number(), count: z.number() })
   ),
+  profit: z.object({
+    mean: z.number(),
+    median: z.number(),
+    std: z.number(),
+    min: z.number(),
+    max: z.number(),
+  }),
+  bootstrap: z.object({
+    n: z.number(),
+    final_median: z.number(),
+    final_mean: z.number(),
+    var5: z.number(),
+    payoff_mean: z.number(),
+    payoff_ci90: z.array(z.number()),
+    prob_payoff_gt1: z.number(),
+  }),
+  cost_stress: z.object({
+    fee_tax_points: z.number(),
+    slippage_points: z.number(),
+    scenarios: z.array(
+      z.object({
+        cost_points: z.number(),
+        profit_mean: z.number(),
+        profit_min: z.number(),
+        ci95: z.array(z.number()),
+        pct_positive: z.number(),
+        payoff_mean: z.number(),
+        win_rate: z.number(),
+        max_drawdown_points: z.number(),
+      })
+    ),
+  }),
 });
 export type Simulation = z.infer<typeof SimulationSchema>;
 

@@ -13,30 +13,16 @@ import { CHART, EChart } from "@/components/charts/echart";
 import { DataState } from "@/components/states/data-state";
 import { DataFreshnessLabel } from "@/components/states/data-freshness-label";
 import { InfoTip } from "@/components/info-tip";
-import { fmtNumber, fmtPercent } from "@/lib/format";
+import { METRIC_FORMAT, METRIC_ORDER } from "@/lib/performance/metrics";
+import { fmtNumber, fmtPercent, fmtSignedPercent } from "@/lib/format";
 import { useIsMobile } from "@/lib/use-is-mobile";
-
-const AXIS = {
-  category: (data: string[], dim = CHART.dim) => ({
-    type: "category" as const,
-    data,
-    axisLine: { lineStyle: { color: CHART.border } },
-    axisLabel: { color: dim },
-    axisTick: { show: false },
-  }),
-  value: (formatter?: (v: number) => string) => ({
-    type: "value" as const,
-    scale: true,
-    splitLine: { lineStyle: { color: CHART.surface } },
-    axisLabel: { color: CHART.dim, ...(formatter ? { formatter } : {}) },
-  }),
-};
+import { cn } from "@/lib/utils";
 
 function Panel({
   title,
   tip,
-  children,
   note,
+  children,
 }: {
   title: string;
   tip?: string;
@@ -48,13 +34,13 @@ function Panel({
       <h3 className="flex items-center gap-2 text-sm font-medium">
         {title} {tip && <InfoTip text={tip} />}
       </h3>
-      {note && <p className="mt-1 text-xs text-dim">{note}</p>}
+      {note && <p className="mt-1 text-xs leading-relaxed text-dim">{note}</p>}
       {children}
     </div>
   );
 }
 
-/** All §10.3 charts + §10.4 metrics for one strategy. */
+/** Real research output — no generated series anywhere on this page. */
 export function StrategyCharts({ slug }: { slug: string }) {
   const t = useTranslations("performance.detail");
   const g = useTranslations("glossary");
@@ -67,44 +53,71 @@ export function StrategyCharts({ slug }: { slug: string }) {
   const metrics = useApi<StrategyMetrics>(`/api/v1/strategies/${slug}/metrics`);
   const sim = useApi<Simulation>(`/api/v1/strategies/${slug}/simulations`);
 
-  const pct = (v: number) => fmtPercent(v, locale, 0);
+  const points = useMemo(() => series.data?.points ?? [], [series.data]);
+  const folds = series.data?.folds ?? null;
+  const exitReasons = series.data?.exit_reasons ?? null;
 
-  const points = useMemo(() => {
-    const all = series.data?.points ?? [];
-    const step = Math.max(1, Math.floor(all.length / (isMobile ? 150 : 450)));
-    return all.filter((_, i) => i % step === 0 || i === all.length - 1);
-  }, [series.data, isMobile]);
+  const tradeAxis = useMemo(
+    () => points.map((p) => String(p.trade)),
+    [points]
+  );
 
-  const equityOption = useMemo<EChartsCoreOption>(() => {
-    return {
-      legend: { show: true },
-      xAxis: AXIS.category(points.map((p) => p.time)),
-      yAxis: AXIS.value((v: number) => fmtNumber(v, locale)),
+  const equityOption = useMemo<EChartsCoreOption>(
+    () => ({
+      xAxis: {
+        type: "category",
+        data: tradeAxis,
+        name: t("tradeAxis"),
+        nameLocation: "middle",
+        nameGap: 26,
+        nameTextStyle: { color: CHART.dim, fontSize: 10 },
+        axisLine: { lineStyle: { color: CHART.border } },
+        axisLabel: { color: CHART.dim, interval: isMobile ? 29 : 19 },
+        axisTick: { show: false },
+      },
+      yAxis: {
+        type: "value",
+        axisLabel: {
+          color: CHART.dim,
+          formatter: (v: number) => fmtPercent(v, locale, 0),
+        },
+        splitLine: { lineStyle: { color: CHART.surface } },
+      },
+      tooltip: {
+        trigger: "axis",
+        valueFormatter: (v: unknown) => fmtPercent(Number(v), locale),
+      },
       series: [
         {
           name: t("equityCurve"),
           type: "line",
-          data: points.map((p) => p.equity),
+          data: points.map((p) => p.equity_pct),
           showSymbol: false,
           lineStyle: { color: CHART.ink, width: 1.5 },
           itemStyle: { color: CHART.ink },
         },
-        {
-          name: t("benchmark"),
-          type: "line",
-          data: points.map((p) => p.benchmark),
-          showSymbol: false,
-          lineStyle: { color: CHART.faint, width: 1.2, type: "dashed" },
-          itemStyle: { color: CHART.faint },
-        },
       ],
-    };
-  }, [points, t, locale]);
+    }),
+    [points, tradeAxis, t, locale, isMobile]
+  );
 
   const drawdownOption = useMemo<EChartsCoreOption>(
     () => ({
-      xAxis: AXIS.category(points.map((p) => p.time)),
-      yAxis: AXIS.value(pct),
+      xAxis: {
+        type: "category",
+        data: tradeAxis,
+        axisLine: { lineStyle: { color: CHART.border } },
+        axisLabel: { color: CHART.dim, interval: isMobile ? 29 : 19 },
+        axisTick: { show: false },
+      },
+      yAxis: {
+        type: "value",
+        axisLabel: {
+          color: CHART.dim,
+          formatter: (v: number) => fmtPercent(v, locale, 0),
+        },
+        splitLine: { lineStyle: { color: CHART.surface } },
+      },
       tooltip: {
         trigger: "axis",
         valueFormatter: (v: unknown) => fmtPercent(Number(v), locale),
@@ -113,7 +126,7 @@ export function StrategyCharts({ slug }: { slug: string }) {
         {
           name: t("drawdown"),
           type: "line",
-          data: points.map((p) => p.drawdown),
+          data: points.map((p) => p.drawdown_pct),
           showSymbol: false,
           lineStyle: { color: CHART.negative, width: 1.2 },
           itemStyle: { color: CHART.negative },
@@ -121,100 +134,28 @@ export function StrategyCharts({ slug }: { slug: string }) {
         },
       ],
     }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [points, t, locale]
+    [points, tradeAxis, t, locale, isMobile]
   );
-
-  const monthlyOption = useMemo<EChartsCoreOption>(() => {
-    const monthly = series.data?.monthly_returns ?? [];
-    const years = [...new Set(monthly.map((m) => m.year))].sort();
-    const months = Array.from({ length: 12 }, (_, i) => i + 1);
-    const maxAbs = Math.max(0.01, ...monthly.map((m) => Math.abs(m.value)));
-    return {
-      grid: { left: 8, right: 8, top: 8, bottom: 40, containLabel: true },
-      tooltip: {
-        position: "top",
-        formatter: (p: { data: [number, number, number] }) =>
-          `${years[p.data[1]]}-${String(months[p.data[0]]).padStart(2, "0")}: ${fmtPercent(p.data[2], locale)}`,
-      },
-      xAxis: AXIS.category(months.map((m) => String(m))),
-      yAxis: {
-        type: "category" as const,
-        data: years.map(String),
-        axisLine: { lineStyle: { color: CHART.border } },
-        axisLabel: { color: CHART.dim },
-        axisTick: { show: false },
-      },
-      visualMap: {
-        min: -maxAbs,
-        max: maxAbs,
-        calculable: false,
-        orient: "horizontal",
-        left: "center",
-        bottom: 0,
-        itemHeight: 80,
-        textStyle: { color: CHART.dim, fontFamily: CHART.mono, fontSize: 10 },
-        inRange: { color: ["#b3362c", "#f4f4f2", "#1f7a4d"] },
-        formatter: (v: number) => fmtPercent(Number(v), locale, 0),
-      },
-      series: [
-        {
-          type: "heatmap",
-          data: monthly.map((m) => [
-            months.indexOf(m.month),
-            years.indexOf(m.year),
-            m.value,
-          ]),
-          itemStyle: { borderColor: "#ffffff", borderWidth: 1 },
-          label: {
-            show: !isMobile,
-            fontSize: 9,
-            fontFamily: CHART.mono,
-            color: CHART.ink,
-            formatter: (p: { data: [number, number, number] }) =>
-              fmtPercent(p.data[2], locale, 0),
-          },
-        },
-      ],
-    };
-  }, [series.data, locale, isMobile]);
-
-  const rollingOption = useMemo<EChartsCoreOption>(() => {
-    const vol = series.data?.rolling_volatility ?? [];
-    const sharpe = series.data?.rolling_sharpe ?? [];
-    return {
-      legend: { show: true },
-      xAxis: AXIS.category(vol.map((p) => p.time)),
-      yAxis: [AXIS.value(pct), AXIS.value()],
-      series: [
-        {
-          name: t("rollingVolatility"),
-          type: "line",
-          data: vol.map((p) => p.value),
-          showSymbol: false,
-          yAxisIndex: 0,
-          lineStyle: { color: CHART.ink, width: 1.2 },
-          itemStyle: { color: CHART.ink },
-        },
-        {
-          name: t("rollingSharpe"),
-          type: "line",
-          data: sharpe.map((p) => p.value),
-          showSymbol: false,
-          yAxisIndex: 1,
-          lineStyle: { color: CHART.faint, width: 1.2, type: "dashed" },
-          itemStyle: { color: CHART.faint },
-        },
-      ],
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [series.data, t, locale]);
 
   const distributionOption = useMemo<EChartsCoreOption>(() => {
     const dist = series.data?.return_distribution ?? [];
     return {
-      xAxis: AXIS.category(dist.map((d) => `${d.bucket}%`)),
-      yAxis: AXIS.value(),
+      xAxis: {
+        type: "category",
+        data: dist.map((d) => fmtNumber(d.bucket, locale)),
+        name: t("pointsAxis"),
+        nameLocation: "middle",
+        nameGap: 26,
+        nameTextStyle: { color: CHART.dim, fontSize: 10 },
+        axisLine: { lineStyle: { color: CHART.border } },
+        axisLabel: { color: CHART.dim },
+        axisTick: { show: false },
+      },
+      yAxis: {
+        type: "value",
+        axisLabel: { color: CHART.dim },
+        splitLine: { lineStyle: { color: CHART.surface } },
+      },
       series: [
         {
           name: t("returnDistribution"),
@@ -225,191 +166,497 @@ export function StrategyCharts({ slug }: { slug: string }) {
         },
       ],
     };
-  }, [series.data, t]);
+  }, [series.data, locale, t]);
 
-  const mcOption = useMemo<EChartsCoreOption>(() => {
-    const band = sim.data?.band ?? [];
-    const base = band.map((b) => b.p05);
-    const seg = (hi: number[], lo: number[]) => hi.map((v, i) => v - lo[i]);
-    const p25 = band.map((b) => b.p25);
-    const p75 = band.map((b) => b.p75);
-    const p95 = band.map((b) => b.p95);
-    return {
-      xAxis: AXIS.category(band.map((b) => b.time)),
-      yAxis: AXIS.value(pct),
+  const foldOption = useMemo<EChartsCoreOption>(
+    () => ({
+      xAxis: {
+        type: "category",
+        data: (folds ?? []).map((f) => String(f.test_year)),
+        axisLine: { lineStyle: { color: CHART.border } },
+        axisLabel: { color: CHART.dim },
+        axisTick: { show: false },
+      },
+      yAxis: {
+        type: "value",
+        axisLabel: {
+          color: CHART.dim,
+          formatter: (v: number) => fmtPercent(v, locale, 0),
+        },
+        splitLine: { lineStyle: { color: CHART.surface } },
+      },
       tooltip: {
         trigger: "axis",
-        formatter: (params: { dataIndex: number }[]) => {
-          const i = params[0]?.dataIndex ?? 0;
-          const b = band[i];
-          if (!b) return "";
-          return [
-            b.time,
-            `p95: ${fmtPercent(b.p95, locale)}`,
-            `p75: ${fmtPercent(b.p75, locale)}`,
-            `p50: ${fmtPercent(b.p50, locale)}`,
-            `p25: ${fmtPercent(b.p25, locale)}`,
-            `p05: ${fmtPercent(b.p05, locale)}`,
-          ].join("<br/>");
-        },
+        valueFormatter: (v: unknown) => fmtSignedPercent(Number(v), locale, 1),
       },
       series: [
         {
-          name: "_base",
-          type: "line",
-          data: base,
-          stack: "mc",
-          showSymbol: false,
-          lineStyle: { opacity: 0 },
-          itemStyle: { opacity: 0 },
+          name: t("foldNet"),
+          type: "bar",
+          data: (folds ?? []).map((f) => ({
+            value: f.net_pct,
+            itemStyle: {
+              color: f.net_pct >= 0 ? CHART.ink : CHART.negative,
+            },
+          })),
+          barWidth: "45%",
         },
+      ],
+    }),
+    [folds, locale, t]
+  );
+
+  const seedOption = useMemo<EChartsCoreOption>(() => {
+    const dist = sim.data?.seed_distribution ?? [];
+    return {
+      xAxis: {
+        type: "category",
+        data: dist.map((d) => fmtNumber(d.bucket, locale)),
+        name: t("pointsAxis"),
+        nameLocation: "middle",
+        nameGap: 26,
+        nameTextStyle: { color: CHART.dim, fontSize: 10 },
+        axisLine: { lineStyle: { color: CHART.border } },
+        axisLabel: { color: CHART.dim },
+        axisTick: { show: false },
+      },
+      yAxis: {
+        type: "value",
+        axisLabel: { color: CHART.dim },
+        splitLine: { lineStyle: { color: CHART.surface } },
+      },
+      tooltip: { trigger: "axis" },
+      series: [
         {
-          name: "p05–p25",
-          type: "line",
-          data: seg(p25, base),
-          stack: "mc",
-          showSymbol: false,
-          lineStyle: { opacity: 0 },
-          areaStyle: { color: CHART.lightgray, opacity: 0.35 },
-          itemStyle: { color: CHART.lightgray },
+          name: t("seedDistribution"),
+          type: "bar",
+          data: dist.map((d) => d.count),
+          barWidth: "70%",
+          itemStyle: { color: CHART.ink },
         },
+      ],
+    };
+  }, [sim.data, locale, t]);
+
+  const costOption = useMemo<EChartsCoreOption>(() => {
+    const scenarios = sim.data?.cost_stress.scenarios ?? [];
+    return {
+      xAxis: {
+        type: "category",
+        data: scenarios.map((s) => fmtNumber(s.cost_points, locale)),
+        name: t("costAxis"),
+        nameLocation: "middle",
+        nameGap: 26,
+        nameTextStyle: { color: CHART.dim, fontSize: 10 },
+        axisLine: { lineStyle: { color: CHART.border } },
+        axisLabel: { color: CHART.dim },
+        axisTick: { show: false },
+      },
+      yAxis: {
+        type: "value",
+        scale: true,
+        axisLabel: { color: CHART.dim },
+        splitLine: { lineStyle: { color: CHART.surface } },
+      },
+      tooltip: { trigger: "axis" },
+      series: [
         {
-          name: "p25–p75",
+          name: t("costStress"),
           type: "line",
-          data: seg(p75, p25),
-          stack: "mc",
-          showSymbol: false,
-          lineStyle: { opacity: 0 },
-          areaStyle: { color: CHART.faint, opacity: 0.4 },
-          itemStyle: { color: CHART.faint },
-        },
-        {
-          name: "p75–p95",
-          type: "line",
-          data: seg(p95, p75),
-          stack: "mc",
-          showSymbol: false,
-          lineStyle: { opacity: 0 },
-          areaStyle: { color: CHART.lightgray, opacity: 0.35 },
-          itemStyle: { color: CHART.lightgray },
-        },
-        {
-          name: "p50",
-          type: "line",
-          data: sim.data?.band.map((b) => b.p50) ?? [],
-          showSymbol: false,
+          data: scenarios.map((s) => s.profit_mean),
+          symbolSize: 6,
           lineStyle: { color: CHART.ink, width: 1.5 },
           itemStyle: { color: CHART.ink },
         },
       ],
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sim.data, locale]);
+  }, [sim.data, locale, t]);
 
   const m = metrics.data?.metrics;
-  const metricTips: Partial<Record<string, string>> = {
+  const cis = metrics.data?.confidence_intervals ?? null;
+
+  const metricTips: Record<string, string> = {
     sharpe: g("sharpe"),
     sortino: g("sortino"),
     maxDrawdown: g("drawdown"),
+    maxDrawdownPoints: g("drawdown"),
     calmar: g("calmar"),
     winRate: g("winRate"),
     profitFactor: g("profitFactor"),
-    turnover: g("turnover"),
     exposure: g("exposure"),
   };
-  const percentKeys = new Set([
-    "totalReturn",
-    "annualizedReturn",
-    "volatility",
-    "maxDrawdown",
-    "winRate",
-    "exposure",
-    "transactionCost",
-    "benchmarkReturn",
-  ]);
+
+  const formatMetric = (key: string, value: number) => {
+    switch (METRIC_FORMAT[key]) {
+      case "percent":
+        return fmtPercent(value, locale);
+      case "points":
+        return `${fmtNumber(value, locale)} ${t("pointsUnit")}`;
+      case "count":
+        return fmtNumber(value, locale, { maximumFractionDigits: 1 });
+      default:
+        return fmtNumber(value, locale);
+    }
+  };
 
   return (
     <DataState
-      loading={series.isLoading}
-      error={series.error}
-      onRetry={() => series.mutate()}
-      empty={series.data && series.data.points.length === 0}
-      freshness={series.data}
+      loading={series.isLoading || metrics.isLoading}
+      error={series.error || metrics.error}
+      onRetry={() => {
+        series.mutate();
+        metrics.mutate();
+      }}
       skeletonRows={10}
     >
       {series.data && (
         <div className="space-y-6">
-          {/* Metrics (§10.4) — only valid values, missing stays missing */}
+          {/* Metrics — only values the run actually produced (§10.4) */}
           {m && (
             <div className="grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3 desk:grid-cols-5">
-              {(Object.keys(m) as (keyof typeof m)[])
-                .filter((k) => m[k] !== null)
-                .map((k) => (
-                  <div key={k} className="bg-background p-4">
-                    <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.06em] text-dim">
-                      {t(`metricNames.${k}`)}
-                      {metricTips[k] && <InfoTip text={metricTips[k]} />}
-                    </p>
-                    <p className="figure mt-1.5 text-lg font-medium">
-                      {percentKeys.has(k)
-                        ? fmtPercent(m[k] as number, locale)
-                        : fmtNumber(m[k] as number, locale)}
-                    </p>
-                  </div>
-                ))}
+              {METRIC_ORDER.filter(
+                (k) => m[k as keyof typeof m] !== null
+              ).map((k) => (
+                <div key={k} className="bg-background p-4">
+                  <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.06em] text-dim">
+                    {t(`metricNames.${k}`)}
+                    {metricTips[k] && <InfoTip text={metricTips[k]} />}
+                  </p>
+                  <p className="figure mt-1.5 text-lg font-medium">
+                    {formatMetric(k, m[k as keyof typeof m] as number)}
+                  </p>
+                </div>
+              ))}
             </div>
           )}
 
-          <Panel title={t("equityCurve")}>
-            <EChart option={equityOption} ariaLabel={t("equityCurve")} className="mt-3 h-80" />
-          </Panel>
-
-          <Panel title={t("drawdown")} tip={g("drawdown")}>
-            <EChart option={drawdownOption} ariaLabel={t("drawdown")} className="mt-3 h-52" />
-          </Panel>
-
-          <div className="grid gap-6 desk:grid-cols-2">
-            <Panel title={t("monthlyReturns")}>
-              <EChart option={monthlyOption} ariaLabel={t("monthlyReturns")} className="mt-3 h-72" />
-            </Panel>
-            <Panel title={t("returnDistribution")}>
+          {/* Walk-forward: per-fold results, never blended into one curve */}
+          {folds && folds.length > 0 && (
+            <Panel title={t("foldTitle")} note={t("foldNote")}>
               <EChart
-                option={distributionOption}
-                ariaLabel={t("returnDistribution")}
-                className="mt-3 h-72"
+                option={foldOption}
+                ariaLabel={t("foldTitle")}
+                className="mt-3 h-56"
               />
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[640px] text-[13px]">
+                  <thead>
+                    <tr className="border-b border-border bg-surface text-left">
+                      <th scope="col" className="px-3 py-2.5 font-medium text-dim">
+                        {t("foldTrain")}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 font-medium text-dim">
+                        {t("foldTest")}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-right font-medium text-dim">
+                        {t("metricNames.totalReturn")}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-right font-medium text-dim">
+                        {t("metricNames.trades")}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-right font-medium text-dim">
+                        {t("metricNames.winRate")}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-right font-medium text-dim">
+                        {t("metricNames.maxDrawdownPoints")}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {folds.map((f) => (
+                      <tr key={f.fold} className="border-b border-border last:border-0">
+                        <td className="figure px-3 py-2.5">
+                          {f.train_from}–{f.train_to}
+                        </td>
+                        <td className="figure px-3 py-2.5">
+                          {f.test_year}
+                          {f.partial_year && (
+                            <span className="ml-2 border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-[0.06em] text-dim">
+                              {t("partialYear")}
+                            </span>
+                          )}
+                        </td>
+                        <td
+                          className={cn(
+                            "figure px-3 py-2.5 text-right",
+                            f.net_pct < 0 && "text-negative"
+                          )}
+                        >
+                          {fmtSignedPercent(f.net_pct, locale, 1)}
+                        </td>
+                        <td className="figure px-3 py-2.5 text-right">{f.trades}</td>
+                        <td className="figure px-3 py-2.5 text-right">
+                          {fmtPercent(f.win_rate / 100, locale)}
+                        </td>
+                        <td className="figure px-3 py-2.5 text-right">
+                          {fmtNumber(f.max_drawdown_points, locale)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </Panel>
-          </div>
+          )}
 
-          <Panel title={`${t("rollingVolatility")} · ${t("rollingSharpe")}`}>
-            <EChart
-              option={rollingOption}
-              ariaLabel={`${t("rollingVolatility")} / ${t("rollingSharpe")}`}
-              className="mt-3 h-64"
-            />
-          </Panel>
-
-          <DataState
-            loading={sim.isLoading}
-            error={sim.error}
-            onRetry={() => sim.mutate()}
-            empty={sim.data && sim.data.band.length === 0}
-            skeletonRows={5}
-          >
-            {sim.data && (
+          {/* Trade-indexed equity and drawdown */}
+          {series.data.has_trade_series && points.length > 0 && (
+            <>
               <Panel
-                title={t("monteCarlo")}
-                tip={g("monteCarlo")}
-                note={t("monteCarloDescription", {
-                  n: fmtNumber(sim.data.n_paths, locale),
+                title={t("equityCurve")}
+                note={
+                  series.data.series_note
+                    ? t("seriesNote", {
+                        seed: series.data.series_note.seed,
+                        total: series.data.series_note.of_seeds,
+                      })
+                    : t("tradeIndexNote")
+                }
+              >
+                <EChart
+                  option={equityOption}
+                  ariaLabel={t("equityCurve")}
+                  className="mt-3 h-80"
+                />
+              </Panel>
+
+              <Panel title={t("drawdown")} tip={g("drawdown")}>
+                <EChart
+                  option={drawdownOption}
+                  ariaLabel={t("drawdown")}
+                  className="mt-3 h-52"
+                />
+              </Panel>
+
+              <Panel title={t("returnDistribution")}>
+                <EChart
+                  option={distributionOption}
+                  ariaLabel={t("returnDistribution")}
+                  className="mt-3 h-64"
+                />
+              </Panel>
+            </>
+          )}
+
+          {/* Validation run: real exit-reason breakdown */}
+          {exitReasons && exitReasons.length > 0 && (
+            <Panel title={t("exitReasonsTitle")} note={t("exitReasonsNote")}>
+              <ul className="mt-4 space-y-2.5">
+                {exitReasons.map((r) => (
+                  <li
+                    key={r.id}
+                    className="grid grid-cols-[1fr_auto] items-center gap-4 desk:grid-cols-[220px_1fr_auto]"
+                  >
+                    <span className="text-[13px]">
+                      {t(`exitReasons.${r.id}`)}
+                    </span>
+                    <span aria-hidden="true" className="hidden h-2 bg-surface desk:block">
+                      <span
+                        className="block h-full bg-ink"
+                        style={{ width: `${r.share}%` }}
+                      />
+                    </span>
+                    <span className="figure text-[13px]">
+                      {fmtPercent(r.share / 100, locale)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+
+          {/* Multi-seed run: seed distribution, bootstrap, cost sensitivity */}
+          {sim.data && (
+            <>
+              <Panel
+                title={t("seedDistribution")}
+                note={t("seedDistributionNote", {
+                  seeds: sim.data.n_seeds,
+                  positive: fmtPercent(sim.data.pct_positive / 100, locale, 0),
+                  long: sim.data.long_bias_seeds,
+                  short: sim.data.short_bias_seeds,
                 })}
               >
-                <EChart option={mcOption} ariaLabel={t("monteCarlo")} className="mt-3 h-72" />
+                <EChart
+                  option={seedOption}
+                  ariaLabel={t("seedDistribution")}
+                  className="mt-3 h-64"
+                />
+                <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-border pt-4 desk:grid-cols-4">
+                  {[
+                    { k: "profitMean", v: sim.data.profit.mean },
+                    { k: "profitMedian", v: sim.data.profit.median },
+                    { k: "profitMin", v: sim.data.profit.min },
+                    { k: "profitMax", v: sim.data.profit.max },
+                  ].map((row) => (
+                    <div key={row.k}>
+                      <dt className="text-[11px] uppercase tracking-[0.06em] text-dim">
+                        {t(`seedStats.${row.k}`)}
+                      </dt>
+                      <dd className="figure mt-1 text-lg">
+                        {fmtNumber(row.v, locale)} {t("pointsUnit")}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </Panel>
-            )}
-          </DataState>
 
-          <DataFreshnessLabel freshness={series.data} />
+              <Panel
+                title={t("bootstrapTitle")}
+                tip={g("bootstrap")}
+                note={t("bootstrapNote", {
+                  n: fmtNumber(sim.data.bootstrap.n, locale),
+                })}
+              >
+                <dl className="mt-4 grid grid-cols-2 gap-4 desk:grid-cols-4">
+                  <div>
+                    <dt className="text-[11px] uppercase tracking-[0.06em] text-dim">
+                      {t("bootstrapMedian")}
+                    </dt>
+                    <dd className="figure mt-1 text-lg">
+                      {fmtNumber(sim.data.bootstrap.final_median, locale)}{" "}
+                      {t("pointsUnit")}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] uppercase tracking-[0.06em] text-dim">
+                      {t("bootstrapVar")}
+                    </dt>
+                    <dd className="figure mt-1 text-lg">
+                      {fmtNumber(sim.data.bootstrap.var5, locale)}{" "}
+                      {t("pointsUnit")}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] uppercase tracking-[0.06em] text-dim">
+                      {t("bootstrapPayoff")}
+                    </dt>
+                    <dd className="figure mt-1 text-lg">
+                      {fmtNumber(sim.data.bootstrap.payoff_mean, locale)}{" "}
+                      <span className="text-xs text-dim">
+                        ({fmtNumber(sim.data.bootstrap.payoff_ci90[0], locale)}–
+                        {fmtNumber(sim.data.bootstrap.payoff_ci90[1], locale)})
+                      </span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] uppercase tracking-[0.06em] text-dim">
+                      {t("bootstrapProb")}
+                    </dt>
+                    <dd className="figure mt-1 text-lg">
+                      {fmtPercent(sim.data.bootstrap.prob_payoff_gt1, locale, 0)}
+                    </dd>
+                  </div>
+                </dl>
+              </Panel>
+
+              <Panel
+                title={t("costStress")}
+                note={t("costStressNote", {
+                  fee: fmtNumber(sim.data.cost_stress.fee_tax_points, locale),
+                  slippage: fmtNumber(
+                    sim.data.cost_stress.slippage_points,
+                    locale
+                  ),
+                })}
+              >
+                <EChart
+                  option={costOption}
+                  ariaLabel={t("costStress")}
+                  className="mt-3 h-56"
+                />
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full min-w-[560px] text-[13px]">
+                    <thead>
+                      <tr className="border-b border-border bg-surface text-left">
+                        <th scope="col" className="px-3 py-2.5 font-medium text-dim">
+                          {t("costPerTrade")}
+                        </th>
+                        <th scope="col" className="px-3 py-2.5 text-right font-medium text-dim">
+                          {t("seedStats.profitMean")}
+                        </th>
+                        <th scope="col" className="px-3 py-2.5 text-right font-medium text-dim">
+                          {t("ci95")}
+                        </th>
+                        <th scope="col" className="px-3 py-2.5 text-right font-medium text-dim">
+                          {t("metricNames.payoff")}
+                        </th>
+                        <th scope="col" className="px-3 py-2.5 text-right font-medium text-dim">
+                          {t("pctPositive")}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sim.data.cost_stress.scenarios.map((s) => (
+                        <tr
+                          key={s.cost_points}
+                          className="border-b border-border last:border-0"
+                        >
+                          <td className="figure px-3 py-2.5">
+                            {fmtNumber(s.cost_points, locale)} {t("pointsUnit")}
+                          </td>
+                          <td className="figure px-3 py-2.5 text-right">
+                            {fmtNumber(s.profit_mean, locale)}
+                          </td>
+                          <td className="figure px-3 py-2.5 text-right text-dim">
+                            {fmtNumber(s.ci95[0], locale)}–
+                            {fmtNumber(s.ci95[1], locale)}
+                          </td>
+                          <td className="figure px-3 py-2.5 text-right">
+                            {fmtNumber(s.payoff_mean, locale)}
+                          </td>
+                          <td className="figure px-3 py-2.5 text-right">
+                            {fmtPercent(s.pct_positive / 100, locale, 0)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Panel>
+            </>
+          )}
+
+          {/* Confidence intervals over seeds */}
+          {cis && cis.length > 0 && (
+            <Panel title={t("ciTitle")} note={t("ciNote")}>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[520px] text-[13px]">
+                  <thead>
+                    <tr className="border-b border-border bg-surface text-left">
+                      <th scope="col" className="px-3 py-2.5 font-medium text-dim">
+                        {t("metricColumn")}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-right font-medium text-dim">
+                        {t("meanColumn")}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-right font-medium text-dim">
+                        {t("ci95")}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {cis.map((row) => (
+                      <tr key={row.metric} className="border-b border-border last:border-0">
+                        <td className="px-3 py-2.5">
+                          {t(`metricNames.${row.metric}`)}
+                        </td>
+                        <td className="figure px-3 py-2.5 text-right">
+                          {formatMetric(row.metric, row.mean)}
+                        </td>
+                        <td className="figure px-3 py-2.5 text-right text-dim">
+                          {formatMetric(row.metric, row.ci95_lo)} –{" "}
+                          {formatMetric(row.metric, row.ci95_hi)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Panel>
+          )}
+
+          <DataFreshnessLabel freshness={series.data} illustrative={false} />
         </div>
       )}
     </DataState>

@@ -35,7 +35,6 @@ app/
 │   ├── market-intelligence/  # 6 tab: Overview, VN-Index, VN30, VN30F1M, Stocks, Risk
 │   ├── models/ + [slug]      # Danh mục & chi tiết mô hình
 │   ├── performance/ + [slug] # Báo cáo hiệu suất (gắn nhãn loại kết quả)
-│   ├── scientific-approach/  # Quy trình nghiên cứu
 │   ├── about/ contact/ legal/ privacy/ system-status/
 ├── api/v1/              # Mock API gateway (versioned, cùng shape với FastAPI sau này)
 ├── sitemap.ts robots.ts icon.svg
@@ -73,6 +72,29 @@ Chuyển sang backend thật: set `NEXT_PUBLIC_API_BASE_URL=https://api.quantper
 4. Quy tắc công khai (spec §9.2/§18): không đưa features, tham số, trọng số, tín hiệu vào lệnh vào bất kỳ trường nào.
 
 Ẩn model: đổi `visibility: "hidden"` (hoặc `status: "archived"` để giữ trang nhưng đánh dấu lưu trữ).
+
+## Dữ liệu hiệu suất (thật, không mock)
+
+Khác với dữ liệu thị trường, mục `/performance` chạy trên **kết quả nghiên cứu thật** trích từ dự án Model-Modus:
+
+- `config/performance/*.json` — dữ liệu tĩnh đã trích (`validation-2024`, `walk-forward`, `multiseed-test`), mỗi file có khối `provenance` ghi rõ file nguồn và phiên bản code sinh ra số.
+- `config/strategies.ts` — metadata 3 báo cáo: loại kết quả, giai đoạn, phí/trượt giá, cách chia dữ liệu, phiên bản mô hình/mã nguồn và danh sách `caveats` hiển thị ngay đầu trang chi tiết.
+- `lib/performance/reports.ts` — chuyển dữ liệu thành payload API; **không sinh số ngẫu nhiên**.
+
+Quy ước %: quy trên vốn danh nghĩa **1.000 điểm chỉ số** (100.000.000 VND, 100.000 VND/điểm), drawdown tính trên đỉnh vốn — đã kiểm chứng tái lập đúng `net_pct` và `max_dd_pct` của dự án gốc.
+
+**Khi có kết quả chạy lại** (sau bản sửa khớp lệnh 04/07/2026): chạy lại script trích trong `Model-Modus`, ghi đè 3 file JSON, cập nhật `codeVersion` trong `config/strategies.ts` và bỏ `restatementNote` khỏi messages nếu không còn phù hợp.
+
+## Quyền truy cập model & đăng nhập
+
+Mỗi model trong `config/models.ts` có cờ `access`:
+
+- `"public"` — ai cũng xem được card lẫn trang chi tiết.
+- `"members"` — card bị làm mờ sau lớp khóa ở `/models`, trang chi tiết chỉ hiện phần giới thiệu; nội dung còn lại thay bằng panel "Cần đăng nhập".
+
+Đổi cờ này là cách duy nhất để chỉ định model nào cho xem trước — không cần sửa component.
+
+**Đăng nhập hiện là mock, chưa có backend:** `lib/auth/auth-context.tsx` lưu phiên (chỉ tên + email, không bao giờ lưu mật khẩu) vào localStorage và không xác thực thông tin. Đây chỉ là lớp UI — nội dung model bị khóa vẫn được gửi xuống trình duyệt. Khi có backend thật phải: gọi API trong `signIn`/`signUp`, chuyển việc kiểm tra quyền sang server (không render nội dung members-only cho khách chưa đăng nhập), và bỏ ghi chú mock trên form.
 
 ## Form liên hệ
 

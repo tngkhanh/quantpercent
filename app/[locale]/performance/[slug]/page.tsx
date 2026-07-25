@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AlertTriangle } from "lucide-react";
 import { getStrategy, STRATEGIES } from "@/config/strategies";
+import { getProvenance } from "@/lib/performance/reports";
 import { DisclosureBanner } from "@/components/layout/disclosure-banner";
 import { StrategyCharts } from "@/components/performance/strategy-charts";
 import { fmtDate } from "@/lib/format";
-import { lastTradingDay } from "@/lib/mock/market";
 
 export function generateStaticParams() {
   return STRATEGIES.map((s) => ({ slug: s.slug }));
@@ -19,7 +20,8 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const s = getStrategy(slug);
   if (!s) return {};
-  return { title: s.name, description: s.summary[locale as "vi" | "en"] };
+  const l = locale as "vi" | "en";
+  return { title: s.name[l], description: s.summary[l] };
 }
 
 /** Performance report (§10.2 mandatory info + §10.3 charts + §10.4 metrics). */
@@ -35,6 +37,7 @@ export default async function StrategyPage({
   const l = locale as "vi" | "en";
   const t = await getTranslations("performance");
   const tc = await getTranslations("common");
+  const provenance = getProvenance(slug);
 
   const info: { label: string; value: string }[] = [
     {
@@ -43,16 +46,18 @@ export default async function StrategyPage({
     },
     { label: t("detail.asset"), value: s.asset },
     { label: t("detail.timeframe"), value: s.timeframe },
-    { label: t("detail.benchmark"), value: s.benchmark },
+    { label: t("detail.benchmark"), value: s.benchmark[l] },
     { label: t("detail.fees"), value: s.feesNote[l] },
     { label: t("detail.slippage"), value: s.slippageNote[l] },
     { label: t("detail.split"), value: s.splitNote[l] },
     { label: t("detail.status"), value: tc(`resultType.${s.resultType}`) },
+    { label: t("detail.seeds"), value: s.seedNote[l] },
+    { label: t("detail.modelVersion"), value: s.modelVersion },
+    { label: t("detail.codeVersion"), value: s.codeVersion },
     {
-      label: t("detail.updated"),
-      value: fmtDate(lastTradingDay().toISOString(), locale),
+      label: t("detail.source"),
+      value: provenance?.source_project ?? "—",
     },
-    { label: t("detail.modelVersion"), value: `v${s.modelVersion}` },
   ];
 
   return (
@@ -61,7 +66,7 @@ export default async function StrategyPage({
       <div className="container-qp py-12 desk:py-16">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="title-lg">{s.name}</h1>
+            <h1 className="title-lg">{s.name[l]}</h1>
             <p className="mt-4 max-w-2xl text-ink">{s.summary[l]}</p>
           </div>
           <span className="border border-foreground px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
@@ -69,11 +74,29 @@ export default async function StrategyPage({
           </span>
         </div>
 
+        {/* Scope and limitations, before any number is shown */}
+        <section className="mt-10 border border-border bg-surface p-6">
+          <h2 className="flex items-center gap-2 text-sm font-semibold">
+            <AlertTriangle className="size-4 text-dim" aria-hidden="true" />
+            {t("detail.caveatsTitle")}
+          </h2>
+          <ul className="mt-4 space-y-2.5">
+            {s.caveats[l].map((c) => (
+              <li key={c} className="flex gap-3 text-[13px] leading-relaxed text-ink">
+                <span aria-hidden="true" className="figure text-dim">
+                  —
+                </span>
+                {c}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="mt-10">
           <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-dim">
             {t("detail.reportInfo")}
           </h2>
-          <dl className="mt-4 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-5">
+          <dl className="mt-4 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-4">
             {info.map((row) => (
               <div key={row.label} className="bg-background p-4">
                 <dt className="text-[11px] uppercase tracking-[0.06em] text-dim">

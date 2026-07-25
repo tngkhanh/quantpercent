@@ -72,10 +72,16 @@ const StrategiesListSchema = z.object({
   strategies: z.array(
     z.object({
       slug: z.string(),
-      name: z.string(),
       result_type: z.string(),
       asset: z.string(),
-      benchmark: z.string(),
+      period_start: z.string(),
+      period_end: z.string(),
+      code_version: z.string(),
+      headline: z.object({
+        totalReturn: z.number().nullable(),
+        netPoints: z.number().nullable(),
+        trades: z.number().nullable(),
+      }),
     })
   ),
 });
@@ -94,15 +100,23 @@ async function main() {
   await check("/api/v1/models/raemf-mc/history", ForecastHistorySchema);
   await check("/api/v1/strategies", StrategiesListSchema);
   for (const slug of [
-    "vn30f1m-paper",
-    "vn30f1m-walkforward",
-    "vnindex-timing",
-    "vn30-systematic",
+    "vn30f1m-validation-2024",
+    "vn30f1m-walk-forward",
+    "vn30f1m-multiseed-test",
   ]) {
     await check(`/api/v1/strategies/${slug}/performance`, PerformanceSeriesSchema);
     await check(`/api/v1/strategies/${slug}/metrics`, StrategyMetricsSchema);
-    await check(`/api/v1/strategies/${slug}/simulations`, SimulationSchema);
   }
+  // Only the multi-seed run produced a distribution over seeds
+  await check(
+    "/api/v1/strategies/vn30f1m-multiseed-test/simulations",
+    SimulationSchema
+  );
+  await check(
+    "/api/v1/strategies/vn30f1m-validation-2024/simulations",
+    z.any(),
+    404
+  );
   await check("/api/v1/status", SystemStatusSchema);
   await check("/api/v1/data-freshness", DataFreshnessReportSchema);
   await check("/api/v1/model-status", ModelStatusReportSchema);

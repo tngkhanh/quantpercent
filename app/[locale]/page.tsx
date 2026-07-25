@@ -6,7 +6,6 @@ import { HeroAnimation } from "@/components/home/hero-animation";
 import { MarketPulse } from "@/components/home/market-pulse";
 import { PerformancePreview } from "@/components/home/performance-preview";
 import {
-  ApproachPreview,
   ByTheNumbers,
   HomeCta,
   ResearchSystems,
@@ -56,9 +55,6 @@ export default async function HomePage({
 
       {/* Research systems (§7.5) */}
       <ResearchSystems />
-
-      {/* Scientific approach preview (§7.6) */}
-      <ApproachPreview />
 
       {/* Performance preview (§7.7) */}
       <PerformancePreview />
