@@ -4,13 +4,19 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Freshness } from "@/lib/api/types";
 import { fmtDateTime } from "@/lib/format";
 
-/** Timestamp + mock tag rendered under every data block (spec §20). */
+/**
+ * Timestamp rendered under every data block (spec §20). Market data is
+ * mock and says so; performance reports carry real research output and
+ * pass `illustrative={false}`.
+ */
 export function DataFreshnessLabel({
   freshness,
   modelVersion,
+  illustrative = true,
 }: {
   freshness: Freshness;
   modelVersion?: string;
+  illustrative?: boolean;
 }) {
   const t = useTranslations("common");
   const locale = useLocale();
@@ -29,7 +35,9 @@ export function DataFreshnessLabel({
         </>
       )}
       {" · "}
-      <span className="uppercase tracking-[0.08em]">{t("illustrative")}</span>
+      <span className="uppercase tracking-[0.08em]">
+        {illustrative ? t("illustrative") : t("researchOutput")}
+      </span>
     </p>
   );
 }

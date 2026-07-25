@@ -9,7 +9,6 @@ import { DataState } from "@/components/states/data-state";
 import { DataFreshnessLabel } from "@/components/states/data-freshness-label";
 import { RegimeBadge, RiskBadge } from "@/components/market/badges";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import {
   directionSymbol,
   fmtPercent,
@@ -23,7 +22,6 @@ type SortKey = keyof Pick<
   "ticker" | "price" | "change_percent" | "probability_up" | "volatility" | "rank"
 >;
 
-const PAGE_SIZE = 10;
 const REGIME_OPTIONS: Regime[] = [
   "bullish",
   "bullish_transition",
@@ -47,7 +45,6 @@ export function StocksTab() {
   const [regime, setRegime] = useState<Regime | "all">("all");
   const [sortKey, setSortKey] = useState<SortKey>("rank");
   const [sortDir, setSortDir] = useState<1 | -1>(1);
-  const [page, setPage] = useState(0);
 
   const rows = useMemo(() => {
     let out = data?.rows ?? [];
@@ -69,10 +66,6 @@ export function StocksTab() {
     return out;
   }, [data, search, regime, sortKey, sortDir]);
 
-  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  const current = Math.min(page, pageCount - 1);
-  const visible = rows.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
-
   const toggleSort = (key: SortKey) => {
     if (key === sortKey) {
       setSortDir((d) => (d === 1 ? -1 : 1));
@@ -80,7 +73,6 @@ export function StocksTab() {
       setSortKey(key);
       setSortDir(1);
     }
-    setPage(0);
   };
 
   const headers: { key: SortKey | "regime" | "risk_state"; label: string; sortable: boolean; numeric?: boolean }[] = [
@@ -108,20 +100,14 @@ export function StocksTab() {
           <div className="flex flex-wrap items-center gap-3">
             <Input
               value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(0);
-              }}
+              onChange={(e) => setSearch(e.target.value)}
               placeholder={t("searchPlaceholder")}
               aria-label={tc("search")}
               className="h-10 max-w-56"
             />
             <select
               value={regime}
-              onChange={(e) => {
-                setRegime(e.target.value as Regime | "all");
-                setPage(0);
-              }}
+              onChange={(e) => setRegime(e.target.value as Regime | "all")}
               aria-label={t("filterRegime")}
               className="h-10 rounded-[2px] border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-foreground"
             >
@@ -183,7 +169,7 @@ export function StocksTab() {
                     </tr>
                   </thead>
                   <tbody>
-                    {visible.map((r) => (
+                    {rows.map((r) => (
                       <tr key={r.ticker} className="border-b border-border last:border-0">
                         <td className="figure px-4 py-3 font-semibold">{r.ticker}</td>
                         <td className="figure px-4 py-3 text-right">
@@ -222,7 +208,7 @@ export function StocksTab() {
 
               {/* Mobile stacked cards (§16.5) */}
               <ul className="mt-5 space-y-3 sm:hidden">
-                {visible.map((r) => (
+                {rows.map((r) => (
                   <li key={r.ticker} className="border border-border p-4">
                     <div className="flex items-center justify-between">
                       <p className="figure text-base font-semibold">{r.ticker}</p>
@@ -255,29 +241,6 @@ export function StocksTab() {
                 ))}
               </ul>
 
-              {pageCount > 1 && (
-                <div className="mt-5 flex items-center justify-between">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    disabled={current === 0}
-                    onClick={() => setPage(current - 1)}
-                  >
-                    {tc("previous")}
-                  </Button>
-                  <p className="figure text-xs text-dim">
-                    {tc("page", { page: current + 1, total: pageCount })}
-                  </p>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    disabled={current >= pageCount - 1}
-                    onClick={() => setPage(current + 1)}
-                  >
-                    {tc("next")}
-                  </Button>
-                </div>
-              )}
             </>
           )}
           <DataFreshnessLabel freshness={data} />

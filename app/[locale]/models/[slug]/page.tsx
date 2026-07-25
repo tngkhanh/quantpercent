@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getModel, publicModels } from "@/config/models";
-import { Link } from "@/i18n/navigation";
+import { getModel, publicModels, requiresAuth } from "@/config/models";
 import { DisclosureBanner } from "@/components/layout/disclosure-banner";
 import { StatusBadge } from "@/components/market/badges";
+import { MemberGate } from "@/components/models/member-gate";
+import { Architecture } from "@/components/models/architecture";
+import { ValidatedPerformance } from "@/components/models/validated-performance";
 import {
   CurrentOutput,
   ForecastChart,
@@ -89,6 +91,7 @@ export default async function ModelDetailPage({
           ))}
         </dl>
 
+        <MemberGate locked={requiresAuth(model)} slug={model.slug}>
         <div className="mt-14 space-y-14">
           {model.show_forecast && (
             <>
@@ -98,19 +101,9 @@ export default async function ModelDetailPage({
             </>
           )}
 
-          {model.show_performance && model.strategySlug && (
-            <section className="border border-border bg-surface p-6">
-              <p className="text-sm text-ink">
-                {t("card.keyOutput")}: {model.keyOutput[l]}
-              </p>
-              <Link
-                href={`/performance/${model.strategySlug}`}
-                className="mt-3 inline-block text-[13px] font-medium underline-offset-4 hover:underline"
-              >
-                {tc("viewDetails")} →
-              </Link>
-            </section>
-          )}
+          <Architecture model={model} />
+
+          {model.show_performance && <ValidatedPerformance systemSlug={model.slug} />}
 
           {/* Description (§9.2) — objectives and limits only, no internals */}
           <section>
@@ -160,6 +153,7 @@ export default async function ModelDetailPage({
             </p>
           </section>
         </div>
+        </MemberGate>
       </div>
     </main>
   );

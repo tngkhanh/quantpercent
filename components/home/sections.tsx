@@ -80,50 +80,6 @@ export async function ResearchSystems() {
   );
 }
 
-const STEP_KEYS = [
-  "data",
-  "hypothesis",
-  "modeling",
-  "validation",
-  "simulation",
-  "paper",
-  "monitoring",
-] as const;
-
-/** Scientific approach preview (§7.6). */
-export async function ApproachPreview() {
-  const t = await getTranslations("home.approach");
-  return (
-    <section className="container-qp section-pad">
-      <p className="eyebrow">{t("eyebrow")}</p>
-      <h2 className="title-lg mt-4">{t("title")}</h2>
-      <p className="mt-4 max-w-2xl text-ink">{t("description")}</p>
-
-      <ol className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-7">
-        {STEP_KEYS.map((key, i) => (
-          <li key={key} className="bg-background p-5">
-            <Reveal index={i}>
-              <p className="figure text-xs text-dim">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-3 text-[15px] font-semibold leading-snug">
-                {t(`steps.${key}.name`)}
-              </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-dim">
-                {t(`steps.${key}.text`)}
-              </p>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
-
-      <Button asChild variant="ghost" className="mt-10">
-        <Link href="/scientific-approach">{t("cta")}</Link>
-      </Button>
-    </section>
-  );
-}
-
 /** Closing CTA (§7.8) — no "invest now" style calls, per spec. */
 export async function HomeCta() {
   const t = await getTranslations("home.cta");

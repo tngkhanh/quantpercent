@@ -3,14 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useApi } from "@/lib/api/fetcher";
-import type { PerformanceSeries, StrategyMetrics } from "@/lib/api/types";
+import type { StrategyMetrics } from "@/lib/api/types";
+import { FEATURED_STRATEGY } from "@/config/strategies";
 import { DataState } from "@/components/states/data-state";
 import { DataFreshnessLabel } from "@/components/states/data-freshness-label";
-import { Sparkline } from "@/components/sparkline";
 import { Button } from "@/components/ui/button";
-import { fmtPercent } from "@/lib/format";
-
-const FEATURED = "vn30f1m-paper";
+import { fmtNumber, fmtPercent, fmtSignedPercent } from "@/lib/format";
 
 /** Home performance preview (spec §7.7) — clearly labeled result type. */
 export function PerformancePreview() {
@@ -18,16 +16,22 @@ export function PerformancePreview() {
   const tp = useTranslations("performance");
   const tc = useTranslations("common");
   const locale = useLocale();
-  const series = useApi<PerformanceSeries>(
-    `/api/v1/strategies/${FEATURED}/performance`
-  );
   const metrics = useApi<StrategyMetrics>(
-    `/api/v1/strategies/${FEATURED}/metrics`
+    `/api/v1/strategies/${FEATURED_STRATEGY}/metrics`
   );
 
-  const equity = series.data?.points.map((p) => p.equity) ?? [];
-  const drawdown = series.data?.points.map((p) => p.drawdown) ?? [];
   const m = metrics.data?.metrics;
+
+  const figures = m
+    ? [
+        { key: "totalReturn", value: m.totalReturn, format: "signedPercent" },
+        { key: "annualizedReturn", value: m.annualizedReturn, format: "percent" },
+        { key: "maxDrawdown", value: m.maxDrawdown, format: "percent" },
+        { key: "sharpe", value: m.sharpe, format: "ratio" },
+        { key: "profitFactor", value: m.profitFactor, format: "ratio" },
+        { key: "trades", value: m.trades, format: "ratio" },
+      ].filter((f) => f.value !== null)
+    : [];
 
   return (
     <section className="border-t border-border">
@@ -43,76 +47,46 @@ export function PerformancePreview() {
           </div>
 
           <DataState
-            loading={series.isLoading || metrics.isLoading}
-            error={series.error || metrics.error}
-            onRetry={() => {
-              series.mutate();
-              metrics.mutate();
-            }}
-            empty={series.data && series.data.points.length === 0}
-            freshness={series.data}
+            loading={metrics.isLoading}
+            error={metrics.error}
+            onRetry={() => metrics.mutate()}
             skeletonRows={6}
           >
-            {series.data && (
+            {m && metrics.data && (
               <div className="border border-border p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm font-medium">VN30F1M System</p>
+                  <p className="text-sm font-medium">
+                    Model Modus · VN30F1M · 2024–2026
+                  </p>
                   <span className="border border-border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-dim">
-                    {tc(`resultType.${series.data.result_type}`)}
+                    {tc("resultType.walk_forward")}
                   </span>
                 </div>
-                <div className="mt-4 text-foreground">
-                  <Sparkline
-                    values={equity}
-                    width={560}
-                    height={120}
-                    className="h-28 w-full"
-                    label={tp("detail.equityCurve")}
-                  />
-                </div>
-                <div className="mt-2 text-dim">
-                  <Sparkline
-                    values={drawdown}
-                    width={560}
-                    height={40}
-                    className="h-10 w-full"
-                    label={tp("detail.drawdown")}
-                  />
-                </div>
-                {m && (
-                  <dl className="mt-5 grid grid-cols-3 gap-4 border-t border-border pt-5">
-                    {m.annualizedReturn !== null && (
-                      <div>
-                        <dt className="text-[11px] uppercase tracking-[0.08em] text-dim">
-                          {tp("detail.metricNames.annualizedReturn")}
-                        </dt>
-                        <dd className="figure mt-1 text-lg">
-                          {fmtPercent(m.annualizedReturn, locale)}
-                        </dd>
-                      </div>
-                    )}
-                    {m.maxDrawdown !== null && (
-                      <div>
-                        <dt className="text-[11px] uppercase tracking-[0.08em] text-dim">
-                          {tp("detail.metricNames.maxDrawdown")}
-                        </dt>
-                        <dd className="figure mt-1 text-lg">
-                          {fmtPercent(m.maxDrawdown, locale)}
-                        </dd>
-                      </div>
-                    )}
-                    {m.sharpe !== null && (
-                      <div>
-                        <dt className="text-[11px] uppercase tracking-[0.08em] text-dim">
-                          {tp("detail.metricNames.sharpe")}
-                        </dt>
-                        <dd className="figure mt-1 text-lg">{m.sharpe}</dd>
-                      </div>
-                    )}
-                  </dl>
-                )}
-                <p className="mt-4 text-xs text-dim">{tp("labelNote")}</p>
-                <DataFreshnessLabel freshness={series.data} />
+
+                <dl className="mt-6 grid grid-cols-2 gap-5 desk:grid-cols-3">
+                  {figures.map((f) => (
+                    <div key={f.key}>
+                      <dt className="text-[11px] uppercase tracking-[0.06em] text-dim">
+                        {tp(`detail.metricNames.${f.key}`)}
+                      </dt>
+                      <dd className="figure mt-1.5 text-2xl">
+                        {f.format === "signedPercent"
+                          ? fmtSignedPercent(f.value as number, locale, 1)
+                          : f.format === "percent"
+                            ? fmtPercent(f.value as number, locale)
+                            : fmtNumber(f.value as number, locale)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <p className="mt-6 border-t border-border pt-4 text-xs leading-relaxed text-dim">
+                  {tp("labelNote")}
+                </p>
+                <DataFreshnessLabel
+                  freshness={metrics.data}
+                  illustrative={false}
+                />
               </div>
             )}
           </DataState>

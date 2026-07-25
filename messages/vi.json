@@ -17,10 +17,6 @@
       "title": "Hiệu suất",
       "description": "Báo cáo hiệu suất minh bạch: equity curve, drawdown, chỉ số rủi ro, phân biệt rõ backtest và paper trading."
     },
-    "approach": {
-      "title": "Phương pháp khoa học",
-      "description": "Quy trình nghiên cứu của Quant Percent: dữ liệu, giả thuyết, mô hình hóa, kiểm định ngoài mẫu, mô phỏng và giám sát."
-    },
     "about": {
       "title": "Về chúng tôi",
       "description": "Quant Percent là tổ chức nghiên cứu định lượng, phát triển các hệ thống đầu tư và nền tảng phân tích dành cho thị trường tài chính Việt Nam."
@@ -40,6 +36,18 @@
     "status": {
       "title": "Trạng thái hệ thống",
       "description": "Trạng thái vận hành của các dịch vụ dữ liệu và mô hình Quant Percent."
+    },
+    "login": {
+      "title": "Đăng nhập",
+      "description": "Đăng nhập để xem đầy đủ đầu ra của các mô hình Quant Percent."
+    },
+    "register": {
+      "title": "Đăng ký",
+      "description": "Tạo tài khoản để theo dõi đầy đủ các mô hình nghiên cứu của Quant Percent."
+    },
+    "forgotPassword": {
+      "title": "Quên mật khẩu",
+      "description": "Khôi phục quyền truy cập tài khoản Quant Percent của bạn."
     }
   },
   "nav": {
@@ -47,7 +55,6 @@
     "market": "Market Intelligence",
     "models": "Mô hình",
     "performance": "Hiệu suất",
-    "approach": "Phương pháp",
     "about": "Về chúng tôi",
     "contact": "Liên hệ",
     "openMenu": "Mở menu",
@@ -67,8 +74,9 @@
     "copyright": "© {year} Quant Percent. Bảo lưu mọi quyền."
   },
   "common": {
-    "mockNotice": "Dữ liệu minh họa (mock) — phục vụ phát triển giao diện, không phải dữ liệu thị trường thật.",
+    "mockNotice": "Dữ liệu thị trường trên website hiện là dữ liệu minh họa phục vụ phát triển giao diện. Riêng mục Hiệu suất là kết quả nghiên cứu thật của hệ thống, có ghi rõ nguồn và giới hạn.",
     "illustrative": "Minh họa",
+    "researchOutput": "Kết quả nghiên cứu",
     "dataState": {
       "loading": "Đang tải dữ liệu…",
       "error": "Không tải được dữ liệu. Vui lòng thử lại.",
@@ -185,25 +193,10 @@
       "description": "Mỗi hệ thống giải một bài toán riêng — dự báo, nhận diện trạng thái, xếp hạng hoặc quản trị rủi ro — và chỉ công khai đầu ra đã được kiểm duyệt.",
       "viewAllModels": "Xem tất cả mô hình"
     },
-    "approach": {
-      "eyebrow": "Scientific approach",
-      "title": "Nghiên cứu có quy trình",
-      "description": "Mọi mô hình đi qua cùng một chuỗi kiểm chứng trước khi được công bố đầu ra.",
-      "steps": {
-        "data": { "name": "Dữ liệu", "text": "Thu thập, làm sạch và quản lý phiên bản dữ liệu." },
-        "hypothesis": { "name": "Giả thuyết", "text": "Kiểm định thống kê trước khi mô hình hóa." },
-        "modeling": { "name": "Mô hình hóa", "text": "Thống kê, học máy và mô hình chuỗi thời gian." },
-        "validation": { "name": "Kiểm định ngoài mẫu", "text": "Walk-forward và so sánh benchmark." },
-        "simulation": { "name": "Monte Carlo & bootstrap", "text": "Ước lượng bất định và rủi ro tương lai." },
-        "paper": { "name": "Paper trading", "text": "Vận hành mô phỏng trong điều kiện thực." },
-        "monitoring": { "name": "Giám sát", "text": "Theo dõi trôi dạt mô hình và chất lượng dữ liệu." }
-      },
-      "cta": "Tìm hiểu phương pháp"
-    },
     "performance": {
       "eyebrow": "Performance",
       "title": "Hiệu suất đi kèm điều kiện kiểm định",
-      "description": "Kết quả luôn được gắn nhãn backtest, out-of-sample hoặc paper trading — kèm drawdown, chi phí giao dịch và giai đoạn đánh giá.",
+      "description": "Kết quả luôn được gắn nhãn rõ loại kiểm định — kèm drawdown, độ nhạy chi phí, giai đoạn đánh giá và giới hạn của từng báo cáo.",
       "cta": "Xem hiệu suất"
     },
     "cta": {
@@ -310,6 +303,14 @@
       "updated": "Cập nhật",
       "keyOutput": "Đầu ra chính"
     },
+    "locked": {
+      "badge": "Cần đăng nhập",
+      "cardHint": "Đăng nhập để mở khóa mô hình này",
+      "bannerTitle": "Bạn đang xem {preview} mô hình công khai",
+      "bannerText": "Đăng nhập để mở khóa {locked} mô hình còn lại cùng đầu ra chi tiết.",
+      "detailTitle": "Nội dung dành cho thành viên",
+      "detailText": "Đầu ra chi tiết của mô hình này chỉ hiển thị sau khi đăng nhập. Việc đăng ký hiện miễn phí và không yêu cầu thông tin thanh toán."
+    },
     "detail": {
       "overview": "Tổng quan mô hình",
       "problem": "Bài toán",
@@ -333,18 +334,35 @@
       "validation": "Quy trình kiểm định",
       "outputs": "Loại đầu ra",
       "limitations": "Hạn chế",
+      "architecture": "Kiến trúc hệ thống",
+      "architectureNote": "Các tầng cấu thành hệ thống và công nghệ dùng ở mỗi tầng. Tham số, trọng số và logic vào lệnh không được công khai.",
+      "validatedPerformance": "Hiệu suất đã kiểm định",
+      "validatedPerformanceNote": "Các lần kiểm định độc lập của hệ thống này, mỗi lần được gắn nhãn rõ loại kết quả.",
       "disclosureNote": "Quant Percent không công khai dữ liệu đầu vào cụ thể, bộ đặc trưng, trọng số, tham số hoặc logic giao dịch của mô hình.",
       "notFound": "Không tìm thấy mô hình."
     }
   },
   "performance": {
     "title": "Hiệu suất",
-    "description": "Mỗi báo cáo được gắn nhãn rõ loại kết quả — backtest, out-of-sample, walk-forward hoặc paper trading — và không trộn lẫn các loại trong cùng một đường vốn.",
-    "labelNote": "Kết quả mô phỏng không đảm bảo kết quả tương lai. Backtest có thể chịu ảnh hưởng của overfitting.",
+    "description": "Kết quả nghiên cứu thật của Model Modus — hệ thống giao dịch định lượng cho hợp đồng tương lai VN30F1M. Mỗi báo cáo được gắn nhãn rõ loại kết quả — out-of-sample, walk-forward hay backtest — và không trộn lẫn các loại trong cùng một đường vốn.",
+    "labelNote": "Kết quả mô phỏng không đảm bảo kết quả tương lai. Backtest có thể chịu ảnh hưởng của overfitting. Quant Percent chưa vận hành paper trading hoặc giao dịch thực cho hệ thống này.",
+    "restatementNote": "Các số liệu dưới đây được tạo trước bản sửa mô phỏng khớp lệnh ngày 04/07/2026 — bản sửa này làm giả định khớp lệnh khắt khe hơn. Toàn bộ báo cáo sẽ được chạy lại và công bố lại sau khi hoàn tất.",
+    "reportsHeading": "Các lần kiểm định",
+    "system": {
+      "eyebrow": "Hệ thống",
+      "reportsLead": "{count} báo cáo dưới đây là {count} lần kiểm định độc lập của cùng hệ thống này — khác nhau ở giai đoạn đánh giá và cách chia dữ liệu, không phải ba sản phẩm khác nhau.",
+      "learnMore": "Tìm hiểu {name}",
+      "market": "Thị trường",
+      "timeframe": "Khung thời gian",
+      "evaluated": "Giai đoạn kiểm định",
+      "runs": "Số lần kiểm định",
+      "curveCaption": "Đường vốn hạt giống trung vị — bộ test 2025–2026"
+    },
     "strategyCard": {
       "period": "Giai đoạn",
       "asset": "Tài sản",
-      "benchmark": "Benchmark"
+      "benchmark": "Benchmark",
+      "seeds": "Hạt giống"
     },
     "detail": {
       "reportInfo": "Thông tin báo cáo",
@@ -353,68 +371,93 @@
       "timeframe": "Timeframe",
       "benchmark": "Benchmark",
       "fees": "Phí giao dịch",
-      "slippage": "Slippage",
+      "slippage": "Trượt giá",
       "split": "Chia dữ liệu",
-      "status": "Trạng thái",
+      "status": "Loại kết quả",
       "updated": "Ngày cập nhật",
+      "seeds": "Hạt giống",
       "modelVersion": "Phiên bản mô hình",
+      "codeVersion": "Phiên bản mã nguồn",
+      "source": "Nguồn dữ liệu",
+      "caveatsTitle": "Phạm vi và giới hạn của báo cáo",
       "equityCurve": "Đường vốn tích lũy",
-      "vsBenchmark": "So với benchmark",
       "drawdown": "Drawdown",
-      "monthlyReturns": "Lợi suất theo tháng",
-      "rollingVolatility": "Biến động trượt 60 phiên",
-      "rollingSharpe": "Sharpe trượt 252 phiên",
-      "returnDistribution": "Phân phối lợi suất ngày",
-      "monteCarlo": "Mô phỏng Monte Carlo",
-      "monteCarloDescription": "Dải phân vị 5–95% từ {n} kịch bản bootstrap trên lợi suất lịch sử.",
+      "returnDistribution": "Phân phối lợi nhuận từng lệnh",
+      "tradeAxis": "Số thứ tự lệnh",
+      "pointsAxis": "Điểm chỉ số",
+      "costAxis": "Chi phí mỗi lệnh (điểm)",
+      "pointsUnit": "điểm",
+      "tradesShort": "{count} lệnh",
+      "tradeIndexNote": "Trục ngang là số thứ tự lệnh đã đóng — lần chạy gốc ghi lợi nhuận theo từng lệnh, không kèm mốc thời gian.",
+      "seriesNote": "Đường vốn của hạt giống trung vị (#{seed}) trong {total} hạt giống; trục ngang là số thứ tự lệnh đã đóng.",
+      "foldTitle": "Kết quả theo từng fold",
+      "foldNote": "Mỗi fold huấn luyện lại trên toàn bộ dữ liệu trước đó rồi kiểm định trên năm kế tiếp. Các fold không được cộng gộp thành một đường vốn duy nhất.",
+      "foldNet": "Lợi suất fold",
+      "foldTrain": "Huấn luyện",
+      "foldTest": "Kiểm định",
+      "partialYear": "năm khuyết",
+      "exitReasonsTitle": "Lý do thoát lệnh",
+      "exitReasonsNote": "Tỷ trọng các lệnh được đóng bởi từng cơ chế.",
+      "exitReasons": {
+        "sl": "Dừng lỗ",
+        "signal": "Tín hiệu đảo chiều",
+        "brain": "Mô hình quyết định thoát",
+        "expiry": "Đáo hạn hợp đồng",
+        "trail": "Trailing stop"
+      },
+      "seedDistribution": "Phân phối kết quả qua các hạt giống",
+      "seedDistributionNote": "{seeds} hạt giống khởi tạo trên cùng bộ test; {positive} số hạt cho kết quả dương. Hướng giao dịch chưa ổn định: {long} hạt thiên mua, {short} hạt thiên bán.",
+      "seedStats": {
+        "profitMean": "Trung bình",
+        "profitMedian": "Trung vị",
+        "profitMin": "Thấp nhất",
+        "profitMax": "Cao nhất"
+      },
+      "bootstrapTitle": "Khoảng tin cậy bootstrap",
+      "bootstrapNote": "Lấy mẫu lại {n} lần trên chuỗi lợi nhuận đã ghi nhận.",
+      "bootstrapMedian": "Kết quả trung vị",
+      "bootstrapVar": "Phân vị 5% (kịch bản xấu)",
+      "bootstrapPayoff": "Payoff (KTC 90%)",
+      "bootstrapProb": "Xác suất payoff > 1",
+      "costStress": "Độ nhạy theo chi phí giao dịch",
+      "costStressNote": "Cấu hình tham chiếu: phí và thuế {fee} điểm mỗi vòng lệnh, trượt giá {slippage} điểm mỗi chiều. Bảng dưới đo lợi nhuận trung bình khi áp các mức chi phí khác nhau.",
+      "costPerTrade": "Chi phí mỗi lệnh",
+      "pctPositive": "Tỷ lệ hạt giống dương",
+      "ci95": "Khoảng tin cậy 95%",
+      "ciTitle": "Khoảng tin cậy 95% qua các hạt giống",
+      "ciNote": "Ước lượng bằng bootstrap trên kết quả của từng hạt giống.",
+      "metricColumn": "Chỉ số",
+      "meanColumn": "Trung bình",
       "metrics": "Chỉ số",
       "metricNames": {
         "totalReturn": "Tổng lợi suất",
         "annualizedReturn": "Lợi suất năm hóa",
-        "volatility": "Biến động năm hóa",
+        "maxDrawdown": "Drawdown tối đa",
+        "winRate": "Tỷ lệ thắng",
+        "exposure": "Thời gian nắm giữ",
+        "pctMonths": "Tháng dương",
+        "wrLong": "Tỷ lệ thắng (mua)",
+        "wrShort": "Tỷ lệ thắng (bán)",
+        "netPoints": "Lợi nhuận ròng",
+        "maxDrawdownPoints": "Drawdown tối đa (điểm)",
+        "expectancy": "Kỳ vọng mỗi lệnh",
+        "avgWin": "Lãi trung bình",
+        "avgLoss": "Lỗ trung bình",
+        "longPnl": "Lợi nhuận vị thế mua",
+        "shortPnl": "Lợi nhuận vị thế bán",
         "sharpe": "Sharpe",
         "sortino": "Sortino",
-        "maxDrawdown": "Drawdown tối đa",
         "calmar": "Calmar",
-        "winRate": "Tỷ lệ thắng",
         "profitFactor": "Profit factor",
-        "turnover": "Turnover (năm)",
-        "exposure": "Exposure",
-        "trades": "Số giao dịch",
-        "transactionCost": "Chi phí giao dịch",
+        "payoff": "Payoff",
+        "ulcer": "Ulcer index",
+        "upi": "Ulcer performance index",
+        "equityR2": "Độ tuyến tính đường vốn (R²)",
+        "trades": "Số lệnh",
+        "maxConsecutiveLosses": "Chuỗi thua dài nhất",
         "benchmarkReturn": "Lợi suất benchmark"
       },
       "notFound": "Không tìm thấy chiến lược."
-    }
-  },
-  "approach": {
-    "title": "Phương pháp khoa học",
-    "intro": "Quant Percent nghiên cứu theo một quy trình cố định: dữ liệu → giả thuyết → mô hình → kiểm định ngoài mẫu → mô phỏng → paper trading → giám sát. Không có bước nào được bỏ qua trước khi một mô hình công bố đầu ra.",
-    "sections": {
-      "data": {
-        "title": "Dữ liệu",
-        "items": ["Thu thập dữ liệu từ nguồn được cấp phép", "Kiểm tra chất lượng và tính toàn vẹn", "Điều chỉnh thời gian và lịch giao dịch", "Xử lý giá trị thiếu", "Kiểm tra outlier", "Kiểm tra data leakage", "Quản lý phiên bản dữ liệu"]
-      },
-      "hypothesis": {
-        "title": "Giả thuyết",
-        "items": ["Hình thành giả thuyết có thể kiểm chứng", "Kiểm định thống kê", "Đánh giá ý nghĩa kinh tế", "Phân biệt tương quan với quan hệ có thể khai thác"]
-      },
-      "modeling": {
-        "title": "Mô hình hóa",
-        "items": ["Mô hình thống kê", "Machine learning", "Mô hình chuỗi thời gian", "Mô hình regime", "Mô hình biến động", "Mô hình ensemble"]
-      },
-      "validation": {
-        "title": "Kiểm định",
-        "items": ["Time-series split", "Expanding window", "Rolling window", "Walk-forward", "Out-of-sample", "So sánh benchmark", "Đánh giá độ ổn định mô hình"]
-      },
-      "simulation": {
-        "title": "Mô phỏng",
-        "items": ["Monte Carlo", "Bootstrap", "Stress testing", "Phân tích độ nhạy", "Bất định tham số", "Ước lượng drawdown tương lai"]
-      },
-      "deployment": {
-        "title": "Vận hành",
-        "items": ["Paper trading", "Giám sát mô hình", "Giám sát chất lượng dữ liệu", "Phát hiện drift", "Quản lý phiên bản", "Cơ chế rollback"]
-      }
     }
   },
   "about": {
@@ -508,6 +551,58 @@
     "degraded": "Suy giảm",
     "down": "Gián đoạn",
     "lastChecked": "Kiểm tra lúc"
+  },
+  "auth": {
+    "nav": {
+      "signIn": "Đăng nhập",
+      "signUp": "Đăng ký",
+      "signOut": "Đăng xuất",
+      "account": "Tài khoản"
+    },
+    "mockNotice": "Chưa kết nối backend — phiên đăng nhập chỉ được lưu trên trình duyệt này và không xác thực thông tin thật.",
+    "login": {
+      "title": "Đăng nhập",
+      "description": "Đăng nhập để xem đầy đủ đầu ra của các mô hình.",
+      "submit": "Đăng nhập",
+      "submitting": "Đang đăng nhập…",
+      "forgot": "Quên mật khẩu?",
+      "noAccount": "Chưa có tài khoản?",
+      "toRegister": "Đăng ký"
+    },
+    "register": {
+      "title": "Tạo tài khoản",
+      "description": "Đăng ký miễn phí để mở khóa toàn bộ mô hình nghiên cứu.",
+      "submit": "Tạo tài khoản",
+      "submitting": "Đang tạo tài khoản…",
+      "hasAccount": "Đã có tài khoản?",
+      "toLogin": "Đăng nhập"
+    },
+    "forgot": {
+      "title": "Quên mật khẩu",
+      "description": "Nhập email của bạn, chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu.",
+      "submit": "Gửi hướng dẫn",
+      "submitting": "Đang gửi…",
+      "sent": "Nếu email này tồn tại trong hệ thống, hướng dẫn đặt lại mật khẩu đã được gửi đến hộp thư của bạn.",
+      "backToLogin": "Quay lại đăng nhập"
+    },
+    "fields": {
+      "name": "Họ tên",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "confirmPassword": "Xác nhận mật khẩu",
+      "consent": "Tôi đồng ý với thông tin pháp lý và chính sách bảo mật của Quant Percent."
+    },
+    "validation": {
+      "nameRequired": "Vui lòng nhập họ tên",
+      "emailRequired": "Vui lòng nhập email",
+      "emailInvalid": "Email không hợp lệ",
+      "passwordRequired": "Vui lòng nhập mật khẩu",
+      "passwordTooShort": "Mật khẩu tối thiểu 8 ký tự",
+      "confirmRequired": "Vui lòng xác nhận mật khẩu",
+      "confirmMismatch": "Mật khẩu xác nhận không khớp",
+      "consentRequired": "Bạn cần đồng ý để tạo tài khoản"
+    },
+    "error": "Không thể xử lý yêu cầu. Vui lòng thử lại."
   },
   "notFound": {
     "title": "Không tìm thấy trang",

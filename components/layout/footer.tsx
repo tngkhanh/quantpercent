@@ -5,7 +5,6 @@ const NAV_LINKS = [
   { key: "market", href: "/market-intelligence" },
   { key: "models", href: "/models" },
   { key: "performance", href: "/performance" },
-  { key: "approach", href: "/scientific-approach" },
   { key: "about", href: "/about" },
   { key: "contact", href: "/contact" },
 ] as const;

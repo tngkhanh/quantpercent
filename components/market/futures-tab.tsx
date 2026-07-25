@@ -11,6 +11,7 @@ import type {
   Quote,
   StrategyMetrics,
 } from "@/lib/api/types";
+import { FEATURED_STRATEGY } from "@/config/strategies";
 import { CHART, EChart } from "@/components/charts/echart";
 import { DataState } from "@/components/states/data-state";
 import { DataFreshnessLabel } from "@/components/states/data-freshness-label";
@@ -42,7 +43,7 @@ export function FuturesTab() {
   const history = useApi<History>("/api/v1/market/VN30F1M/history?count=250");
   const overview = useApi<MarketOverview>("/api/v1/market/overview");
   const metrics = useApi<StrategyMetrics>(
-    "/api/v1/strategies/vn30f1m-paper/metrics"
+    `/api/v1/strategies/${FEATURED_STRATEGY}/metrics`
   );
 
   const bars = useMemo(() => {
@@ -194,7 +195,7 @@ export function FuturesTab() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm font-medium">{t("aggregatePerformance")}</p>
               <span className="border border-border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-dim">
-                {tc("resultType.paper_trading")}
+                {tc("resultType.walk_forward")}
               </span>
             </div>
             <dl className="mt-5 grid grid-cols-2 gap-4 desk:grid-cols-4">
@@ -239,7 +240,7 @@ export function FuturesTab() {
             </dl>
             <p className="mt-4 text-xs text-dim">{tperf("labelNote")}</p>
             <Link
-              href="/performance/vn30f1m-paper"
+              href={`/performance/${FEATURED_STRATEGY}`}
               className="mt-4 inline-block text-[13px] font-medium underline-offset-4 hover:underline"
             >
               {tc("viewDetails")} →

@@ -25,6 +25,12 @@ export interface ModelConfig {
   category: ModelCategory;
   status: ModelStatus;
   visibility: "public" | "hidden";
+  /**
+   * Who can open the model's outputs. Set "members" to require sign-in —
+   * the card is blurred behind a lock and the detail page is gated.
+   * This is the single switch for deciding which models stay previewable.
+   */
+  access: "public" | "members";
   featured: boolean;
   version: string;
   horizons: number[];
@@ -34,6 +40,11 @@ export interface ModelConfig {
   strategySlug?: string;
   tagline: Localized;
   keyOutput: Localized;
+  /**
+   * Layer-level architecture for flagship systems. Names the techniques
+   * used, never the parameters, weights or entry logic (spec §9.2).
+   */
+  architecture?: { title: Localized; text: Localized }[];
   description: {
     objective: Localized;
     intuition: Localized;
@@ -53,6 +64,7 @@ export const MODELS: ModelConfig[] = [
     category: "forecasting",
     status: "active",
     visibility: "public",
+    access: "public",
     featured: true,
     version: "1.2.0",
     horizons: [1, 5, 10, 20],
@@ -102,6 +114,7 @@ export const MODELS: ModelConfig[] = [
     category: "forecasting",
     status: "active",
     visibility: "public",
+    access: "public",
     featured: true,
     version: "1.0.3",
     horizons: [1, 5, 10],
@@ -144,27 +157,30 @@ export const MODELS: ModelConfig[] = [
     },
   },
   {
-    slug: "vn30f1m-system",
-    name: "VN30F1M System",
+    slug: "model-modus",
+    name: "Model Modus",
     code: "QP-T01",
     markets: ["VN30F1M"],
     category: "trading_system",
-    status: "paper_trading",
+    // Frozen and validated, but not yet in paper trading — the research
+    // project still has open validation gates before deployment.
+    status: "experimental",
     visibility: "public",
+    access: "public",
     featured: true,
     version: "2.1.0",
     horizons: [1],
     show_performance: true,
     show_forecast: false,
     show_internal_signal: false,
-    strategySlug: "vn30f1m-paper",
+    strategySlug: "vn30f1m-walk-forward",
     tagline: {
-      vi: "Hệ thống định lượng cho hợp đồng tương lai VN30F1M.",
-      en: "A quantitative system for VN30F1M index futures.",
+      vi: "Hệ thống giao dịch định lượng cho hợp đồng tương lai VN30F1M, vận hành bởi mô hình học tăng cường sâu.",
+      en: "A quantitative trading system for VN30F1M index futures, driven by deep reinforcement learning.",
     },
     keyOutput: {
-      vi: "Hiệu suất tổng hợp và trạng thái paper trading",
-      en: "Aggregate performance and paper-trading state",
+      vi: "Hiệu suất tổng hợp qua ba lần kiểm định độc lập",
+      en: "Aggregate performance across three independent validation runs",
     },
     description: {
       objective: {
@@ -180,18 +196,70 @@ export const MODELS: ModelConfig[] = [
         en: "A multi-layer quantitative trading system: signals, state detection and risk management. Architecture details are not disclosed.",
       },
       validation: {
-        vi: "Walk-forward, multi-seed, mô phỏng khớp lệnh sát thực tế (gap, ATC, đáo hạn, chi phí), hiện đang paper trading.",
-        en: "Walk-forward, multi-seed, realistic execution simulation (gaps, ATC, expiry, costs); currently in paper trading.",
+        vi: "Kiểm định ngoài mẫu trên năm niêm phong, walk-forward theo từng năm, chạy đa hạt giống với khoảng tin cậy bootstrap, và mô phỏng khớp lệnh sát thực tế (giá nhảy qua mức dừng, phiên ATC, ngày đáo hạn, chi phí giao dịch).",
+        en: "Out-of-sample validation on a sealed year, year-by-year walk-forward, multi-seed runs with bootstrap confidence intervals, and realistic execution simulation (gaps through stops, ATC sessions, expiry days, transaction costs).",
       },
       outputs: {
-        vi: ["Equity curve tổng hợp", "Drawdown", "Phân phối lợi nhuận", "Chỉ tiêu rủi ro", "Trạng thái paper trading"],
-        en: ["Aggregate equity curve", "Drawdown", "Return distribution", "Risk metrics", "Paper-trading state"],
+        vi: ["Equity curve tổng hợp", "Drawdown", "Phân phối lợi nhuận từng lệnh", "Chỉ tiêu rủi ro", "Độ nhạy theo chi phí giao dịch"],
+        en: ["Aggregate equity curve", "Drawdown", "Per-trade profit distribution", "Risk metrics", "Transaction-cost sensitivity"],
       },
       limitations: {
-        vi: ["Không công khai tín hiệu vào lệnh, vị thế hoặc tham số", "Paper trading khác giao dịch thực tế về khớp lệnh và thanh khoản"],
-        en: ["Entry signals, positions and parameters are not published", "Paper trading differs from live execution and liquidity"],
+        vi: [
+          "Không công khai tín hiệu vào lệnh, vị thế hiện tại, tham số hay logic chiến lược",
+          "Chưa vận hành paper trading hoặc giao dịch thực — mọi kết quả đều là mô phỏng",
+          "Hướng giao dịch chưa ổn định giữa các hạt giống khởi tạo; đang xử lý bằng hướng tổ hợp nhiều hạt giống",
+        ],
+        en: [
+          "Entry signals, current positions, parameters and strategy logic are not published",
+          "No paper trading or live trading yet — every result is simulated",
+          "Trade direction is not yet stable across initialisation seeds; being addressed with a multi-seed ensemble",
+        ],
       },
     },
+    architecture: [
+      {
+        title: { vi: "Tầng tín hiệu", en: "Signal layer" },
+        text: {
+          vi: "Ba hệ thống tín hiệu độc lập, mỗi hệ nhìn thị trường qua một lăng kính riêng — chu kỳ, xu hướng và động lượng — cung cấp góc nhìn đa chiều cho mô hình trung tâm.",
+          en: "Three independent signal systems, each viewing the market through its own lens — cycle, trend and momentum — giving the central model a multi-angle view.",
+        },
+      },
+      {
+        title: { vi: "Bộ não quyết định", en: "Decision core" },
+        text: {
+          vi: "Mạng LSTM ghi nhớ 255 nến M5 gần nhất (khoảng một tuần giao dịch), kết hợp học tăng cường PPO để quyết định vào lệnh và thoát lệnh theo mức độ tự tin — không phải quyết định nhị phân.",
+          en: "An LSTM network remembering the last 255 M5 bars (about one trading week), combined with PPO reinforcement learning to size entry and exit decisions by confidence rather than as binary calls.",
+        },
+      },
+      {
+        title: { vi: "Nhận diện trạng thái thị trường", en: "Market regime detection" },
+        text: {
+          vi: "Mô hình Hidden Markov phân loại thị trường theo thời gian thực thành bốn trạng thái — dòng tiền tăng, dòng tiền giảm, đi ngang, hỗn loạn — với hai mô hình riêng cho phiên sáng và phiên chiều.",
+          en: "A Hidden Markov model classifies the market in real time into four states — bullish flow, bearish flow, sideways and chaotic — with separate models for the morning and afternoon sessions.",
+        },
+      },
+      {
+        title: { vi: "Quản trị rủi ro thích ứng", en: "Adaptive risk management" },
+        text: {
+          vi: "Dừng lỗ và trailing stop tự co giãn theo biến động dự báo (GARCH), được quét ở độ phân giải từng phút thay vì mỗi nến năm phút — bám sát cách sàn theo dõi lệnh trong thực tế.",
+          en: "Stop-loss and trailing stops flex with forecast volatility (GARCH) and are scanned at one-minute resolution rather than once per five-minute bar — matching how an exchange tracks stops in practice.",
+        },
+      },
+      {
+        title: { vi: "Mô phỏng sát thực tế", en: "Faithful execution simulation" },
+        text: {
+          vi: "Khớp lệnh tại giá thực khi thị trường nhảy qua mức dừng, lệnh rơi vào phiên ATC được đẩy sang giá mở cửa hôm sau, tất toán bắt buộc ngày đáo hạn, và tính chi phí giao dịch.",
+          en: "Fills at the real price when the market gaps through a stop, orders landing in the ATC session deferred to the next day's open, forced settlement on expiry days, and transaction costs applied.",
+        },
+      },
+      {
+        title: { vi: "Kỷ luật chống rò rỉ dữ liệu", en: "Anti-leakage discipline" },
+        text: {
+          vi: "Mọi thành phần có học từ dữ liệu chỉ được thấy dữ liệu trước mốc huấn luyện. Bộ kiểm định và bộ test được niêm phong, không dùng để tinh chỉnh; bộ test chỉ mở đúng một lần.",
+          en: "Every component that learns from data sees only data before the training cutoff. Validation and test sets are sealed off from tuning; the test set is opened exactly once.",
+        },
+      },
+    ],
   },
   {
     slug: "vn30-equity-intelligence",
@@ -201,6 +269,7 @@ export const MODELS: ModelConfig[] = [
     category: "ranking",
     status: "active",
     visibility: "public",
+    access: "public",
     featured: true,
     version: "1.1.0",
     horizons: [5, 20],
@@ -250,6 +319,7 @@ export const MODELS: ModelConfig[] = [
     category: "regime",
     status: "active",
     visibility: "public",
+    access: "members",
     featured: false,
     version: "1.4.1",
     horizons: [1],
@@ -299,6 +369,7 @@ export const MODELS: ModelConfig[] = [
     category: "volatility",
     status: "active",
     visibility: "public",
+    access: "members",
     featured: false,
     version: "1.0.5",
     horizons: [1, 5],
@@ -348,6 +419,7 @@ export const MODELS: ModelConfig[] = [
     category: "risk",
     status: "active",
     visibility: "public",
+    access: "members",
     featured: false,
     version: "1.3.0",
     horizons: [20],
@@ -397,6 +469,7 @@ export const MODELS: ModelConfig[] = [
     category: "regime",
     status: "experimental",
     visibility: "public",
+    access: "members",
     featured: false,
     version: "0.3.0",
     horizons: [5],
@@ -446,6 +519,7 @@ export const MODELS: ModelConfig[] = [
     category: "ranking",
     status: "experimental",
     visibility: "public",
+    access: "members",
     featured: false,
     version: "0.2.1",
     horizons: [20],
@@ -495,6 +569,7 @@ export const MODELS: ModelConfig[] = [
     category: "regime",
     status: "archived",
     visibility: "public",
+    access: "members",
     featured: false,
     version: "0.9.0",
     horizons: [5],
@@ -542,6 +617,13 @@ export const publicModels = () => MODELS.filter((m) => m.visibility === "public"
 export const featuredModels = () => publicModels().filter((m) => m.featured);
 export const getModel = (slug: string) =>
   MODELS.find((m) => m.slug === slug && m.visibility === "public");
+
+/** True when the model's outputs are only shown to signed-in members. */
+export const requiresAuth = (model: ModelConfig) => model.access === "members";
+export const memberModelCount = () =>
+  publicModels().filter(requiresAuth).length;
+export const previewModelCount = () =>
+  publicModels().filter((m) => !requiresAuth(m)).length;
 
 /** Counts used by the "by the numbers" section — derived, never hard-coded. */
 export const modelCount = () => MODELS.length;

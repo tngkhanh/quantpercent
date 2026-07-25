@@ -1,7 +1,11 @@
 /**
- * Strategy/performance report catalogue. Each entry is one performance
- * report with a single, clearly-labeled result type (spec §10.1) —
- * result types are never blended into one equity curve.
+ * Performance reports published on /performance.
+ *
+ * Every entry is ONE evaluation run with a single, clearly-labeled result
+ * type (spec §10.1) — result types are never blended. The numbers behind
+ * these reports are real research output extracted from the Model-Modus
+ * project into `config/performance/*.json`; nothing here is simulated for
+ * display purposes.
  */
 
 export type ResultType =
@@ -11,153 +15,208 @@ export type ResultType =
   | "paper_trading"
   | "live";
 
+/** Which extracted dataset backs the report. */
+export type ReportDataset = "validation" | "walkForward" | "multiseed";
+
 type Localized = { vi: string; en: string };
+type LocalizedList = { vi: string[]; en: string[] };
 
 export interface StrategyConfig {
   slug: string;
-  name: string;
+  name: Localized;
+  /** Model whose validation this report is. */
+  systemSlug: string;
+  dataset: ReportDataset;
   resultType: ResultType;
   asset: string;
   timeframe: string;
-  benchmark: string;
-  periodStart: string; // ISO date
-  periodEnd: string; // ISO date
+  /** Benchmark series was not exported with the runs — stated, not invented. */
+  benchmark: Localized;
+  periodStart: string;
+  periodEnd: string;
   feesNote: Localized;
   slippageNote: Localized;
   splitNote: Localized;
   modelVersion: string;
-  modelSlug?: string;
-  /** Seed base so mock series are deterministic per strategy */
-  seed: number;
-  /** Annualized drift/vol used by the mock generator (illustrative only) */
-  mockProfile: { drift: number; vol: number };
+  /** Code revision that produced the numbers — see caveats. */
+  codeVersion: string;
+  seedNote: Localized;
   summary: Localized;
+  /** Scope limits shown at the top of the detail page (spec §14). */
+  caveats: LocalizedList;
+}
+
+/** Shared caveats — every published run predates the 2026-07-04 fill fix. */
+const COMMON_CAVEATS: LocalizedList = {
+  vi: [
+    "Kết quả mô phỏng, không phải giao dịch thật. Quant Percent chưa vận hành paper trading hay giao dịch thực cho hệ thống này.",
+    "Số liệu được tạo trước bản sửa mô phỏng khớp lệnh ngày 04/07/2026 (khớp tại giá mở cửa khi giá nhảy qua mức dừng lỗ, và trailing tính bảo thủ theo nến trước). Nhóm nghiên cứu ghi nhận mọi kết quả trước mốc này lạc quan hơn thực tế; toàn bộ báo cáo sẽ được chạy lại và công bố lại.",
+    "Lợi nhuận gốc chưa trừ chi phí giao dịch. Độ nhạy theo chi phí được đo riêng ở báo cáo đa hạt giống.",
+    "Tỷ lệ phần trăm quy trên vốn danh nghĩa 1.000 điểm chỉ số (tương đương 100.000.000 VND, mệnh giá 100.000 VND/điểm); drawdown tính trên đỉnh vốn.",
+  ],
+  en: [
+    "Simulated results, not live trading. Quant Percent has not run paper trading or live trading for this system.",
+    "These numbers predate the 4 July 2026 execution-fill correction (fills at the open when price gaps through a stop, and conservative trailing based on the prior bar). The research team records every pre-fix result as more optimistic than reality; all reports will be re-run and restated.",
+    "Headline profit is gross of transaction costs. Cost sensitivity is measured separately in the multi-seed report.",
+    "Percentages are stated against a notional of 1,000 index points (100,000,000 VND at 100,000 VND per point); drawdown is measured against the running equity peak.",
+  ],
+};
+
+function withCommon(extra: LocalizedList): LocalizedList {
+  return {
+    vi: [...extra.vi, ...COMMON_CAVEATS.vi],
+    en: [...extra.en, ...COMMON_CAVEATS.en],
+  };
 }
 
 export const STRATEGIES: StrategyConfig[] = [
   {
-    slug: "vn30f1m-paper",
-    name: "VN30F1M System — Paper Trading",
-    resultType: "paper_trading",
+    slug: "vn30f1m-validation-2024",
+    name: {
+      vi: "Model Modus — Kiểm định 2024",
+      en: "Model Modus — 2024 Validation",
+    },
+    systemSlug: "model-modus",
+    dataset: "validation",
+    resultType: "out_of_sample",
     asset: "VN30F1M",
-    timeframe: "M5 (intraday)",
-    benchmark: "VN30",
-    periodStart: "2026-01-05",
-    periodEnd: "2026-07-17",
+    timeframe: "M5",
+    benchmark: {
+      vi: "Không có — chuỗi benchmark chưa được xuất cùng lần chạy",
+      en: "None — no benchmark series was exported with this run",
+    },
+    periodStart: "2024-01-02",
+    periodEnd: "2024-12-31",
     feesNote: {
-      vi: "Phí hai chiều theo biểu phí công ty chứng khoán, đã gồm thuế",
-      en: "Round-trip broker fees including tax",
+      vi: "Chưa trừ phí giao dịch (cấu hình tham chiếu: phí + thuế 0,4 điểm/vòng lệnh)",
+      en: "Gross of fees (reference config: 0.4 points fee + tax per round trip)",
     },
     slippageNote: {
-      vi: "Khớp theo giá thị trường ghi nhận, cộng 1 tick dự phòng",
-      en: "Recorded market fills plus a 1-tick buffer",
+      vi: "Chưa trừ trượt giá (cấu hình tham chiếu: 0,2 điểm mỗi chiều)",
+      en: "Gross of slippage (reference config: 0.2 points per side)",
     },
     splitNote: {
-      vi: "Không áp dụng — vận hành mô phỏng thời gian thực",
-      en: "Not applicable — simulated live operation",
+      vi: "Huấn luyện 2018–2023, năm 2024 niêm phong hoàn toàn khỏi quá trình huấn luyện và tinh chỉnh",
+      en: "Trained on 2018–2023; 2024 sealed from both training and tuning",
     },
-    modelVersion: "2.1.0",
-    modelSlug: "vn30f1m-system",
-    seed: 101,
-    mockProfile: { drift: 0.14, vol: 0.16 },
+    modelVersion: "brain-2026-07-02",
+    codeVersion: "pre-2026-07-04",
+    seedNote: { vi: "Một hạt giống", en: "Single seed" },
     summary: {
-      vi: "Vận hành mô phỏng thời gian thực của VN30F1M System từ tháng 1/2026.",
-      en: "Simulated live operation of the VN30F1M System since January 2026.",
+      vi: "Năm kiểm định ngoài mẫu đầu tiên của Model Modus, chạy trên dữ liệu chưa từng được dùng để huấn luyện hay tinh chỉnh.",
+      en: "Model Modus's first out-of-sample validation year, run on data never used for training or tuning.",
     },
+    caveats: withCommon({
+      vi: ["Kết quả của một hạt giống duy nhất — chưa phản ánh độ phân tán giữa các lần khởi tạo."],
+      en: ["A single-seed result — it does not capture dispersion across initialisations."],
+    }),
   },
   {
-    slug: "vn30f1m-walkforward",
-    name: "VN30F1M System — Walk-forward",
+    slug: "vn30f1m-walk-forward",
+    name: {
+      vi: "Model Modus — Walk-forward 2024–2026",
+      en: "Model Modus — Walk-forward 2024–2026",
+    },
+    systemSlug: "model-modus",
+    dataset: "walkForward",
     resultType: "walk_forward",
     asset: "VN30F1M",
-    timeframe: "M5 (intraday)",
-    benchmark: "VN30",
-    periodStart: "2021-01-04",
-    periodEnd: "2025-12-31",
+    timeframe: "M5",
+    benchmark: {
+      vi: "Không có — chuỗi benchmark chưa được xuất cùng lần chạy",
+      en: "None — no benchmark series was exported with this run",
+    },
+    periodStart: "2024-01-02",
+    periodEnd: "2026-06-30",
     feesNote: {
-      vi: "Mô phỏng phí hai chiều 0,08% giá trị hợp đồng",
-      en: "Simulated round-trip fees of 0.08% of contract value",
+      vi: "Chưa trừ phí giao dịch (cấu hình tham chiếu: phí + thuế 0,4 điểm/vòng lệnh)",
+      en: "Gross of fees (reference config: 0.4 points fee + tax per round trip)",
     },
     slippageNote: {
-      vi: "Mô phỏng slippage 1 tick mỗi chiều, tăng gấp đôi trong phiên biến động cao",
-      en: "Simulated 1-tick slippage per side, doubled in high-volatility sessions",
+      vi: "Chưa trừ trượt giá (cấu hình tham chiếu: 0,2 điểm mỗi chiều)",
+      en: "Gross of slippage (reference config: 0.2 points per side)",
     },
     splitNote: {
-      vi: "Walk-forward: tối ưu trên 24 tháng, kiểm định 3 tháng kế tiếp, trượt liên tục",
-      en: "Walk-forward: 24-month fit, next 3-month validation, rolled continuously",
+      vi: "Walk-forward neo gốc: mỗi fold huấn luyện lại từ 2018 đến năm liền trước rồi kiểm định trên năm kế tiếp (2024, 2025, 2026); mô hình nhận diện trạng thái và biến động cũng khớp lại theo mốc từng fold",
+      en: "Anchored walk-forward: each fold retrains from 2018 up to the prior year, then tests the next year (2024, 2025, 2026); regime and volatility models are refit at each fold cutoff",
     },
-    modelVersion: "2.1.0",
-    modelSlug: "vn30f1m-system",
-    seed: 102,
-    mockProfile: { drift: 0.18, vol: 0.17 },
+    modelVersion: "brain-2026-07-02",
+    codeVersion: "pre-2026-07-04",
+    seedNote: { vi: "Một hạt giống (100)", en: "Single seed (100)" },
     summary: {
-      vi: "Kiểm định walk-forward 5 năm của VN30F1M System với chi phí giao dịch mô phỏng.",
-      en: "Five-year walk-forward validation of the VN30F1M System with simulated costs.",
+      vi: "Kiểm định trượt theo thời gian trên ba năm liên tiếp, mỗi năm được đánh giá bằng mô hình chỉ biết dữ liệu trước đó.",
+      en: "Rolling-in-time validation across three consecutive years, each evaluated by a model that only saw earlier data.",
     },
+    caveats: withCommon({
+      vi: [
+        "Fold 2026 chỉ có dữ liệu nửa năm (đến 30/06/2026) với 13 lệnh và kết quả âm — quá ít để kết luận.",
+        "Kết quả gộp ba fold chịu ảnh hưởng lớn từ năm 2025; không nên đọc như hiệu suất kỳ vọng hằng năm.",
+      ],
+      en: [
+        "The 2026 fold covers only half a year (through 30 June 2026) with 13 trades and a negative result — far too few to conclude anything.",
+        "The combined figure is dominated by 2025; it should not be read as an expected annual return.",
+      ],
+    }),
   },
   {
-    slug: "vnindex-timing",
-    name: "VN-Index Regime Timing",
+    slug: "vn30f1m-multiseed-test",
+    name: {
+      vi: "Model Modus — Test 2025–2026 (50 hạt giống)",
+      en: "Model Modus — 2025–2026 Test (50 seeds)",
+    },
+    systemSlug: "model-modus",
+    dataset: "multiseed",
     resultType: "backtest",
-    asset: "VNINDEX",
-    timeframe: "1D",
-    benchmark: "VN-Index",
-    periodStart: "2018-01-02",
-    periodEnd: "2025-12-31",
+    asset: "VN30F1M",
+    timeframe: "M5",
+    benchmark: {
+      vi: "Không có — chuỗi benchmark chưa được xuất cùng lần chạy",
+      en: "None — no benchmark series was exported with this run",
+    },
+    periodStart: "2025-01-02",
+    periodEnd: "2026-06-30",
     feesNote: {
-      vi: "Mô phỏng phí 0,15% mỗi lần tái cơ cấu",
-      en: "Simulated 0.15% cost per rebalance",
+      vi: "Kết quả gốc chưa trừ phí; bảng độ nhạy đo ở các mức 0,0–0,5 điểm/lệnh",
+      en: "Headline figures are gross of fees; the sensitivity table covers 0.0–0.5 points per trade",
     },
     slippageNote: {
-      vi: "Khớp giá đóng cửa phiên kế tiếp",
-      en: "Next-session close fills",
+      vi: "Trượt giá gộp chung trong bảng độ nhạy chi phí",
+      en: "Slippage is folded into the same cost-sensitivity table",
     },
     splitNote: {
-      vi: "Train 2012–2017, kiểm định 2018–2025 (niêm phong)",
-      en: "Trained 2012–2017, sealed validation 2018–2025",
+      vi: "Huấn luyện 2018–2024; bộ test 2025–2026 được mở đúng một lần sau khi mô hình đã đóng băng ngày 02/07/2026",
+      en: "Trained on 2018–2024; the 2025–2026 test set was opened exactly once after the model was frozen on 2 July 2026",
     },
-    modelVersion: "1.4.1",
-    modelSlug: "regime-hmm",
-    seed: 103,
-    mockProfile: { drift: 0.11, vol: 0.13 },
+    modelVersion: "brain-2026-07-02",
+    codeVersion: "pre-2026-07-04",
+    seedNote: { vi: "50 hạt giống", en: "50 seeds" },
     summary: {
-      vi: "Chiến lược điều tiết tỷ trọng theo regime trên VN-Index — backtest có chi phí.",
-      en: "A regime-based exposure strategy on the VN-Index — cost-aware backtest.",
+      vi: "Phân phối kết quả qua 50 hạt giống khởi tạo trên bộ test niêm phong, kèm khoảng tin cậy bootstrap và độ nhạy theo chi phí giao dịch.",
+      en: "The distribution of outcomes across 50 initialisation seeds on the sealed test set, with bootstrap confidence intervals and transaction-cost sensitivity.",
     },
-  },
-  {
-    slug: "vn30-systematic",
-    name: "VN30 Systematic Long",
-    resultType: "out_of_sample",
-    asset: "VN30",
-    timeframe: "1D",
-    benchmark: "VN30",
-    periodStart: "2023-01-03",
-    periodEnd: "2025-12-31",
-    feesNote: {
-      vi: "Mô phỏng phí 0,15% mỗi giao dịch",
-      en: "Simulated 0.15% per trade",
-    },
-    slippageNote: {
-      vi: "Mô phỏng slippage 0,05%",
-      en: "Simulated 0.05% slippage",
-    },
-    splitNote: {
-      vi: "Train/validation đến 2022, out-of-sample 2023–2025",
-      en: "Train/validation through 2022, out-of-sample 2023–2025",
-    },
-    modelVersion: "1.1.0",
-    modelSlug: "vn30-equity-intelligence",
-    seed: 104,
-    mockProfile: { drift: 0.12, vol: 0.15 },
-    summary: {
-      vi: "Danh mục hệ thống trên rổ VN30 từ đầu ra xếp hạng — giai đoạn ngoài mẫu.",
-      en: "A systematic VN30 portfolio built from ranking outputs — out-of-sample period.",
-    },
+    caveats: withCommon({
+      vi: [
+        "Bộ test chỉ được mở một lần; mọi lần đọc thêm sẽ làm mất tính niêm phong của nó.",
+        "Hướng giao dịch không ổn định giữa các hạt giống: 45/50 hạt thiên về vị thế mua, 5/50 thiên về bán — nhóm nghiên cứu đang xử lý bằng hướng tổ hợp nhiều hạt giống.",
+        "Giai đoạn đánh giá chỉ dài 1,4 năm và bao gồm nửa năm 2026 khuyết dữ liệu.",
+      ],
+      en: [
+        "The test set was opened once; every additional look erodes its sealed status.",
+        "Trade direction is unstable across seeds: 45 of 50 lean long and 5 lean short — the research team is addressing this with a multi-seed ensemble.",
+        "The evaluation window is only 1.4 years and includes a half-complete 2026.",
+      ],
+    }),
   },
 ];
 
 export const getStrategy = (slug: string) =>
   STRATEGIES.find((s) => s.slug === slug);
 
+/** Every published validation run of one model. */
+export const strategiesForSystem = (systemSlug: string) =>
+  STRATEGIES.filter((s) => s.systemSlug === systemSlug);
+
 export const strategyCount = () => STRATEGIES.length;
+
+/** Report shown on the home page and the VN30F1M market tab. */
+export const FEATURED_STRATEGY = "vn30f1m-walk-forward";

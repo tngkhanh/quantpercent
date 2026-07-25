@@ -17,10 +17,6 @@
       "title": "Performance",
       "description": "Transparent performance reporting: equity curves, drawdowns, risk metrics, with backtest and paper trading clearly separated."
     },
-    "approach": {
-      "title": "Scientific Approach",
-      "description": "Quant Percent's research process: data, hypothesis, modeling, out-of-sample validation, simulation and monitoring."
-    },
     "about": {
       "title": "About",
       "description": "Quant Percent is a quantitative research organization developing systematic investment models and market intelligence for Vietnam's financial markets."
@@ -40,6 +36,18 @@
     "status": {
       "title": "System Status",
       "description": "Operational status of Quant Percent data and model services."
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Sign in to see the full output of Quant Percent's models."
+    },
+    "register": {
+      "title": "Create account",
+      "description": "Create an account to follow Quant Percent's full research catalogue."
+    },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "description": "Recover access to your Quant Percent account."
     }
   },
   "nav": {
@@ -47,7 +55,6 @@
     "market": "Market Intelligence",
     "models": "Models",
     "performance": "Performance",
-    "approach": "Approach",
     "about": "About",
     "contact": "Contact",
     "openMenu": "Open menu",
@@ -67,8 +74,9 @@
     "copyright": "© {year} Quant Percent. All rights reserved."
   },
   "common": {
-    "mockNotice": "Illustrative (mock) data — for interface development only, not real market data.",
+    "mockNotice": "Market data on this website is illustrative and used for interface development. The Performance section is different: it carries real research results, with sources and limitations stated.",
     "illustrative": "Illustrative",
+    "researchOutput": "Research output",
     "dataState": {
       "loading": "Loading data…",
       "error": "Failed to load data. Please try again.",
@@ -185,25 +193,10 @@
       "description": "Each system solves a distinct problem — forecasting, regime detection, ranking or risk management — and only publishes reviewed outputs.",
       "viewAllModels": "View all models"
     },
-    "approach": {
-      "eyebrow": "Scientific approach",
-      "title": "Research with a process",
-      "description": "Every model passes through the same chain of verification before its output is published.",
-      "steps": {
-        "data": { "name": "Data", "text": "Collection, cleaning and versioning of data." },
-        "hypothesis": { "name": "Hypothesis", "text": "Statistical testing before modeling." },
-        "modeling": { "name": "Modeling", "text": "Statistics, machine learning and time-series models." },
-        "validation": { "name": "Out-of-sample validation", "text": "Walk-forward and benchmark comparison." },
-        "simulation": { "name": "Monte Carlo & bootstrap", "text": "Estimating uncertainty and future risk." },
-        "paper": { "name": "Paper trading", "text": "Simulated operation under live conditions." },
-        "monitoring": { "name": "Monitoring", "text": "Tracking model drift and data quality." }
-      },
-      "cta": "Explore our approach"
-    },
     "performance": {
       "eyebrow": "Performance",
       "title": "Performance with its conditions attached",
-      "description": "Results are always labeled backtest, out-of-sample or paper trading — with drawdowns, transaction costs and evaluation periods.",
+      "description": "Results always carry their validation type — with drawdowns, cost sensitivity, evaluation periods and each report's limitations.",
       "cta": "View Performance"
     },
     "cta": {
@@ -310,6 +303,14 @@
       "updated": "Updated",
       "keyOutput": "Key output"
     },
+    "locked": {
+      "badge": "Sign-in required",
+      "cardHint": "Sign in to unlock this model",
+      "bannerTitle": "You are viewing {preview} public models",
+      "bannerText": "Sign in to unlock the remaining {locked} models and their detailed output.",
+      "detailTitle": "Members-only content",
+      "detailText": "This model's detailed output is shown after signing in. Registration is free and requires no payment details."
+    },
     "detail": {
       "overview": "Model overview",
       "problem": "Problem",
@@ -333,18 +334,35 @@
       "validation": "Validation process",
       "outputs": "Output types",
       "limitations": "Limitations",
+      "architecture": "System architecture",
+      "architectureNote": "The layers that make up the system and the techniques used in each. Parameters, weights and entry logic are not disclosed.",
+      "validatedPerformance": "Validated performance",
+      "validatedPerformanceNote": "Independent validation runs of this system, each clearly labeled by result type.",
       "disclosureNote": "Quant Percent does not disclose specific input data, feature sets, weights, parameters or trading logic.",
       "notFound": "Model not found."
     }
   },
   "performance": {
     "title": "Performance",
-    "description": "Every report is clearly labeled by result type — backtest, out-of-sample, walk-forward or paper trading — and result types are never blended into a single equity curve.",
-    "labelNote": "Simulated results do not guarantee future outcomes. Backtests may be affected by overfitting.",
+    "description": "Real research results for Model Modus — our quantitative trading system for VN30F1M index futures. Every report is clearly labeled by result type — out-of-sample, walk-forward or backtest — and result types are never blended into a single equity curve.",
+    "labelNote": "Simulated results do not guarantee future outcomes. Backtests may be affected by overfitting. Quant Percent has not run paper trading or live trading for this system.",
+    "restatementNote": "The figures below were produced before the 4 July 2026 execution-fill correction, which makes fill assumptions stricter. All reports will be re-run and restated once that work completes.",
+    "reportsHeading": "Validation runs",
+    "system": {
+      "eyebrow": "System",
+      "reportsLead": "The {count} reports below are {count} independent validation runs of this one system — they differ in evaluation window and data split, not in product.",
+      "learnMore": "Explore {name}",
+      "market": "Market",
+      "timeframe": "Timeframe",
+      "evaluated": "Evaluated",
+      "runs": "Validation runs",
+      "curveCaption": "Median-seed equity curve — 2025–2026 test set"
+    },
     "strategyCard": {
       "period": "Period",
       "asset": "Asset",
-      "benchmark": "Benchmark"
+      "benchmark": "Benchmark",
+      "seeds": "Seeds"
     },
     "detail": {
       "reportInfo": "Report information",
@@ -355,66 +373,91 @@
       "fees": "Transaction fees",
       "slippage": "Slippage",
       "split": "Data split",
-      "status": "Status",
+      "status": "Result type",
       "updated": "Last updated",
+      "seeds": "Seeds",
       "modelVersion": "Model version",
+      "codeVersion": "Code revision",
+      "source": "Data source",
+      "caveatsTitle": "Scope and limitations",
       "equityCurve": "Cumulative equity curve",
-      "vsBenchmark": "Versus benchmark",
       "drawdown": "Drawdown",
-      "monthlyReturns": "Monthly returns",
-      "rollingVolatility": "60-day rolling volatility",
-      "rollingSharpe": "252-day rolling Sharpe",
-      "returnDistribution": "Daily return distribution",
-      "monteCarlo": "Monte Carlo simulation",
-      "monteCarloDescription": "5–95% percentile band from {n} bootstrap scenarios on historical returns.",
+      "returnDistribution": "Per-trade profit distribution",
+      "tradeAxis": "Trade number",
+      "pointsAxis": "Index points",
+      "costAxis": "Cost per trade (points)",
+      "pointsUnit": "pts",
+      "tradesShort": "{count} trades",
+      "tradeIndexNote": "The horizontal axis is the closed-trade number — the source run records profit per trade without timestamps.",
+      "seriesNote": "Equity curve of the median seed (#{seed}) out of {total} seeds; the horizontal axis is the closed-trade number.",
+      "foldTitle": "Results by fold",
+      "foldNote": "Each fold retrains on all prior data and then tests the next year. Folds are not added together into a single equity curve.",
+      "foldNet": "Fold return",
+      "foldTrain": "Trained on",
+      "foldTest": "Tested on",
+      "partialYear": "partial year",
+      "exitReasonsTitle": "Exit reasons",
+      "exitReasonsNote": "Share of trades closed by each mechanism.",
+      "exitReasons": {
+        "sl": "Stop loss",
+        "signal": "Signal reversal",
+        "brain": "Model exit decision",
+        "expiry": "Contract expiry",
+        "trail": "Trailing stop"
+      },
+      "seedDistribution": "Outcome distribution across seeds",
+      "seedDistributionNote": "{seeds} initialisation seeds on the same test set; {positive} of seeds ended positive. Trade direction is not yet stable: {long} seeds lean long, {short} lean short.",
+      "seedStats": {
+        "profitMean": "Mean",
+        "profitMedian": "Median",
+        "profitMin": "Lowest",
+        "profitMax": "Highest"
+      },
+      "bootstrapTitle": "Bootstrap confidence intervals",
+      "bootstrapNote": "{n} resamples over the recorded profit series.",
+      "bootstrapMedian": "Median outcome",
+      "bootstrapVar": "5th percentile (adverse case)",
+      "bootstrapPayoff": "Payoff (90% CI)",
+      "bootstrapProb": "Probability payoff > 1",
+      "costStress": "Transaction-cost sensitivity",
+      "costStressNote": "Reference config: {fee} points fee and tax per round trip, {slippage} points slippage per side. The table measures mean profit at different applied cost levels.",
+      "costPerTrade": "Cost per trade",
+      "pctPositive": "Positive seeds",
+      "ci95": "95% confidence interval",
+      "ciTitle": "95% confidence intervals across seeds",
+      "ciNote": "Estimated by bootstrap over per-seed results.",
+      "metricColumn": "Metric",
+      "meanColumn": "Mean",
       "metrics": "Metrics",
       "metricNames": {
         "totalReturn": "Total return",
         "annualizedReturn": "Annualized return",
-        "volatility": "Annualized volatility",
+        "maxDrawdown": "Maximum drawdown",
+        "winRate": "Win rate",
+        "exposure": "Exposure",
+        "pctMonths": "Positive months",
+        "wrLong": "Win rate (long)",
+        "wrShort": "Win rate (short)",
+        "netPoints": "Net profit",
+        "maxDrawdownPoints": "Maximum drawdown (points)",
+        "expectancy": "Expectancy per trade",
+        "avgWin": "Average win",
+        "avgLoss": "Average loss",
+        "longPnl": "Long P&L",
+        "shortPnl": "Short P&L",
         "sharpe": "Sharpe",
         "sortino": "Sortino",
-        "maxDrawdown": "Maximum drawdown",
         "calmar": "Calmar",
-        "winRate": "Win rate",
         "profitFactor": "Profit factor",
-        "turnover": "Turnover (annual)",
-        "exposure": "Exposure",
+        "payoff": "Payoff",
+        "ulcer": "Ulcer index",
+        "upi": "Ulcer performance index",
+        "equityR2": "Equity curve linearity (R²)",
         "trades": "Number of trades",
-        "transactionCost": "Transaction cost",
+        "maxConsecutiveLosses": "Longest losing streak",
         "benchmarkReturn": "Benchmark return"
       },
       "notFound": "Strategy not found."
-    }
-  },
-  "approach": {
-    "title": "Scientific Approach",
-    "intro": "Quant Percent follows a fixed research process: data → hypothesis → modeling → out-of-sample validation → simulation → paper trading → monitoring. No step is skipped before a model publishes output.",
-    "sections": {
-      "data": {
-        "title": "Data",
-        "items": ["Collection from licensed sources", "Quality and integrity checks", "Calendar and timestamp alignment", "Missing value handling", "Outlier screening", "Data leakage checks", "Data versioning"]
-      },
-      "hypothesis": {
-        "title": "Hypothesis",
-        "items": ["Testable hypothesis formation", "Statistical testing", "Economic significance assessment", "Separating correlation from exploitable relationships"]
-      },
-      "modeling": {
-        "title": "Modeling",
-        "items": ["Statistical models", "Machine learning", "Time-series models", "Regime models", "Volatility models", "Ensemble models"]
-      },
-      "validation": {
-        "title": "Validation",
-        "items": ["Time-series split", "Expanding window", "Rolling window", "Walk-forward", "Out-of-sample", "Benchmark comparison", "Model stability assessment"]
-      },
-      "simulation": {
-        "title": "Simulation",
-        "items": ["Monte Carlo", "Bootstrap", "Stress testing", "Sensitivity analysis", "Parameter uncertainty", "Future drawdown estimation"]
-      },
-      "deployment": {
-        "title": "Deployment",
-        "items": ["Paper trading", "Model monitoring", "Data quality monitoring", "Drift detection", "Version control", "Rollback"]
-      }
     }
   },
   "about": {
@@ -508,6 +551,58 @@
     "degraded": "Degraded",
     "down": "Down",
     "lastChecked": "Last checked"
+  },
+  "auth": {
+    "nav": {
+      "signIn": "Sign in",
+      "signUp": "Sign up",
+      "signOut": "Sign out",
+      "account": "Account"
+    },
+    "mockNotice": "No backend connected yet — the session is stored in this browser only and no credentials are verified.",
+    "login": {
+      "title": "Sign in",
+      "description": "Sign in to see the full output of our models.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgot": "Forgot password?",
+      "noAccount": "No account yet?",
+      "toRegister": "Sign up"
+    },
+    "register": {
+      "title": "Create account",
+      "description": "Register for free to unlock the full research catalogue.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "hasAccount": "Already have an account?",
+      "toLogin": "Sign in"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "description": "Enter your email and we will send password reset instructions.",
+      "submit": "Send instructions",
+      "submitting": "Sending…",
+      "sent": "If this email exists in our system, reset instructions have been sent to your inbox.",
+      "backToLogin": "Back to sign in"
+    },
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "consent": "I agree to Quant Percent's legal terms and privacy policy."
+    },
+    "validation": {
+      "nameRequired": "Please enter your name",
+      "emailRequired": "Please enter your email",
+      "emailInvalid": "Invalid email address",
+      "passwordRequired": "Please enter a password",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "confirmRequired": "Please confirm your password",
+      "confirmMismatch": "Passwords do not match",
+      "consentRequired": "You must agree to create an account"
+    },
+    "error": "Could not process your request. Please try again."
   },
   "notFound": {
     "title": "Page not found",
