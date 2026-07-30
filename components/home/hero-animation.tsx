@@ -10,6 +10,7 @@ interface Pt {
   ty: number;
   delay: number;
   phase: number;
+  tone: number;
 }
 
 /**
@@ -39,18 +40,34 @@ export function HeroAnimation() {
       const n = mobile ? 70 : 150;
       const rng = mulberry32(hashSeed("hero", n));
       points = [];
+
+      const squareEdge = (cx: number, cy: number, size: number, u: number) => {
+        const edge = u * 4;
+        const half = size / 2;
+        if (edge < 1) {
+          return { x: cx - half + edge * size, y: cy - half };
+        }
+        if (edge < 2) {
+          return { x: cx + half, y: cy - half + (edge - 1) * size };
+        }
+        if (edge < 3) {
+          return { x: cx + half - (edge - 2) * size, y: cy + half };
+        }
+        return { x: cx - half, y: cy + half - (edge - 3) * size };
+      };
+
       for (let i = 0; i < n; i++) {
         const r = rng();
         let tx: number;
         let ty: number;
         if (r < 0.3) {
-          const a = rng() * Math.PI * 2;
-          tx = 0.24 + Math.cos(a) * 0.17;
-          ty = 0.24 + Math.sin(a) * 0.17;
+          const point = squareEdge(0.25, 0.25, 0.29, rng());
+          tx = point.x;
+          ty = point.y;
         } else if (r < 0.6) {
-          const a = rng() * Math.PI * 2;
-          tx = 0.76 + Math.cos(a) * 0.17;
-          ty = 0.76 + Math.sin(a) * 0.17;
+          const point = squareEdge(0.75, 0.75, 0.29, rng());
+          tx = point.x;
+          ty = point.y;
         } else {
           const u = rng();
           tx = 0.86 - u * 0.72 + (rng() - 0.5) * 0.02;
@@ -61,8 +78,9 @@ export function HeroAnimation() {
           sy: rng(),
           tx,
           ty,
-          delay: rng() * 1400,
+          delay: rng() * 220,
           phase: rng() * Math.PI * 2,
+          tone: rng(),
         });
       }
     };
@@ -85,8 +103,8 @@ export function HeroAnimation() {
     // faintly behind text on mobile)
     const glyphRect = () => {
       const mobile = w < 768;
-      const side = mobile ? Math.min(w, h) * 0.7 : Math.min(w * 0.42, h * 0.78);
-      const x0 = mobile ? (w - side) / 2 : w * 0.56 + (w * 0.42 - side) / 2;
+      const side = mobile ? Math.min(w, h) * 0.7 : Math.min(w * 0.36, h * 0.72);
+      const x0 = mobile ? (w - side) / 2 : w * 0.61 + (w * 0.37 - side) / 2;
       const y0 = (h - side) / 2;
       return { x0, y0, side };
     };
@@ -99,7 +117,7 @@ export function HeroAnimation() {
       ctx.clearRect(0, 0, w, h);
 
       // Faint coordinate grid
-      ctx.strokeStyle = "rgba(10,10,10,0.035)";
+      ctx.strokeStyle = "rgba(8,127,120,0.05)";
       ctx.lineWidth = 1;
       for (let x = 0.5; x < w; x += 80) {
         ctx.beginPath();
@@ -116,10 +134,10 @@ export function HeroAnimation() {
 
       const { x0, y0, side } = glyphRect();
       const mobile = w < 768;
-      const holdMs = 2200; // scattered phase before convergence
-      const settleMs = 3200;
+      const holdMs = 80;
+      const settleMs = 980;
 
-      const positions: { x: number; y: number; p: number }[] = [];
+      const positions: { x: number; y: number; p: number; tone: number }[] = [];
       for (const pt of points) {
         const local = reduced
           ? 1
@@ -133,7 +151,12 @@ export function HeroAnimation() {
         const breathe = reduced ? 0 : Math.sin(t * 0.0006 + pt.phase) * 1.5;
         const gx = x0 + pt.tx * side + breathe;
         const gy = y0 + pt.ty * side + breathe * 0.6;
-        positions.push({ x: sx + (gx - sx) * p, y: sy + (gy - sy) * p, p });
+        positions.push({
+          x: sx + (gx - sx) * p,
+          y: sy + (gy - sy) * p,
+          p,
+          tone: pt.tone,
+        });
       }
 
       // Sparse connecting lines while scattered (fade out as points settle)
@@ -143,7 +166,7 @@ export function HeroAnimation() {
           const b = positions[(i + 7) % positions.length];
           const alpha = 0.05 * (1 - Math.min(a.p, b.p));
           if (alpha <= 0.004) continue;
-          ctx.strokeStyle = `rgba(10,10,10,${alpha})`;
+          ctx.strokeStyle = `rgba(8,127,120,${alpha})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -152,8 +175,15 @@ export function HeroAnimation() {
       }
 
       for (const pos of positions) {
-        const shade = Math.round(150 - pos.p * 140);
-        ctx.fillStyle = `rgba(${shade},${shade},${shade},${0.55 + pos.p * 0.4})`;
+        const alpha = 0.5 + pos.p * 0.45;
+        if (pos.tone < 0.24) {
+          ctx.fillStyle = `rgba(8,127,120,${alpha})`;
+        } else if (pos.tone < 0.4) {
+          ctx.fillStyle = `rgba(217,119,6,${alpha})`;
+        } else {
+          const shade = Math.round(145 - pos.p * 132);
+          ctx.fillStyle = `rgba(${shade},${shade},${shade},${alpha})`;
+        }
         const r = 1.4 + pos.p * 0.8;
         ctx.beginPath();
         ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);

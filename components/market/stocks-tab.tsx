@@ -109,7 +109,7 @@ export function StocksTab() {
               value={regime}
               onChange={(e) => setRegime(e.target.value as Regime | "all")}
               aria-label={t("filterRegime")}
-              className="h-10 rounded-[2px] border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-foreground"
+              className="h-10 rounded-lg border border-input bg-background px-3 text-sm outline-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/15"
             >
               <option value="all">{tc("all")}</option>
               {REGIME_OPTIONS.map((r) => (
@@ -121,13 +121,13 @@ export function StocksTab() {
           </div>
 
           {rows.length === 0 ? (
-            <p className="mt-6 border border-border bg-surface p-6 text-sm text-dim">
+            <p className="mt-6 rounded-lg border border-border bg-surface p-6 text-sm text-dim">
               {t("noResults")}
             </p>
           ) : (
             <>
               {/* Desktop table */}
-              <div className="mt-5 hidden overflow-x-auto border border-border sm:block">
+              <div className="mt-5 hidden overflow-x-auto rounded-lg border border-border shadow-sm sm:block">
                 <table className="w-full text-[13px]">
                   <thead>
                     <tr className="border-b border-border bg-surface text-left">
@@ -209,7 +209,7 @@ export function StocksTab() {
               {/* Mobile stacked cards (§16.5) */}
               <ul className="mt-5 space-y-3 sm:hidden">
                 {rows.map((r) => (
-                  <li key={r.ticker} className="border border-border p-4">
+                  <li key={r.ticker} className="qp-panel p-4">
                     <div className="flex items-center justify-between">
                       <p className="figure text-base font-semibold">{r.ticker}</p>
                       <p className="figure text-sm">

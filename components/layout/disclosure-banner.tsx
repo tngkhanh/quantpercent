@@ -12,9 +12,20 @@ export async function DisclosureBanner({
 }) {
   const t = await getTranslations(variant === "legal" ? "footer" : "common");
   return (
-    <div className="border-b border-border bg-surface">
+    <div
+      className={
+        variant === "mock"
+          ? "border-b border-brand/20 bg-brand-soft/55"
+          : "border-b border-signal/20 bg-signal-soft/60"
+      }
+    >
       <div className="container-qp flex items-start gap-2 py-2.5">
-        <Info className="mt-0.5 size-3.5 shrink-0 text-dim" aria-hidden="true" />
+        <Info
+          className={`mt-0.5 size-3.5 shrink-0 ${
+            variant === "mock" ? "text-brand" : "text-signal-strong"
+          }`}
+          aria-hidden="true"
+        />
         <p className="text-[11.5px] leading-snug text-dim">
           {variant === "legal" ? t("disclaimer") : t("mockNotice")}
         </p>

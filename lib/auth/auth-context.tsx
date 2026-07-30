@@ -9,7 +9,7 @@ import {
 } from "react";
 
 /**
- * Mock authentication for the MVP — there is no backend yet.
+ * Mock authentication for the MVP. There is no backend yet.
  *
  * The session lives in localStorage and only carries a display name and
  * email; credentials are never stored or verified. This gates the UI

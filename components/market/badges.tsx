@@ -5,7 +5,7 @@ import type { PublicSignal, Regime, RiskState } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
 /**
- * State badges — meaning is carried by symbol + text label, never color
+ * State badges use a symbol and text label, never color alone.
  * alone (spec §15.1). Colors stay muted and secondary.
  */
 
@@ -29,11 +29,17 @@ export function RegimeBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 border border-border px-2 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs font-medium",
+        (regime === "bullish" || regime === "bullish_transition") &&
+          "border-positive/35 bg-positive/5 text-positive",
+        (regime === "bearish" || regime === "bearish_transition") &&
+          "border-negative/35 bg-negative/5 text-negative",
+        regime === "turbulent" &&
+          "border-signal/35 bg-signal-soft text-signal-strong",
         className
       )}
     >
-      <span aria-hidden="true" className="text-dim">
+      <span aria-hidden="true">
         {REGIME_GLYPH[regime]}
       </span>
       {t(regime)}
@@ -60,9 +66,10 @@ export function RiskBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 border border-border px-2 py-0.5 text-xs font-medium",
-        level === 4 && "border-negative/40 text-negative",
-        level === 3 && "text-caution",
+        "inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs font-medium",
+        level === 4 && "border-negative/40 bg-negative/5 text-negative",
+        level === 3 && "border-signal/35 bg-signal-soft text-signal-strong",
+        level === 1 && "border-positive/30 bg-positive/5 text-positive",
         className
       )}
     >
@@ -87,10 +94,17 @@ export function SignalBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center border px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.08em]",
-        signal === "high_risk"
-          ? "border-negative/40 text-negative"
-          : "border-foreground text-foreground",
+        "inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.08em]",
+        signal === "bullish" &&
+          "border-positive/35 bg-positive/5 text-positive",
+        signal === "neutral" &&
+          "border-border bg-surface text-foreground",
+        signal === "defensive" &&
+          "border-signal/35 bg-signal-soft text-signal-strong",
+        signal === "high_risk" &&
+          "border-negative/40 bg-negative/5 text-negative",
+        signal === "low_conviction" &&
+          "border-brand/35 bg-brand-soft text-brand-strong",
         className
       )}
     >
@@ -110,7 +124,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 border border-border px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em]",
+        "inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.08em]",
         status === "archived" ? "text-dim" : "text-foreground",
         className
       )}
@@ -120,8 +134,8 @@ export function StatusBadge({
         className={cn(
           "size-1.5 rounded-full",
           status === "active" && "bg-positive",
-          status === "paper_trading" && "bg-caution",
-          status === "experimental" && "bg-dim",
+          status === "paper_trading" && "bg-signal",
+          status === "experimental" && "bg-brand",
           status === "archived" && "bg-lightgray"
         )}
       />

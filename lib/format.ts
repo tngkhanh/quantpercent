@@ -52,9 +52,9 @@ export function fmtDateTime(iso: string, locale: string) {
   }).format(new Date(iso));
 }
 
-/** Direction symbol — meaning never carried by color alone (§15.1). */
+/** Direction symbol so meaning is never carried by color alone. */
 export function directionSymbol(value: number) {
   if (value > 0) return "▲";
   if (value < 0) return "▼";
-  return "—";
+  return "•";
 }

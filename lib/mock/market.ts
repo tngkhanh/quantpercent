@@ -147,7 +147,7 @@ export function getHistory(
   return { ...freshness(state), symbol, timeframe: "1D", bars };
 }
 
-/** Today's market-level state — stable for the whole day. */
+/** Today's market-level state, stable for the whole day. */
 export function marketState() {
   const rng = mulberry32(hashSeed("state", daySeed()));
   const regimeIdx = Math.floor(rng() * 2.4); // biased to the calmer states

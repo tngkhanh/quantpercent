@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { AuthNav } from "@/components/auth/auth-nav";
+import { Brand } from "@/components/brand";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
 
 const NAV_ITEMS = [
   { key: "market", href: "/market-intelligence" },
@@ -19,6 +22,9 @@ export function Header() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const hydrated = useHydrated();
+  const reduced = useReducedMotion();
+  const animate = !(hydrated && reduced);
 
   // Lock body scroll while the drawer is open (links close it on click)
   useEffect(() => {
@@ -29,16 +35,14 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
+    <header className="site-header sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
       <div className="container-qp flex h-16 items-center justify-between gap-6">
         <Link
           href="/"
-          className="flex items-baseline gap-2 text-[15px] font-semibold tracking-[-0.01em]"
+          aria-label="Quant Percent"
+          className="brand-link shrink-0"
         >
-          <span className="figure text-lg" aria-hidden="true">
-            %
-          </span>
-          Quant Percent
+          <Brand priority />
         </Link>
 
         <nav className="hidden items-center gap-7 desk:flex" aria-label="Main">
@@ -50,8 +54,8 @@ export function Header() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "text-[13px] font-medium tracking-[0.02em] transition-colors",
-                  active ? "text-foreground" : "text-dim hover:text-foreground"
+                  "nav-link text-[13px] font-medium tracking-[0.02em] transition-colors",
+                  active ? "text-brand" : "text-dim hover:text-brand"
                 )}
               >
                 {t(item.key)}
@@ -61,10 +65,10 @@ export function Header() {
           <Link
             href="/contact"
             className={cn(
-              "text-[13px] font-medium tracking-[0.02em] transition-colors",
+              "nav-link text-[13px] font-medium tracking-[0.02em] transition-colors",
               pathname.startsWith("/contact")
-                ? "text-foreground"
-                : "text-dim hover:text-foreground"
+                ? "text-brand"
+                : "text-dim hover:text-brand"
             )}
           >
             {t("contact")}
@@ -75,7 +79,7 @@ export function Header() {
 
         <button
           type="button"
-          className="desk:hidden"
+          className="rounded-md p-2 transition-colors hover:bg-surface desk:hidden"
           aria-label={open ? t("closeMenu") : t("openMenu")}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -85,36 +89,42 @@ export function Header() {
       </div>
 
       {/* Full-screen mobile drawer (§6) */}
-      {open && (
-        <nav
-          className="fixed inset-x-0 bottom-0 top-16 z-50 flex flex-col overflow-y-auto bg-background desk:hidden"
-          aria-label="Mobile"
-        >
-          <div className="container-qp flex flex-1 flex-col py-6">
-            {[{ key: "home", href: "/" } as const, ...NAV_ITEMS].map((item) => (
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            className="fixed inset-x-0 bottom-0 top-16 z-50 flex flex-col overflow-y-auto bg-background desk:hidden"
+            aria-label="Mobile"
+            initial={animate ? { opacity: 0, y: -10 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            exit={animate ? { opacity: 0, y: -8 } : undefined}
+            transition={{ duration: animate ? 0.24 : 0 }}
+          >
+            <div className="container-qp flex flex-1 flex-col py-6">
+              {[{ key: "home", href: "/" } as const, ...NAV_ITEMS].map((item) => (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="border-b border-border py-5 text-xl font-medium tracking-normal transition-[color,padding] duration-200 hover:pl-2 hover:text-brand"
+                >
+                  {t(item.key)}
+                </Link>
+              ))}
               <Link
-                key={item.key}
-                href={item.href}
+                href="/contact"
                 onClick={() => setOpen(false)}
-                className="border-b border-border py-5 text-xl font-medium tracking-[-0.01em]"
+                className="border-b border-border py-5 text-xl font-medium tracking-normal transition-[color,padding] duration-200 hover:pl-2 hover:text-brand"
               >
-                {t(item.key)}
+                {t("contact")}
               </Link>
-            ))}
-            <Link
-              href="/contact"
-              onClick={() => setOpen(false)}
-              className="border-b border-border py-5 text-xl font-medium tracking-[-0.01em]"
-            >
-              {t("contact")}
-            </Link>
-            <AuthNav variant="mobile" onNavigate={() => setOpen(false)} />
-            <div className="py-6">
-              <LanguageSwitcher />
+              <AuthNav variant="mobile" onNavigate={() => setOpen(false)} />
+              <div className="py-6">
+                <LanguageSwitcher />
+              </div>
             </div>
-          </div>
-        </nav>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

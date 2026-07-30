@@ -1,5 +1,5 @@
 /**
- * Model catalogue (spec §24) — models are added/hidden here, never
+ * Model catalogue (spec §24): models are added or hidden here, never
  * hard-coded in components. Localized copy lives alongside metadata so a
  * new model is a single entry in this file.
  */
@@ -26,17 +26,20 @@ export interface ModelConfig {
   status: ModelStatus;
   visibility: "public" | "hidden";
   /**
-   * Who can open the model's outputs. Set "members" to require sign-in —
+   * Who can open the model's outputs. Set "members" to require sign-in.
    * the card is blurred behind a lock and the detail page is gated.
    * This is the single switch for deciding which models stay previewable.
    */
   access: "public" | "members";
   featured: boolean;
   version: string;
+  updatedAt?: string;
+  sparkline?: number[];
+  sparklineLabel?: Localized;
   horizons: number[];
   show_performance: boolean;
   show_forecast: boolean;
-  show_internal_signal: false; // never true — internal signals are not published
+  show_internal_signal: false; // Never true because internal signals are not published.
   strategySlug?: string;
   tagline: Localized;
   keyOutput: Localized;
@@ -58,51 +61,57 @@ export interface ModelConfig {
 export const MODELS: ModelConfig[] = [
   {
     slug: "raemf-mc",
-    name: "RAEMF-MC",
+    name: "RAEMF-VB-MC",
     code: "QP-F01",
     markets: ["VNINDEX"],
     category: "forecasting",
-    status: "active",
+    status: "experimental",
     visibility: "public",
     access: "public",
     featured: true,
-    version: "1.2.0",
-    horizons: [1, 5, 10, 20],
+    version: "0.3.0",
+    updatedAt: "2026-07-25T00:00:00.000Z",
+    sparkline: [54.61, 58.95, 64.62],
+    sparklineLabel: {
+      vi: "Tỷ lệ dự báo đúng tăng hoặc giảm",
+      en: "Correct up-or-down forecasts by period",
+    },
+    horizons: [20, 40, 60],
     show_performance: false,
-    show_forecast: true,
+    show_forecast: false,
     show_internal_signal: false,
     tagline: {
-      vi: "Dự báo đa chân trời nhận biết regime, kiểm định bằng Monte Carlo.",
-      en: "Regime-aware explainable multi-horizon forecasting with Monte Carlo.",
+      vi: "Ước lượng VN-Index có thể tăng hoặc giảm trong phạm vi nào ở 20, 40 và 60 phiên.",
+      en: "Estimates how far the VN-Index could rise or fall over 20, 40 and 60 sessions.",
     },
     keyOutput: {
-      vi: "Dự báo VN-Index 1–20 ngày kèm khoảng tin cậy",
-      en: "VN-Index 1–20 day forecasts with confidence intervals",
+      vi: "Phạm vi tăng giảm và rủi ro cho 20, 40 và 60 phiên",
+      en: "Possible returns and risks over 20, 40 and 60 sessions",
     },
     description: {
       objective: {
-        vi: "Dự báo VN-Index trên nhiều chân trời (1, 5, 10, 20 ngày) kèm xác suất regime, khoảng dự báo và mô phỏng rủi ro.",
-        en: "Forecast the VN-Index across multiple horizons (1, 5, 10, 20 days) with regime probabilities, forecast intervals and risk simulation.",
+        vi: "Ước lượng VN-Index có thể tăng hoặc giảm trong phạm vi nào sau 20, 40 và 60 phiên, đồng thời đo khả năng xảy ra các mức thua lỗ.",
+        en: "Estimate how far VN-Index could rise or fall over 20, 40 and 60 sessions, including the chance of different loss levels.",
       },
       intuition: {
-        vi: "Hành vi thị trường thay đổi theo trạng thái. Một mô hình biết mình đang ở regime nào sẽ dự báo tốt hơn một mô hình coi mọi giai đoạn như nhau.",
-        en: "Market behavior changes with its state. A model that knows which regime it is in forecasts better than one that treats all periods alike.",
+        vi: "Quan hệ giữa các biến thị trường có thể thay đổi theo từng giai đoạn. Mô hình vì vậy sử dụng trạng thái thị trường như một phần bối cảnh của dự báo.",
+        en: "Relationships between market variables can change over time. The model therefore uses market state as part of the forecast context.",
       },
       modelType: {
-        vi: "Tổ hợp mô hình chuỗi thời gian có điều kiện regime, kết hợp mô phỏng Monte Carlo cho phân phối kết quả.",
-        en: "An ensemble of regime-conditioned time-series models combined with Monte Carlo simulation of outcome distributions.",
+        vi: "Kết hợp mô hình nhận biết trạng thái thị trường với nhiều kịch bản mô phỏng để tạo ra một phạm vi kết quả thay vì chỉ một con số.",
+        en: "The system combines models that recognise market states with many simulated scenarios, producing a range of possible outcomes instead of one number.",
       },
       validation: {
-        vi: "Walk-forward theo thời gian, kiểm định ngoài mẫu niêm phong, đánh giá coverage của khoảng dự báo và so sánh benchmark naive.",
-        en: "Walk-forward in time, sealed out-of-sample validation, forecast-interval coverage evaluation and naive-benchmark comparison.",
+        vi: "Kiểm tra lần lượt theo thời gian trên dữ liệu chưa dùng để xây dựng mô hình; so sánh với cách dự báo đơn giản và đo xem kết quả thực tế có nằm trong phạm vi đã dự báo hay không.",
+        en: "The model is tested in time order on data not used to build it, compared with a simple forecast and checked against actual outcomes.",
       },
       outputs: {
-        vi: ["Dự báo trung tâm theo chân trời", "Khoảng dự báo 95%", "Xác suất tăng/giảm", "Xác suất regime", "Biến động dự báo"],
-        en: ["Central forecast per horizon", "95% forecast intervals", "Up/down probabilities", "Regime probabilities", "Forecast volatility"],
+        vi: ["Kết quả ở trung tâm cho từng thời hạn", "Phạm vi dự báo 95%", "Khả năng tăng hoặc giảm", "Khả năng của từng trạng thái thị trường", "Mức biến động dự kiến"],
+        en: ["Central result for each period", "95% forecast range", "Chance of a rise or fall", "Chance of each market state", "Expected volatility"],
       },
       limitations: {
-        vi: ["Không dự báo được cú sốc ngoại sinh", "Độ chính xác giảm ở chân trời dài", "Phụ thuộc chất lượng dữ liệu đầu vào"],
-        en: ["Cannot anticipate exogenous shocks", "Accuracy degrades at longer horizons", "Dependent on input data quality"],
+        vi: ["Không thể dự đoán đầy đủ các sự kiện bất ngờ bên ngoài thị trường", "Sai số có thể tăng ở thời hạn dài", "Kết quả phụ thuộc vào chất lượng dữ liệu đầu vào"],
+        en: ["Cannot fully anticipate unexpected external events", "Errors may grow over longer periods", "Results depend on input data quality"],
       },
     },
   },
@@ -112,47 +121,168 @@ export const MODELS: ModelConfig[] = [
     code: "QP-F02",
     markets: ["VNINDEX", "VN30"],
     category: "forecasting",
-    status: "active",
+    status: "experimental",
     visibility: "public",
     access: "public",
     featured: true,
-    version: "1.0.3",
-    horizons: [1, 5, 10],
+    version: "1.0.0",
+    updatedAt: "2026-07-15T00:00:00.000Z",
+    sparkline: [1.23, 2.82, 3.99, 5.73, 8.17, 9.84],
+    sparklineLabel: {
+      vi: "Sai số dự báo theo từng thời hạn",
+      en: "Forecast error by period",
+    },
+    horizons: [1, 5, 10, 20, 40, 60],
     show_performance: false,
-    show_forecast: true,
+    show_forecast: false,
     show_internal_signal: false,
     tagline: {
-      vi: "Random forest nhận biết regime với khả năng giải thích theo đặc trưng và chân trời.",
-      en: "Regime-aware random forest with feature and horizon explainability.",
+      vi: "Dự báo VN-Index, tự chuyển về phương án đơn giản khi mô hình học máy chưa đủ tốt.",
+      en: "Forecasts the VN-Index and falls back to a simple method when machine learning is not good enough.",
     },
     keyOutput: {
-      vi: "Dự báo có giải thích cho VN-Index và VN30",
-      en: "Explainable forecasts for VN-Index and VN30",
+      vi: "Phạm vi dự báo và khả năng giảm từ đỉnh của VN-Index",
+      en: "Forecast ranges and chances of a decline from peak",
     },
     description: {
       objective: {
-        vi: "Dự báo thị trường theo chân trời với trọng tâm là khả năng giải thích: đặc trưng nào đang dẫn dắt dự báo và độ bất định đi kèm.",
-        en: "Horizon-based market forecasting focused on explainability: which factors drive the forecast and with what uncertainty.",
+        vi: "Dự báo VN-Index theo nhiều thời hạn, đồng thời ước lượng phạm vi kết quả và khả năng giảm từ đỉnh.",
+        en: "Forecast VN-Index over several periods, including a possible range and the chance of a decline from a previous peak.",
       },
       intuition: {
-        vi: "Một dự báo chỉ hữu ích khi hiểu được vì sao nó ra như vậy. Cây quyết định tổ hợp cho phép đo đóng góp của từng nhóm đặc trưng.",
-        en: "A forecast is only useful when you understand why it says what it says. Tree ensembles let us measure each factor group's contribution.",
+        vi: "Việc theo dõi mức đóng góp của từng nhóm dữ liệu giúp người đọc hiểu cơ sở của dự báo. Mức đóng góp không đồng nghĩa với quan hệ nhân quả.",
+        en: "Tracking each factor group's contribution helps readers understand the basis of a forecast. Contribution does not imply causation.",
       },
       modelType: {
-        vi: "Random forest điều kiện theo regime với phân rã đóng góp đặc trưng và ước lượng bất định.",
-        en: "Regime-conditioned random forest with feature-contribution decomposition and uncertainty estimation.",
+        vi: "Mô hình rừng ngẫu nhiên (Random Forest) được so sánh với một cách dự báo cơ sở. Hệ thống tự dùng phương án đơn giản nếu học máy chưa tốt hơn.",
+        en: "A Random Forest is compared with a simple reference forecast. The system automatically uses the simpler option when machine learning is not better.",
       },
       validation: {
-        vi: "Time-series split, expanding window, kiểm tra ổn định đặc trưng giữa các giai đoạn.",
-        en: "Time-series splits, expanding windows, and feature-stability checks across periods.",
+        vi: "Dữ liệu được chia đúng theo thời gian. Mô hình chỉ học từ quá khứ rồi mới được thử trên giai đoạn tiếp theo.",
+        en: "Data is divided in time order. The model learns only from the past and is then tested on the following period.",
       },
       outputs: {
-        vi: ["Dự báo theo chân trời", "Nhóm đặc trưng dẫn dắt", "Đánh giá bất định", "Trạng thái regime"],
-        en: ["Per-horizon forecasts", "Leading factor groups", "Uncertainty assessment", "Regime state"],
+        vi: ["Dự báo theo từng thời hạn", "Phạm vi kết quả", "Khả năng giảm từ đỉnh", "Trạng thái thị trường"],
+        en: ["Forecast for each period", "Possible outcome range", "Chance of a decline from peak", "Market state"],
       },
       limitations: {
         vi: ["Giải thích ở mức nhóm đặc trưng, không phải quan hệ nhân quả", "Nhạy với thay đổi cấu trúc thị trường"],
         en: ["Explanations are at factor-group level, not causal", "Sensitive to structural market changes"],
+      },
+    },
+  },
+  {
+    slug: "dynamic-graph",
+    name: "DynamicGraph",
+    code: "QP-R02",
+    markets: ["VN30"],
+    category: "risk",
+    status: "experimental",
+    visibility: "public",
+    access: "public",
+    featured: true,
+    version: "0.1.0",
+    updatedAt: "2026-07-29T00:00:00.000Z",
+    sparkline: [
+      82.47, 80.37, 83.83, 81.72, 86.08, 83.77, 83.5, 86.24, 83.35,
+      85.35, 80.71, 84.62,
+    ],
+    sparklineLabel: {
+      vi: "Mức liên kết giữa các cổ phiếu gần đây",
+      en: "Recent connection level among stocks",
+    },
+    horizons: [5, 10, 20, 40],
+    show_performance: false,
+    show_forecast: false,
+    show_internal_signal: false,
+    tagline: {
+      vi: "Cho biết các cổ phiếu VN30 đang liên kết với nhau ra sao và khi nào khả năng đa dạng hóa suy giảm.",
+      en: "Shows how VN30 stocks move together and when diversification may weaken.",
+    },
+    keyOutput: {
+      vi: "Bản đồ liên kết cổ phiếu và mức căng thẳng của VN30",
+      en: "Stock connection map and VN30 stress level",
+    },
+    description: {
+      objective: {
+        vi: "Mô tả cấu trúc phụ thuộc biến đổi theo thời gian giữa các cổ phiếu VN30 sau khi loại ảnh hưởng chung của thị trường.",
+        en: "Describe time-varying dependence among VN30 stocks after removing their shared market component.",
+      },
+      intuition: {
+        vi: "Khi nhiều cổ phiếu liên kết chặt hơn, khả năng đa dạng hóa có thể suy giảm. Mạng giúp quan sát hiện tượng này nhưng không cho biết giá sẽ tăng hay giảm.",
+        en: "When stocks become more tightly connected, diversification may weaken. The network observes this structure but does not predict price direction.",
+      },
+      modelType: {
+        vi: "Mạng tương quan riêng phần 60 phiên, ước lượng bằng Ledoit–Wolf và Graphical Lasso, kèm chỉ số độ trung tâm và cộng đồng.",
+        en: "A 60-session relationship map, using established statistical methods to identify strongly connected stocks and groups.",
+      },
+      validation: {
+        vi: "Mô hình được kiểm tra 20 lần theo thứ tự thời gian, có khoảng cách giữa dữ liệu học và dữ liệu kiểm tra để tránh nhìn trước. Phần dự báo căng thẳng chưa tốt hơn cách dự báo đơn giản.",
+        en: "The model was tested 20 times in chronological order, with gaps between learning and test data to prevent looking ahead. Its stress forecast did not beat a simple method.",
+      },
+      outputs: {
+        vi: ["Mạng phụ thuộc VN30", "Điểm căng thẳng cấu trúc", "Độ trung tâm của từng cổ phiếu", "Cụm cổ phiếu liên kết"],
+        en: ["VN30 dependency network", "Structural stress score", "Stock centrality", "Dependency communities"],
+      },
+      limitations: {
+        vi: ["Không dự báo giá và không chứng minh quan hệ nguyên nhân–kết quả", "Dùng danh sách VN30 hiện tại cho cả dữ liệu quá khứ nên có thể bỏ sót các cổ phiếu đã bị loại", "Phần dự báo căng thẳng chưa tốt hơn cách dùng tần suất lịch sử"],
+        en: ["Does not forecast price or establish causality", "Uses the current VN30 list historically and therefore has survivorship bias", "Stress forecasting has not beaten historical frequency"],
+      },
+    },
+  },
+  {
+    slug: "msdp",
+    name: "MSDP",
+    code: "QP-F03",
+    markets: ["VNINDEX"],
+    category: "forecasting",
+    status: "experimental",
+    visibility: "public",
+    access: "public",
+    featured: true,
+    version: "0.1.0",
+    updatedAt: "2026-07-22T00:00:00.000Z",
+    sparkline: [90.24, 88.55, 87.95],
+    sparklineLabel: {
+      vi: "Độ tin cậy của phạm vi dự báo",
+      en: "Reliability of the forecast range",
+    },
+    horizons: [5, 20, 60],
+    show_performance: false,
+    show_forecast: false,
+    show_internal_signal: false,
+    tagline: {
+      vi: "Ước lượng phạm vi tăng giảm, mức giảm từ đỉnh và biến động của VN-Index ở nhiều thời hạn.",
+      en: "Estimates possible VN-Index returns, declines from peak and volatility over several periods.",
+    },
+    keyOutput: {
+      vi: "Khả năng tăng, phạm vi kết quả và rủi ro giảm giá",
+      en: "Chance of rising, possible outcomes and downside risk",
+    },
+    description: {
+      objective: {
+        vi: "Ước lượng phạm vi VN-Index có thể tăng hoặc giảm sau 5, 20 và 60 phiên thay vì chỉ đưa ra một con số.",
+        en: "Estimate how far VN-Index could rise or fall over 5, 20 and 60 sessions instead of giving only one number.",
+      },
+      intuition: {
+        vi: "Nhịp ngắn, trung, dài và biến động có thể chứa thông tin khác nhau. Mô hình học cách phối hợp bốn góc nhìn riêng cho từng thời hạn.",
+        en: "Short, medium, long and volatility views can carry different information. The model learns a separate mix for each horizon.",
+      },
+      modelType: {
+        vi: "Bốn thành phần quan sát thị trường ở các khoảng thời gian khác nhau. Kết quả được hiệu chỉnh để phạm vi dự báo sát thực tế hơn.",
+        en: "Four components observe the market over different periods. The result is adjusted so the forecast range better matches real outcomes.",
+      },
+      validation: {
+        vi: "Dữ liệu được chia theo thời gian thành phần xây dựng, hiệu chỉnh và kiểm tra. Mô hình được thử với 50 phương án, chạy lại 3 lần và lấy mẫu lại 1.000 lần để đo độ ổn định.",
+        en: "Data is divided in time order for building, adjusting and testing. The model tried 50 settings, was run three times and checked with 1,000 repeated samples.",
+      },
+      outputs: {
+        vi: ["Phạm vi tăng hoặc giảm", "Khả năng VN-Index tăng", "Mức giảm từ đỉnh có thể xảy ra", "Mức biến động dự kiến", "Mức đóng góp của bốn thành phần"],
+        en: ["Possible rise or fall range", "Chance that VN-Index rises", "Possible decline from peak", "Expected volatility", "Contribution of four components"],
+      },
+      limitations: {
+        vi: ["Chưa chứng minh được ưu thế dự báo điểm", "Khoảng dự báo dài hạn rất rộng", "Quy trình huấn luyện lại production và hiệu chỉnh OOF chưa hoàn tất"],
+        en: ["Not yet proven better at predicting one number", "Long-term forecast ranges are very wide", "Full retraining and final operational checks are incomplete"],
       },
     },
   },
@@ -162,12 +292,12 @@ export const MODELS: ModelConfig[] = [
     code: "QP-T01",
     markets: ["VN30F1M"],
     category: "trading_system",
-    // Frozen and validated, but not yet in paper trading — the research
+    // Frozen and validated, but not yet in paper trading. The research
     // project still has open validation gates before deployment.
     status: "experimental",
     visibility: "public",
     access: "public",
-    featured: true,
+    featured: false,
     version: "2.1.0",
     horizons: [1],
     show_performance: true,
@@ -175,12 +305,12 @@ export const MODELS: ModelConfig[] = [
     show_internal_signal: false,
     strategySlug: "vn30f1m-walk-forward",
     tagline: {
-      vi: "Hệ thống giao dịch định lượng cho hợp đồng tương lai VN30F1M, vận hành bởi mô hình học tăng cường sâu.",
-      en: "A quantitative trading system for VN30F1M index futures, driven by deep reinforcement learning.",
+      vi: "Hệ thống giao dịch có quy tắc cho hợp đồng tương lai VN30F1M, hiện mới được thử nghiệm trên dữ liệu quá khứ.",
+      en: "A rule-based VN30F1M futures system currently tested only on historical data.",
     },
     keyOutput: {
-      vi: "Hiệu suất tổng hợp qua ba lần kiểm định độc lập",
-      en: "Aggregate performance across three independent validation runs",
+      vi: "Kết quả của ba lần thử nghiệm độc lập",
+      en: "Results from three independent tests",
     },
     description: {
       objective: {
@@ -188,31 +318,31 @@ export const MODELS: ModelConfig[] = [
         en: "Systematic intraday trading of VN30F1M futures with adaptive risk management.",
       },
       intuition: {
-        vi: "Phái sinh thanh khoản cao là nơi kỷ luật thuật toán có lợi thế rõ nhất so với quyết định cảm tính.",
-        en: "Liquid derivatives are where algorithmic discipline holds its clearest edge over discretionary decisions.",
+        vi: "Hệ thống sử dụng cùng một bộ quy tắc để xử lý dữ liệu và quản trị rủi ro, nhằm giảm sự thiếu nhất quán trong quyết định giao dịch.",
+        en: "The system applies the same rules to data processing and risk management to reduce inconsistency in trading decisions.",
       },
       modelType: {
-        vi: "Hệ thống giao dịch định lượng nhiều lớp: tín hiệu, nhận diện trạng thái và quản trị rủi ro. Chi tiết kiến trúc không được công khai.",
-        en: "A multi-layer quantitative trading system: signals, state detection and risk management. Architecture details are not disclosed.",
+        vi: "Hệ thống gồm ba phần chính: đọc tín hiệu thị trường, quyết định giao dịch và kiểm soát rủi ro. Quy tắc mua bán chi tiết không được công khai.",
+        en: "The system has three main parts: reading market signals, making trade decisions and controlling risk. Detailed trading rules are not published.",
       },
       validation: {
-        vi: "Kiểm định ngoài mẫu trên năm niêm phong, walk-forward theo từng năm, chạy đa hạt giống với khoảng tin cậy bootstrap, và mô phỏng khớp lệnh sát thực tế (giá nhảy qua mức dừng, phiên ATC, ngày đáo hạn, chi phí giao dịch).",
-        en: "Out-of-sample validation on a sealed year, year-by-year walk-forward, multi-seed runs with bootstrap confidence intervals, and realistic execution simulation (gaps through stops, ATC sessions, expiry days, transaction costs).",
+        vi: "Hệ thống được thử trên các năm dữ liệu chưa dùng để xây dựng mô hình và được chạy lại 50 lần để xem kết quả có ổn định hay không. Mô phỏng có tính đến giá mở cửa vượt mức dừng lỗ, phiên ATC, ngày đáo hạn và chi phí giao dịch.",
+        en: "The system was tested on years not used to build the model and run 50 times to check stability. The simulation includes opening prices beyond stop levels, ATC sessions, expiry days and transaction costs.",
       },
       outputs: {
-        vi: ["Equity curve tổng hợp", "Drawdown", "Phân phối lợi nhuận từng lệnh", "Chỉ tiêu rủi ro", "Độ nhạy theo chi phí giao dịch"],
-        en: ["Aggregate equity curve", "Drawdown", "Per-trade profit distribution", "Risk metrics", "Transaction-cost sensitivity"],
+        vi: ["Đường tăng trưởng vốn", "Mức giảm từ đỉnh", "Phân bố lợi nhuận từng lệnh", "Chỉ số rủi ro", "Ảnh hưởng của chi phí giao dịch"],
+        en: ["Portfolio value over time", "Decline from peak", "Profit or loss for each trade", "Risk measures", "Effect of transaction costs"],
       },
       limitations: {
         vi: [
           "Không công khai tín hiệu vào lệnh, vị thế hiện tại, tham số hay logic chiến lược",
-          "Chưa vận hành paper trading hoặc giao dịch thực — mọi kết quả đều là mô phỏng",
-          "Hướng giao dịch chưa ổn định giữa các hạt giống khởi tạo; đang xử lý bằng hướng tổ hợp nhiều hạt giống",
+          "Chưa vận hành giao dịch thử nghiệm hoặc giao dịch thực tế; toàn bộ kết quả hiện tại là mô phỏng",
+          "Hướng giao dịch chưa ổn định giữa các lần chạy; nhóm nghiên cứu đang đánh giá phương án kết hợp nhiều lần chạy",
         ],
         en: [
           "Entry signals, current positions, parameters and strategy logic are not published",
-          "No paper trading or live trading yet — every result is simulated",
-          "Trade direction is not yet stable across initialisation seeds; being addressed with a multi-seed ensemble",
+          "No paper trading or live trading yet. Every result is simulated",
+          "Trade direction is not yet stable across repeated runs; the research team is testing a way to combine multiple runs",
         ],
       },
     },
@@ -220,42 +350,42 @@ export const MODELS: ModelConfig[] = [
       {
         title: { vi: "Tầng tín hiệu", en: "Signal layer" },
         text: {
-          vi: "Ba hệ thống tín hiệu độc lập, mỗi hệ nhìn thị trường qua một lăng kính riêng — chu kỳ, xu hướng và động lượng — cung cấp góc nhìn đa chiều cho mô hình trung tâm.",
-          en: "Three independent signal systems, each viewing the market through its own lens — cycle, trend and momentum — giving the central model a multi-angle view.",
+          vi: "Ba nhóm tín hiệu cùng quan sát chu kỳ, xu hướng và sức mạnh của chuyển động giá. Chúng cung cấp nhiều góc nhìn trước khi hệ thống đưa ra quyết định.",
+          en: "Three independent signal systems view the market through cycle, trend and momentum, giving the central model a multi-angle view.",
         },
       },
       {
         title: { vi: "Bộ não quyết định", en: "Decision core" },
         text: {
-          vi: "Mạng LSTM ghi nhớ 255 nến M5 gần nhất (khoảng một tuần giao dịch), kết hợp học tăng cường PPO để quyết định vào lệnh và thoát lệnh theo mức độ tự tin — không phải quyết định nhị phân.",
-          en: "An LSTM network remembering the last 255 M5 bars (about one trading week), combined with PPO reinforcement learning to size entry and exit decisions by confidence rather than as binary calls.",
+          vi: "Mô hình đọc 255 khoảng dữ liệu 5 phút gần nhất để tìm mẫu biến động. Sau đó, phương pháp học từ thử–sai (PPO) chọn thời điểm vào hoặc thoát lệnh theo mức tin cậy của hệ thống.",
+          en: "An LSTM network processes the latest 255 five-minute intervals, combined with PPO reinforcement learning to produce entry and exit decisions based on the model's confidence.",
         },
       },
       {
         title: { vi: "Nhận diện trạng thái thị trường", en: "Market regime detection" },
         text: {
-          vi: "Mô hình Hidden Markov phân loại thị trường theo thời gian thực thành bốn trạng thái — dòng tiền tăng, dòng tiền giảm, đi ngang, hỗn loạn — với hai mô hình riêng cho phiên sáng và phiên chiều.",
-          en: "A Hidden Markov model classifies the market in real time into four states — bullish flow, bearish flow, sideways and chaotic — with separate models for the morning and afternoon sessions.",
+          vi: "Hệ thống nhận biết bốn trạng thái: tăng, giảm, đi ngang và biến động mạnh. Phiên sáng và phiên chiều được xử lý riêng vì hành vi thị trường có thể khác nhau.",
+          en: "A Hidden Markov model classifies the data into four market states: bullish flow, bearish flow, sideways and turbulent. Morning and afternoon sessions use separate models.",
         },
       },
       {
         title: { vi: "Quản trị rủi ro thích ứng", en: "Adaptive risk management" },
         text: {
-          vi: "Dừng lỗ và trailing stop tự co giãn theo biến động dự báo (GARCH), được quét ở độ phân giải từng phút thay vì mỗi nến năm phút — bám sát cách sàn theo dõi lệnh trong thực tế.",
-          en: "Stop-loss and trailing stops flex with forecast volatility (GARCH) and are scanned at one-minute resolution rather than once per five-minute bar — matching how an exchange tracks stops in practice.",
+          vi: "Mức dừng lỗ được nới hoặc thu hẹp theo mức biến động dự kiến: thị trường biến động mạnh thì khoảng dừng rộng hơn. Điều kiện dừng được kiểm tra từng phút.",
+          en: "Stop-loss and trailing-stop levels adjust to forecast volatility using GARCH. Stop conditions are evaluated on one-minute data rather than every five minutes.",
         },
       },
       {
-        title: { vi: "Mô phỏng sát thực tế", en: "Faithful execution simulation" },
+        title: { vi: "Mô phỏng khớp lệnh", en: "Execution simulation" },
         text: {
-          vi: "Khớp lệnh tại giá thực khi thị trường nhảy qua mức dừng, lệnh rơi vào phiên ATC được đẩy sang giá mở cửa hôm sau, tất toán bắt buộc ngày đáo hạn, và tính chi phí giao dịch.",
-          en: "Fills at the real price when the market gaps through a stop, orders landing in the ATC session deferred to the next day's open, forced settlement on expiry days, and transaction costs applied.",
+          vi: "Mô phỏng khớp lệnh tại giá mở cửa khi thị trường vượt qua mức dừng, chuyển lệnh phát sinh trong phiên ATC sang giá mở cửa hôm sau, tất toán vào ngày đáo hạn và tính chi phí giao dịch.",
+          en: "The simulation fills at the open when the market gaps through a stop, defers orders arising in the ATC session to the next day's open, settles positions on expiry days and applies transaction costs.",
         },
       },
       {
-        title: { vi: "Kỷ luật chống rò rỉ dữ liệu", en: "Anti-leakage discipline" },
+        title: { vi: "Không nhìn trước tương lai", en: "Anti-leakage discipline" },
         text: {
-          vi: "Mọi thành phần có học từ dữ liệu chỉ được thấy dữ liệu trước mốc huấn luyện. Bộ kiểm định và bộ test được niêm phong, không dùng để tinh chỉnh; bộ test chỉ mở đúng một lần.",
+          vi: "Mô hình chỉ được học từ dữ liệu đã có trong quá khứ. Dữ liệu dùng để kiểm tra không được dùng để điều chỉnh mô hình, và bộ dữ liệu cuối chỉ được mở một lần.",
           en: "Every component that learns from data sees only data before the training cutoff. Validation and test sets are sealed off from tuning; the test set is opened exactly once.",
         },
       },
@@ -270,43 +400,43 @@ export const MODELS: ModelConfig[] = [
     status: "active",
     visibility: "public",
     access: "public",
-    featured: true,
+    featured: false,
     version: "1.1.0",
     horizons: [5, 20],
     show_performance: false,
     show_forecast: true,
     show_internal_signal: false,
     tagline: {
-      vi: "Hệ thống phân tích và xếp hạng cổ phiếu VN30.",
-      en: "An analytics and ranking system for VN30 stocks.",
+      vi: "So sánh các cổ phiếu VN30 theo xu hướng, mức biến động và rủi ro.",
+      en: "Compares VN30 stocks by trend, volatility and risk.",
     },
     keyOutput: {
-      vi: "Ranking, risk score và trạng thái kỹ thuật cho 30 cổ phiếu",
-      en: "Ranking, risk scores and technical state for 30 stocks",
+      vi: "Thứ hạng và mức rủi ro của 30 cổ phiếu VN30",
+      en: "Rankings and risk levels for 30 VN30 stocks",
     },
     description: {
       objective: {
-        vi: "Xếp hạng tương đối các cổ phiếu VN30 theo tổ hợp định giá, trạng thái kỹ thuật, rủi ro và regime ngành.",
+        vi: "Xếp hạng tương đối các cổ phiếu VN30 dựa trên tổ hợp định giá, trạng thái kỹ thuật, rủi ro và trạng thái của nhóm ngành.",
         en: "Relative ranking of VN30 stocks by a composite of valuation, technical state, risk and sector regime.",
       },
       intuition: {
-        vi: "So sánh tương đối trong một rổ đồng nhất ổn định hơn dự báo tuyệt đối từng mã riêng lẻ.",
-        en: "Relative comparison within a homogeneous basket is more stable than absolute forecasts of individual names.",
+        vi: "So sánh các cổ phiếu trong cùng rổ giúp thể hiện vị trí tương đối của từng mã. Kết quả xếp hạng không phải dự báo giá hay khuyến nghị mua bán.",
+        en: "Comparing stocks within the same basket shows each stock's relative position. The ranking is neither a price forecast nor a trading recommendation.",
       },
       modelType: {
-        vi: "Mô hình xếp hạng đa yếu tố với chuẩn hóa cross-sectional và điều chỉnh theo regime.",
+        vi: "Mô hình xếp hạng đa yếu tố, chuẩn hóa các cổ phiếu tại cùng một thời điểm và điều chỉnh theo trạng thái thị trường.",
         en: "A multi-factor ranking model with cross-sectional normalization and regime adjustment.",
       },
       validation: {
-        vi: "Đánh giá rank stability, thông tin dự báo tương đối (IC) ngoài mẫu theo thời gian.",
+        vi: "Đánh giá độ ổn định của thứ hạng và khả năng phân biệt tương đối trên dữ liệu chưa dùng để huấn luyện.",
         en: "Rank-stability evaluation and out-of-sample relative information coefficients over time.",
       },
       outputs: {
-        vi: ["Ranking hàng ngày", "Mức định giá tương đối", "Trạng thái kỹ thuật", "Risk score", "Regime ngành"],
+        vi: ["Xếp hạng hằng ngày", "Mức định giá tương đối", "Trạng thái kỹ thuật", "Điểm rủi ro", "Trạng thái nhóm ngành"],
         en: ["Daily rankings", "Relative valuation", "Technical state", "Risk score", "Sector regime"],
       },
       limitations: {
-        vi: ["Ranking là tương đối, không phải khuyến nghị mua bán", "Chỉ phủ rổ VN30"],
+        vi: ["Thứ hạng chỉ mang tính tương đối, không phải khuyến nghị mua bán", "Phạm vi hiện chỉ gồm các cổ phiếu trong rổ VN30"],
         en: ["Rankings are relative, not trade recommendations", "Coverage limited to the VN30 basket"],
       },
     },
@@ -327,32 +457,32 @@ export const MODELS: ModelConfig[] = [
     show_forecast: true,
     show_internal_signal: false,
     tagline: {
-      vi: "Nhận diện trạng thái thị trường theo thời gian thực bằng Hidden Markov.",
+      vi: "Nhận biết thị trường đang tăng, giảm, đi ngang hay biến động mạnh.",
       en: "Real-time market state detection with Hidden Markov models.",
     },
     keyOutput: {
-      vi: "Xác suất regime cho các chỉ số chính",
+      vi: "Khả năng xảy ra của từng trạng thái thị trường",
       en: "Regime probabilities for the main indices",
     },
     description: {
       objective: {
-        vi: "Phân loại thị trường thành các trạng thái thống kê (tăng, giảm, đi ngang, hỗn loạn) kèm xác suất chuyển pha.",
+        vi: "Nhận biết thị trường đang tăng, giảm, đi ngang hay biến động mạnh, đồng thời ước lượng khả năng trạng thái thay đổi.",
         en: "Classify the market into statistical states (bullish, bearish, sideways, turbulent) with transition probabilities.",
       },
       intuition: {
-        vi: "Các mô hình khác cần biết bối cảnh trước khi hành động — regime là lớp bối cảnh đó.",
-        en: "Other models need context before acting — regimes are that context layer.",
+        vi: "Trạng thái thị trường cung cấp một lớp bối cảnh để các mô hình khác điều chỉnh cách diễn giải dữ liệu.",
+        en: "Other models need context before acting. Market state provides that context.",
       },
       modelType: {
-        vi: "Hidden Markov model trên đặc trưng lợi suất và biến động.",
+        vi: "Mô hình Markov ẩn dùng mức tăng giảm và biến động để nhận biết trạng thái thị trường.",
         en: "Hidden Markov model over return and volatility features.",
       },
       validation: {
-        vi: "Đánh giá độ ổn định phân loại, độ trễ nhận diện chuyển pha ngoài mẫu.",
+        vi: "Đánh giá độ ổn định của phân loại và độ trễ khi nhận diện thay đổi trạng thái trên dữ liệu chưa dùng để huấn luyện.",
         en: "Classification stability and out-of-sample transition detection latency.",
       },
       outputs: {
-        vi: ["Regime hiện tại", "Xác suất từng regime", "Ma trận chuyển pha"],
+        vi: ["Trạng thái hiện tại", "Xác suất từng trạng thái", "Khả năng chuyển từ trạng thái này sang trạng thái khác"],
         en: ["Current regime", "Per-regime probabilities", "Transition matrix"],
       },
       limitations: {
@@ -377,32 +507,32 @@ export const MODELS: ModelConfig[] = [
     show_forecast: true,
     show_internal_signal: false,
     tagline: {
-      vi: "Dự báo biến động có điều kiện cho chỉ số và phái sinh.",
+      vi: "Ước lượng giá có thể dao động mạnh đến mức nào trong 1–5 phiên tới.",
       en: "Conditional volatility forecasting for indices and derivatives.",
     },
     keyOutput: {
-      vi: "Biến động dự báo 1–5 ngày",
+      vi: "Mức biến động dự kiến trong 1–5 phiên",
       en: "1–5 day volatility forecasts",
     },
     description: {
       objective: {
-        vi: "Ước lượng và dự báo biến động có điều kiện phục vụ khoảng dự báo và quản trị rủi ro.",
+        vi: "Ước lượng mức biến động trong 1 và 5 ngày để hỗ trợ xây dựng khoảng dự báo và đánh giá rủi ro.",
         en: "Estimate and forecast conditional volatility to feed forecast intervals and risk management.",
       },
       intuition: {
-        vi: "Biến động có tính bầy đàn — giai đoạn biến động cao thường kéo dài. Điều đó dự báo được tốt hơn chính lợi suất.",
-        en: "Volatility clusters — turbulent periods persist. That is far more forecastable than returns themselves.",
+        vi: "Mức biến động thường tập trung theo từng giai đoạn: sau một phiên biến động mạnh, các phiên tiếp theo cũng có thể tiếp tục biến động mạnh. Mô hình khai thác đặc điểm này.",
+        en: "Volatility often clusters over time: large moves can be followed by further large moves. The model uses this observed pattern.",
       },
       modelType: {
-        vi: "Họ mô hình GARCH với phân phối đuôi dày.",
+        vi: "Mô hình GARCH học từ việc các giai đoạn biến động mạnh thường xuất hiện gần nhau.",
         en: "GARCH-family models with fat-tailed distributions.",
       },
       validation: {
-        vi: "Đánh giá bằng loss function chuyên cho biến động (QLIKE) ngoài mẫu.",
+        vi: "Kiểm tra trên giai đoạn dữ liệu mới bằng một thước đo chuyên dùng cho dự báo biến động (QLIKE).",
         en: "Out-of-sample evaluation with volatility-specific loss functions (QLIKE).",
       },
       outputs: {
-        vi: ["Biến động dự báo theo chân trời", "Dải biến động", "Trạng thái biến động"],
+        vi: ["Biến động dự báo theo từng thời hạn", "Khoảng biến động ước tính", "Trạng thái biến động"],
         en: ["Per-horizon volatility forecasts", "Volatility bands", "Volatility state"],
       },
       limitations: {
@@ -427,36 +557,36 @@ export const MODELS: ModelConfig[] = [
     show_forecast: false,
     show_internal_signal: false,
     tagline: {
-      vi: "Ước lượng rủi ro và drawdown tương lai bằng mô phỏng.",
+      vi: "Mô phỏng nhiều tình huống để ước lượng khả năng thua lỗ và mức giảm từ đỉnh.",
       en: "Estimating risk and future drawdowns through simulation.",
     },
     keyOutput: {
-      vi: "VaR, Expected Shortfall và phân phối drawdown",
+      vi: "Ngưỡng lỗ ước tính và mức giảm có thể xảy ra",
       en: "VaR, Expected Shortfall and drawdown distributions",
     },
     description: {
       objective: {
-        vi: "Ước lượng VaR, Expected Shortfall, phân phối drawdown và kịch bản căng thẳng cho danh mục hệ thống.",
+        vi: "Ước lượng ngưỡng lỗ VaR, tổn thất kỳ vọng, mức giảm từ đỉnh và kết quả trong các kịch bản thị trường bất lợi.",
         en: "Estimate VaR, Expected Shortfall, drawdown distributions and stress scenarios for the systematic book.",
       },
       intuition: {
-        vi: "Rủi ro thật nằm ở phân phối kết quả, không phải một con số trung bình.",
-        en: "Real risk lives in the distribution of outcomes, not in a single average.",
+        vi: "Một giá trị trung bình không phản ánh đầy đủ các trường hợp xấu. Mô hình vì vậy đánh giá cả phạm vi kết quả và xác suất của từng mức tổn thất.",
+        en: "A single average does not describe adverse cases. The model therefore estimates a range of outcomes and the probability of different loss levels.",
       },
       modelType: {
-        vi: "Monte Carlo và bootstrap trên phân phối lợi suất có điều kiện regime.",
+        vi: "Tạo nhiều kịch bản ngẫu nhiên (Monte Carlo) và lấy mẫu lại dữ liệu cũ để kiểm tra độ ổn định của kết quả.",
         en: "Monte Carlo and bootstrap over regime-conditioned return distributions.",
       },
       validation: {
-        vi: "Backtesting VaR (tỷ lệ vi phạm), kiểm tra coverage của phân vị.",
+        vi: "Đối chiếu ngưỡng VaR với dữ liệu thực tế và kiểm tra tỷ lệ kết quả nằm trong phạm vi đã ước lượng.",
         en: "VaR backtesting (violation rates) and percentile coverage checks.",
       },
       outputs: {
-        vi: ["VaR và ES theo độ tin cậy", "Phân phối drawdown", "Kịch bản stress"],
+        vi: ["VaR và tổn thất kỳ vọng theo mức tin cậy", "Phân bố mức giảm từ đỉnh", "Kịch bản thị trường bất lợi"],
         en: ["VaR and ES by confidence level", "Drawdown distributions", "Stress scenarios"],
       },
       limitations: {
-        vi: ["Phụ thuộc giả định phân phối", "Kịch bản lịch sử không phủ hết tương lai"],
+        vi: ["Kết quả phụ thuộc vào cách mô hình giả định các mức tăng giảm có thể xảy ra", "Những tình huống chưa từng xảy ra trong quá khứ có thể không được phản ánh"],
         en: ["Dependent on distributional assumptions", "Historical scenarios do not cover all futures"],
       },
     },
@@ -477,28 +607,28 @@ export const MODELS: ModelConfig[] = [
     show_forecast: false,
     show_internal_signal: false,
     tagline: {
-      vi: "Đo độ rộng thị trường qua hành vi đồng thời của các cổ phiếu thành phần.",
+      vi: "Cho biết một xu hướng đang được nhiều hay chỉ một vài cổ phiếu VN30 hỗ trợ.",
       en: "Measuring market breadth through co-movement of constituent stocks.",
     },
     keyOutput: {
-      vi: "Chỉ số độ rộng và phân kỳ (thử nghiệm)",
+      vi: "Mức độ tham gia của các cổ phiếu và cảnh báo lệch xu hướng",
       en: "Breadth and divergence indices (experimental)",
     },
     description: {
       objective: {
-        vi: "Phát hiện sớm suy yếu nội tại của xu hướng qua độ rộng tham gia của các mã thành phần.",
+        vi: "Phát hiện khi chỉ số vẫn tăng nhưng ngày càng ít cổ phiếu cùng tăng, dấu hiệu xu hướng có thể đang yếu đi.",
         en: "Detect internal trend weakening early through the breadth of constituent participation.",
       },
       intuition: {
-        vi: "Chỉ số có thể tăng trong khi phần lớn cổ phiếu đã suy yếu — phân kỳ đó mang thông tin.",
-        en: "An index can rise while most stocks already weaken — that divergence carries information.",
+        vi: "Chỉ số có thể tăng nhờ một vài cổ phiếu lớn trong khi phần còn lại đã yếu đi. Sự lệch nhau này đáng để theo dõi.",
+        en: "An index can rise while most stocks are already weakening. That difference can carry useful information.",
       },
       modelType: {
-        vi: "Tổ hợp chỉ số độ rộng chuẩn hóa cross-sectional (đang thử nghiệm).",
+        vi: "Tổ hợp các chỉ số đo mức độ tham gia của cổ phiếu, được chuẩn hóa tại cùng một thời điểm. Mô hình đang thử nghiệm.",
         en: "A composite of cross-sectionally normalized breadth measures (experimental).",
       },
       validation: {
-        vi: "Đang trong giai đoạn kiểm định giả thuyết; chưa có kết quả ngoài mẫu hoàn chỉnh.",
+        vi: "Ý tưởng vẫn đang được kiểm tra; chưa có kết quả hoàn chỉnh trên một giai đoạn dữ liệu mới.",
         en: "In hypothesis-testing stage; no complete out-of-sample results yet.",
       },
       outputs: {
@@ -506,8 +636,8 @@ export const MODELS: ModelConfig[] = [
         en: ["Breadth index", "Divergence alerts"],
       },
       limitations: {
-        vi: ["Mô hình thử nghiệm — đầu ra chưa được kiểm định đầy đủ"],
-        en: ["Experimental model — outputs not yet fully validated"],
+        vi: ["Mô hình đang thử nghiệm. Kết quả chưa được kiểm tra đầy đủ"],
+        en: ["Experimental model. Results have not yet been fully tested"],
       },
     },
   },
@@ -531,7 +661,7 @@ export const MODELS: ModelConfig[] = [
       en: "Tracking capital rotation across sector groups.",
     },
     keyOutput: {
-      vi: "Xếp hạng động lượng ngành (thử nghiệm)",
+      vi: "Xếp hạng nhóm ngành theo sức mạnh giá (thử nghiệm)",
       en: "Sector momentum rankings (experimental)",
     },
     description: {
@@ -540,15 +670,15 @@ export const MODELS: ModelConfig[] = [
         en: "Identify rotation cycles across sector groups within the VN30 basket.",
       },
       intuition: {
-        vi: "Dòng tiền không rời thị trường ngay — nó luân chuyển. Bắt được nhịp luân chuyển là bắt được cấu trúc thị trường.",
-        en: "Capital rarely leaves the market at once — it rotates. Catching that rotation reveals market structure.",
+        vi: "Tiền có thể chuyển từ nhóm ngành đang yếu sang nhóm đang mạnh. Theo dõi sự thay đổi này giúp hiểu nhóm nào đang dẫn dắt thị trường.",
+        en: "Capital rarely leaves the market at once. It moves between sectors, which can reveal changes in market structure.",
       },
       modelType: {
         vi: "Mô hình động lượng tương đối giữa nhóm ngành (đang thử nghiệm).",
         en: "Relative momentum model across sector groups (experimental).",
       },
       validation: {
-        vi: "Đang kiểm định trên dữ liệu lịch sử; chưa công bố kết quả.",
+        vi: "Đang thử trên dữ liệu quá khứ; chưa có kết quả để công bố.",
         en: "Under historical validation; no published results.",
       },
       outputs: {
@@ -556,8 +686,8 @@ export const MODELS: ModelConfig[] = [
         en: ["Sector rankings", "Rotation state"],
       },
       limitations: {
-        vi: ["Mô hình thử nghiệm — đầu ra chưa được kiểm định đầy đủ", "Phân ngành trong VN30 khá hẹp"],
-        en: ["Experimental model — outputs not yet fully validated", "Sector granularity within VN30 is limited"],
+        vi: ["Mô hình đang thử nghiệm. Kết quả chưa được kiểm tra đầy đủ", "VN30 có ít cổ phiếu trong một số nhóm ngành nên việc so sánh còn hạn chế"],
+        en: ["Experimental model. Results have not yet been fully tested", "Sector granularity within VN30 is limited"],
       },
     },
   },
@@ -577,7 +707,7 @@ export const MODELS: ModelConfig[] = [
     show_forecast: false,
     show_internal_signal: false,
     tagline: {
-      vi: "Nghiên cứu ban đầu về dòng thanh khoản (đã lưu trữ).",
+      vi: "Nghiên cứu cũ về mối liên hệ giữa khối lượng giao dịch và giá, hiện không còn cập nhật.",
       en: "Early research on liquidity flows (archived).",
     },
     keyOutput: {
@@ -586,20 +716,20 @@ export const MODELS: ModelConfig[] = [
     },
     description: {
       objective: {
-        vi: "Nghiên cứu quan hệ giữa thanh khoản giao dịch và lợi suất ngắn hạn.",
+        vi: "Tìm hiểu liệu thay đổi về khối lượng và khả năng mua bán có xuất hiện trước biến động giá ngắn hạn hay không.",
         en: "Studied the relationship between trading liquidity and short-term returns.",
       },
       intuition: {
-        vi: "Thanh khoản thay đổi trước giá trong một số giai đoạn — giả thuyết không đủ ổn định ngoài mẫu.",
-        en: "Liquidity sometimes shifts before price — the hypothesis proved insufficiently stable out of sample.",
+        vi: "Trong một số giai đoạn, thanh khoản thay đổi trước giá. Tuy nhiên, giả thuyết này không cho kết quả đủ ổn định trên dữ liệu chưa dùng để xây dựng mô hình.",
+        en: "Liquidity sometimes shifts before price. Tests showed that this idea was not stable enough on new data.",
       },
       modelType: {
-        vi: "Mô hình hồi quy trên đặc trưng thanh khoản (đã lưu trữ).",
+        vi: "Mô hình thống kê sử dụng các chỉ số về khối lượng và khả năng mua bán. Nghiên cứu đã được lưu trữ.",
         en: "Regression models over liquidity features (archived).",
       },
       validation: {
-        vi: "Không vượt qua kiểm định ổn định ngoài mẫu — được lưu trữ để tham chiếu.",
-        en: "Did not pass out-of-sample stability validation — archived for reference.",
+        vi: "Không vượt qua yêu cầu về độ ổn định trên dữ liệu chưa dùng để xây dựng mô hình, nên đã được lưu trữ để tham chiếu.",
+        en: "Did not pass stability tests on new data. Archived for reference.",
       },
       outputs: {
         vi: ["Không còn công bố đầu ra"],
@@ -625,5 +755,5 @@ export const memberModelCount = () =>
 export const previewModelCount = () =>
   publicModels().filter((m) => !requiresAuth(m)).length;
 
-/** Counts used by the "by the numbers" section — derived, never hard-coded. */
+/** Counts used by the "by the numbers" section are derived, never hard-coded. */
 export const modelCount = () => MODELS.length;

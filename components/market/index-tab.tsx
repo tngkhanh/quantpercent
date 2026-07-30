@@ -88,8 +88,8 @@ export function IndexTab({ symbol }: { symbol: "VNINDEX" | "VN30" }) {
           xAxisIndex: 0,
           yAxisIndex: 0,
           showSymbol: false,
-          lineStyle: { color: CHART.ink, width: 1.5 },
-          itemStyle: { color: CHART.ink },
+          lineStyle: { color: CHART.brand, width: 2 },
+          itemStyle: { color: CHART.brand },
         },
         {
           name: t("volume"),
@@ -97,7 +97,7 @@ export function IndexTab({ symbol }: { symbol: "VNINDEX" | "VN30" }) {
           data: bars.map((b) => b.volume),
           xAxisIndex: 1,
           yAxisIndex: 1,
-          itemStyle: { color: CHART.lightgray },
+          itemStyle: { color: CHART.signal, opacity: 0.55 },
         },
       ],
     };
@@ -129,11 +129,11 @@ export function IndexTab({ symbol }: { symbol: "VNINDEX" | "VN30" }) {
         skeletonRows={7}
       >
         {history.data && (
-          <div className="border border-border p-5">
+          <div className="qp-panel p-5">
             <p className="text-sm font-medium">{t("history")}</p>
             <EChart
               option={priceOption}
-              ariaLabel={`${symbol} — ${t("history")}`}
+              ariaLabel={`${symbol}: ${t("history")}`}
               className="mt-4 h-80"
             />
             <DataFreshnessLabel freshness={history.data} />
@@ -160,7 +160,7 @@ export function IndexTab({ symbol }: { symbol: "VNINDEX" | "VN30" }) {
               </div>
             </div>
 
-            <div className="mt-4 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-4">
+            <div className="mt-4 grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2 desk:grid-cols-4">
               {records.map((r) => (
                 <div key={r.horizon} className="bg-background p-5">
                   <p className="figure text-xs uppercase tracking-[0.08em] text-dim">
@@ -187,7 +187,7 @@ export function IndexTab({ symbol }: { symbol: "VNINDEX" | "VN30" }) {
               ))}
             </div>
 
-            <div className="mt-4 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-3">
+            <div className="mt-4 grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-3">
               <div className="bg-background p-5">
                 <p className="flex items-center gap-1.5 text-xs font-medium text-dim">
                   {t("currentDrawdown")} <InfoTip text={g("drawdown")} />

@@ -12,6 +12,14 @@ import { StatusBadge } from "@/components/market/badges";
 import { fmtDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
+const SERVICE_NAME_KEYS = {
+  market_data: "serviceNames.market_data",
+  model_output: "serviceNames.model_output",
+  performance: "serviceNames.performance",
+  public_api: "serviceNames.public_api",
+  contact: "serviceNames.contact",
+} as const;
+
 /** ModelStatusIndicator + service/data-freshness panels for /system-status. */
 export function StatusPanels() {
   const t = useTranslations("status");
@@ -20,6 +28,10 @@ export function StatusPanels() {
   const services = useApi<SystemStatus>("/api/v1/status");
   const freshness = useApi<DataFreshnessReport>("/api/v1/data-freshness");
   const models = useApi<ModelStatusReport>("/api/v1/model-status");
+  const serviceName = (id: string, fallback: string) => {
+    const key = SERVICE_NAME_KEYS[id as keyof typeof SERVICE_NAME_KEYS];
+    return key ? t(key) : fallback;
+  };
 
   const dot = (status: "operational" | "degraded" | "down") => (
     <span
@@ -48,13 +60,13 @@ export function StatusPanels() {
         >
           {services.data && (
             <>
-              <ul className="divide-y divide-border border border-border">
+              <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border shadow-sm">
                 {services.data.services.map((s) => (
                   <li
                     key={s.id}
                     className="flex items-center justify-between px-4 py-3"
                   >
-                    <span className="text-sm">{s.name}</span>
+                    <span className="text-sm">{serviceName(s.id, s.name)}</span>
                     <span className="flex items-center gap-2 text-[13px] text-dim">
                       {dot(s.status)}
                       {t(s.status)}
@@ -83,7 +95,7 @@ export function StatusPanels() {
           skeletonRows={4}
         >
           {freshness.data && (
-            <ul className="divide-y divide-border border border-border">
+            <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border shadow-sm">
               {freshness.data.feeds.map((f) => (
                 <li
                   key={f.id}
@@ -119,7 +131,7 @@ export function StatusPanels() {
           skeletonRows={6}
         >
           {models.data && (
-            <ul className="divide-y divide-border border border-border">
+            <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border shadow-sm">
               {models.data.models.map((m) => (
                 <li
                   key={m.model_id}

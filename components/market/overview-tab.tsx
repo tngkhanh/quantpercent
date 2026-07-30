@@ -18,14 +18,24 @@ import { cn } from "@/lib/utils";
 function Tile({
   label,
   tip,
+  accent,
   children,
 }: {
   label: string;
   tip?: string;
+  accent?: "brand" | "signal" | "positive" | "negative";
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-background p-5">
+    <div
+      className={cn(
+        "border-t-2 border-transparent bg-background p-5",
+        accent === "brand" && "border-brand",
+        accent === "signal" && "border-signal",
+        accent === "positive" && "border-positive",
+        accent === "negative" && "border-negative"
+      )}
+    >
       <p className="flex items-center gap-1.5 text-xs font-medium text-dim">
         {label} {tip && <InfoTip text={tip} />}
       </p>
@@ -55,39 +65,40 @@ export function OverviewTab() {
     >
       {data && (
         <>
-          <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-3">
-            <Tile label={t("marketState")} tip={g("regime")}>
+          <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2 desk:grid-cols-3">
+            <Tile label={t("marketState")} tip={g("regime")} accent="brand">
               <div className="flex flex-wrap items-center gap-2">
                 <RegimeBadge regime={data.regime} />
                 <span className="figure text-xs text-dim">
-                  P = {fmtPercent(data.regime_probability, locale)}
+                  {locale === "vi" ? "Xác suất" : "Probability"}:{" "}
+                  {fmtPercent(data.regime_probability, locale)}
                 </span>
               </div>
             </Tile>
-            <Tile label={t("signal")}>
+            <Tile label={t("signal")} accent="signal">
               <SignalBadge signal={data.public_signal} />
             </Tile>
-            <Tile label={t("modelConsensus")} tip={g("modelConsensus")}>
-              <p className="figure text-2xl font-medium">
+            <Tile label={t("modelConsensus")} tip={g("modelConsensus")} accent="brand">
+              <p className="figure text-2xl font-medium text-brand-strong">
                 {fmtPercent(data.model_consensus, locale)}
               </p>
             </Tile>
-            <Tile label={tp("probabilityUp")} tip={g("probabilityUp")}>
-              <p className="figure text-2xl font-medium">
+            <Tile label={tp("probabilityUp")} tip={g("probabilityUp")} accent="positive">
+              <p className="figure text-2xl font-medium text-positive">
                 {fmtPercent(data.probability_up, locale)}
               </p>
             </Tile>
-            <Tile label={t("probabilityDown")} tip={g("downsideProbability")}>
-              <p className="figure text-2xl font-medium">
+            <Tile label={t("probabilityDown")} tip={g("downsideProbability")} accent="negative">
+              <p className="figure text-2xl font-medium text-negative">
                 {fmtPercent(data.probability_down, locale)}
               </p>
             </Tile>
-            <Tile label={tp("volatility")} tip={g("volatility")}>
-              <p className="figure text-2xl font-medium">
+            <Tile label={tp("volatility")} tip={g("volatility")} accent="signal">
+              <p className="figure text-2xl font-medium text-signal-strong">
                 {fmtPercent(data.volatility, locale)}
               </p>
             </Tile>
-            <Tile label={tp("riskState")} tip={g("riskState")}>
+            <Tile label={tp("riskState")} tip={g("riskState")} accent="negative">
               <div className="flex flex-wrap items-center gap-2">
                 <RiskBadge risk={data.risk_state} />
                 <span className="figure text-xs text-dim">
@@ -129,7 +140,9 @@ export function OverviewTab() {
                   {t("operational")}
                 </p>
               ) : (
-                <p className="text-sm text-dim">—</p>
+                <p className="text-sm text-dim">
+                  {locale === "vi" ? "Chưa có dữ liệu" : "Not available"}
+                </p>
               )}
             </Tile>
           </div>

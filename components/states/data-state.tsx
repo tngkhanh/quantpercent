@@ -14,7 +14,7 @@ interface DataStateProps {
   onRetry?: () => void;
   /** True when the payload arrived but contains nothing to plot */
   empty?: boolean;
-  /** Freshness block from the payload — renders a stale notice when is_stale */
+  /** Freshness block from the payload. Renders a notice when is_stale. */
   freshness?: Freshness;
   skeletonRows?: number;
   className?: string;
@@ -23,7 +23,7 @@ interface DataStateProps {
 
 /**
  * Wrapper enforcing spec §16.4: every data component must express
- * loading / error / empty / stale / maintenance — charts are never left
+ * loading / error / empty / stale / maintenance. Charts are never left
  * blank without a message.
  */
 export function DataState({
@@ -51,7 +51,7 @@ export function DataState({
     return (
       <div
         className={cn(
-          "flex flex-col items-start gap-3 border border-border bg-surface p-6",
+          "flex flex-col items-start gap-3 rounded-lg border border-border bg-surface p-6",
           className
         )}
         role="alert"
@@ -72,7 +72,7 @@ export function DataState({
   if (empty) {
     return (
       <div
-        className={cn("border border-border bg-surface p-6", className)}
+        className={cn("rounded-lg border border-border bg-surface p-6", className)}
         role="status"
       >
         <p className="text-sm text-dim">{t("empty")}</p>
@@ -84,7 +84,7 @@ export function DataState({
     <div className={className}>
       {freshness?.is_stale && (
         <p
-          className="mb-3 flex items-center gap-2 border border-border bg-surface px-3 py-2 text-xs text-dim"
+          className="mb-3 flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-xs text-dim"
           role="status"
         >
           <Info className="size-3.5" aria-hidden="true" />

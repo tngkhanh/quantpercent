@@ -4,7 +4,7 @@ const STATES = ["ok", "stale", "empty", "error", "maintenance"] as const;
 
 /**
  * Resolve the simulated data state for a mock request. Override per
- * request with ?mock_state=… or globally with the MOCK_STATE env var —
+ * request with ?mock_state=… or globally with the MOCK_STATE env var.
  * used to verify loading/error/stale/empty UI states (spec §16.4).
  */
 export function mockStateFrom(req: Request): MockState {

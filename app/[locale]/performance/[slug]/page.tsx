@@ -56,7 +56,7 @@ export default async function StrategyPage({
     { label: t("detail.codeVersion"), value: s.codeVersion },
     {
       label: t("detail.source"),
-      value: provenance?.source_project ?? "—",
+      value: provenance?.source_project ?? (l === "vi" ? "Chưa có dữ liệu" : "Not available"),
     },
   ];
 
@@ -75,7 +75,7 @@ export default async function StrategyPage({
         </div>
 
         {/* Scope and limitations, before any number is shown */}
-        <section className="mt-10 border border-border bg-surface p-6">
+        <section className="mt-10 rounded-lg border border-border bg-surface p-6 shadow-sm">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
             <AlertTriangle className="size-4 text-dim" aria-hidden="true" />
             {t("detail.caveatsTitle")}
@@ -83,8 +83,8 @@ export default async function StrategyPage({
           <ul className="mt-4 space-y-2.5">
             {s.caveats[l].map((c) => (
               <li key={c} className="flex gap-3 text-[13px] leading-relaxed text-ink">
-                <span aria-hidden="true" className="figure text-dim">
-                  —
+                <span aria-hidden="true" className="text-signal-strong">
+                  •
                 </span>
                 {c}
               </li>
@@ -96,7 +96,7 @@ export default async function StrategyPage({
           <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-dim">
             {t("detail.reportInfo")}
           </h2>
-          <dl className="mt-4 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-4">
+          <dl className="mt-4 grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2 desk:grid-cols-4">
             {info.map((row) => (
               <div key={row.label} className="bg-background p-4">
                 <dt className="text-[11px] uppercase tracking-[0.06em] text-dim">

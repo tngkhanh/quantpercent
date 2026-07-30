@@ -22,7 +22,7 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-/** §8.1 tab bar — active tab lives in ?tab= so views are linkable. */
+/** Active tab lives in ?tab= so views are linkable. */
 export function MarketTabs() {
   const t = useTranslations("market.tabs");
   const router = useRouter();
@@ -80,8 +80,8 @@ export function MarketTabs() {
             className={cn(
               "-mb-px shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-[13px] font-medium transition-colors",
               active === tab.id
-                ? "border-foreground text-foreground"
-                : "border-transparent text-dim hover:text-foreground"
+                ? "border-brand text-brand"
+                : "border-transparent text-dim hover:text-brand"
             )}
           >
             {t(tab.key)}

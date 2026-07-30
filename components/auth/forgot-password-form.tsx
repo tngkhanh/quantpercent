@@ -24,7 +24,7 @@ export function ForgotPasswordForm() {
   } = useForm<FormValues>({ defaultValues: { email: "" } });
 
   const onSubmit = async () => {
-    // No backend yet — simulate the request, then show the same
+    // No backend yet. Simulate the request, then show the same
     // confirmation regardless of whether the address exists.
     await new Promise((r) => setTimeout(r, 600));
     setSent(true);
@@ -32,7 +32,7 @@ export function ForgotPasswordForm() {
 
   if (sent) {
     return (
-      <div className="border border-border bg-surface p-6" role="status">
+      <div className="rounded-lg border border-border bg-surface p-6 shadow-sm" role="status">
         <p className="text-sm leading-relaxed text-ink">{t("forgot.sent")}</p>
         <Link
           href="/login"

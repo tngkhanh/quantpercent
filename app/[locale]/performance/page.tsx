@@ -23,7 +23,7 @@ export async function generateMetadata({
   };
 }
 
-/** Performance reports list (§10) — one clearly-labeled result type each. */
+/** Performance reports list with one clearly labeled result type each. */
 export default async function PerformancePage({
   params,
 }: {
@@ -42,7 +42,7 @@ export default async function PerformancePage({
         <h1 className="title-lg">{t("title")}</h1>
         <p className="mt-4 max-w-2xl text-ink">{t("description")}</p>
         <p className="mt-3 max-w-2xl text-sm text-dim">{t("labelNote")}</p>
-        <p className="mt-3 max-w-2xl border-l-2 border-lightgray pl-4 text-sm text-dim">
+        <p className="mt-3 max-w-2xl border-l-2 border-signal pl-4 text-sm text-dim">
           {t("restatementNote")}
         </p>
 
@@ -58,13 +58,13 @@ export default async function PerformancePage({
             return (
               <article
                 key={s.slug}
-                className="flex flex-col border border-border p-6 transition-colors hover:border-foreground"
+                className="qp-panel-interactive flex flex-col p-6 hover:border-brand"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <h2 className="text-lg font-semibold leading-tight">
                     {s.name[l]}
                   </h2>
-                  <span className="border border-border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-dim">
+                  <span className="rounded-full border border-signal/35 bg-signal-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-signal-strong">
                     {tc(`resultType.${s.resultType}`)}
                   </span>
                 </div>
@@ -82,7 +82,7 @@ export default async function PerformancePage({
                       <dd
                         className={cn(
                           "figure mt-1 text-xl",
-                          h.totalReturn < 0 && "text-negative"
+                          h.totalReturn < 0 ? "text-negative" : "text-positive"
                         )}
                       >
                         {fmtSignedPercent(h.totalReturn, locale, 1)}
@@ -128,7 +128,9 @@ export default async function PerformancePage({
                         ? fmtNumber(h.trades, locale, {
                             maximumFractionDigits: 1,
                           })
-                        : "—"}
+                        : l === "vi"
+                          ? "Chưa có"
+                          : "Not available"}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
@@ -139,7 +141,7 @@ export default async function PerformancePage({
 
                 <Link
                   href={`/performance/${s.slug}`}
-                  className="mt-5 inline-flex items-center gap-2 text-[13px] font-medium underline-offset-4 hover:underline"
+                  className="mt-5 inline-flex items-center gap-2 text-[13px] font-medium text-brand underline-offset-4 hover:text-brand-strong hover:underline"
                 >
                   {tc("viewDetails")} <span aria-hidden="true">→</span>
                 </Link>

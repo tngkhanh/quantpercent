@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Brand } from "@/components/brand";
 
 const NAV_LINKS = [
   { key: "market", href: "/market-intelligence" },
@@ -15,27 +16,22 @@ export async function Footer() {
   const tCommon = await getTranslations("common");
 
   return (
-    <footer className="border-t border-border bg-surface">
+    <footer className="border-t-4 border-brand bg-foreground text-background">
       <div className="container-qp py-14">
         <div className="grid gap-10 desk:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <p className="flex items-baseline gap-2 text-[15px] font-semibold">
-              <span className="figure text-lg" aria-hidden="true">
-                %
-              </span>
-              Quant Percent
-            </p>
-            <p className="mt-3 text-[15px] text-ink">{t("tagline")}</p>
-            <p className="figure mt-2 text-[13px] text-dim">{t("philosophy")}</p>
+            <Brand />
+            <p className="mt-3 text-[15px] text-white/75">{t("tagline")}</p>
+            <p className="figure mt-2 text-[13px] text-white/50">{t("philosophy")}</p>
           </div>
           <nav aria-label={t("nav")}>
-            <p className="eyebrow">{t("nav")}</p>
+            <p className="eyebrow text-brand-soft">{t("nav")}</p>
             <ul className="mt-4 space-y-2.5">
               {NAV_LINKS.map((l) => (
                 <li key={l.key}>
                   <Link
                     href={l.href}
-                    className="text-[13px] text-dim transition-colors hover:text-foreground"
+                    className="text-[13px] text-white/55 transition-colors hover:text-white"
                   >
                     {tNav(l.key)}
                   </Link>
@@ -44,12 +40,12 @@ export async function Footer() {
             </ul>
           </nav>
           <nav aria-label={t("legalNav")}>
-            <p className="eyebrow">{t("legalNav")}</p>
+            <p className="eyebrow text-signal-soft">{t("legalNav")}</p>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <Link
                   href="/legal"
-                  className="text-[13px] text-dim transition-colors hover:text-foreground"
+                  className="text-[13px] text-white/55 transition-colors hover:text-white"
                 >
                   {t("legal")}
                 </Link>
@@ -57,7 +53,7 @@ export async function Footer() {
               <li>
                 <Link
                   href="/privacy"
-                  className="text-[13px] text-dim transition-colors hover:text-foreground"
+                  className="text-[13px] text-white/55 transition-colors hover:text-white"
                 >
                   {t("privacy")}
                 </Link>
@@ -65,7 +61,7 @@ export async function Footer() {
               <li>
                 <Link
                   href="/system-status"
-                  className="text-[13px] text-dim transition-colors hover:text-foreground"
+                  className="text-[13px] text-white/55 transition-colors hover:text-white"
                 >
                   {t("systemStatus")}
                 </Link>
@@ -74,14 +70,14 @@ export async function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 border-t border-border pt-8">
-          <p className="max-w-3xl text-xs leading-relaxed text-dim">
+        <div className="mt-12 border-t border-white/15 pt-8">
+          <p className="max-w-3xl text-xs leading-relaxed text-white/45">
             {t("disclaimer")}
           </p>
-          <p className="mt-3 max-w-3xl text-xs leading-relaxed text-dim">
+          <p className="mt-3 max-w-3xl text-xs leading-relaxed text-white/45">
             {tCommon("mockNotice")}
           </p>
-          <p className="mt-6 text-xs text-dim">
+          <p className="mt-6 text-xs text-white/45">
             {t("copyright", { year: new Date().getFullYear() })}
           </p>
         </div>

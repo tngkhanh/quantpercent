@@ -30,7 +30,7 @@ export const METRIC_FORMAT: Record<string, MetricFormat> = {
   maxConsecutiveLosses: "count",
 };
 
-/** Display order — percentage headline first, then points, then ratios. */
+/** Display order: percentage headline first, then points, then ratios. */
 export const METRIC_ORDER = [
   "totalReturn",
   "annualizedReturn",

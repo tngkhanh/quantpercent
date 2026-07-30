@@ -31,7 +31,7 @@ function Metric({
   );
 }
 
-/** Risk dashboard (§8.7) — every metric explained with a tooltip. */
+/** Risk dashboard with every metric explained in a tooltip. */
 export function RiskTab() {
   const t = useTranslations("market.risk");
   const g = useTranslations("glossary");
@@ -66,7 +66,7 @@ export function RiskTab() {
         {
           type: "bar",
           data: dist.map((d) => d.probability),
-          itemStyle: { color: CHART.ink },
+          itemStyle: { color: CHART.negative, borderRadius: [2, 2, 0, 0] },
           barWidth: "55%",
         },
       ],
@@ -85,7 +85,7 @@ export function RiskTab() {
       {data && (
         <div className="space-y-10">
           <div>
-            <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-3">
+            <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2 desk:grid-cols-3">
               <Metric
                 label={t("currentDrawdown")}
                 tip={g("drawdown")}
@@ -129,7 +129,7 @@ export function RiskTab() {
             </div>
           </div>
 
-          <div className="border border-border p-5">
+          <div className="qp-panel p-5">
             <h3 className="flex items-center gap-2 text-sm font-medium">
               {t("mcDistribution")} <InfoTip text={g("monteCarlo")} />
             </h3>
@@ -143,7 +143,7 @@ export function RiskTab() {
             />
           </div>
 
-          <div className="border border-border p-5">
+          <div className="qp-panel p-5">
             <h3 className="text-sm font-medium">{t("stress")}</h3>
             <p className="mt-1 text-xs text-dim">{t("stressDescription")}</p>
             <ul className="mt-4 space-y-2.5">

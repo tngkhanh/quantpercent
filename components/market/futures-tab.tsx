@@ -27,7 +27,7 @@ import {
 import { useIsMobile } from "@/lib/use-is-mobile";
 import { cn } from "@/lib/utils";
 
-/** VN30F1M tab (§8.5) — publishes only cleared information. */
+/** VN30F1M tab publishes only cleared information. */
 export function FuturesTab() {
   const t = useTranslations("market.vn30f1m");
   const tm = useTranslations("market.chart");
@@ -72,8 +72,8 @@ export function FuturesTab() {
           type: "line",
           data: bars.map((b) => b.close),
           showSymbol: false,
-          lineStyle: { color: CHART.ink, width: 1.5 },
-          itemStyle: { color: CHART.ink },
+          lineStyle: { color: CHART.brand, width: 2 },
+          itemStyle: { color: CHART.brand },
         },
       ],
     }),
@@ -87,7 +87,7 @@ export function FuturesTab() {
   return (
     <div className="space-y-10">
       {/* §8.5: no entry signals, positions or strategy parameters */}
-      <p className="border border-border bg-surface px-4 py-3 text-xs leading-relaxed text-dim">
+      <p className="rounded-lg border border-border bg-surface px-4 py-3 text-xs leading-relaxed text-dim">
         {t("notice")}
       </p>
 
@@ -104,7 +104,7 @@ export function FuturesTab() {
       >
         {quote.data && overview.data && (
           <>
-            <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-4">
+            <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2 desk:grid-cols-4">
               <div className="bg-background p-5">
                 <p className="text-xs font-medium text-dim">{quote.data.name}</p>
                 <p className="figure mt-2 text-2xl font-medium">
@@ -128,7 +128,11 @@ export function FuturesTab() {
                   {t("basis")} <InfoTip text={g("basis")} />
                 </p>
                 <p className="figure mt-2 text-2xl font-medium">
-                  {basis === null ? "—" : fmtNumber(basis, locale)}
+                  {basis === null
+                    ? locale === "vi"
+                      ? "Chưa có"
+                      : "Not available"
+                    : fmtNumber(basis, locale)}
                 </p>
               </div>
               <div className="bg-background p-5">
@@ -172,18 +176,18 @@ export function FuturesTab() {
         skeletonRows={6}
       >
         {history.data && (
-          <div className="border border-border p-5">
+          <div className="qp-panel p-5">
             <p className="text-sm font-medium">{tm("history")}</p>
             <EChart
               option={priceOption}
-              ariaLabel={`VN30F1M — ${tm("history")}`}
+              ariaLabel={`VN30F1M: ${tm("history")}`}
               className="mt-4 h-72"
             />
           </div>
         )}
       </DataState>
 
-      {/* Aggregate performance only — clearly labeled paper trading */}
+      {/* Aggregate performance only, clearly labeled as paper trading. */}
       <DataState
         loading={metrics.isLoading}
         error={metrics.error}
@@ -191,10 +195,10 @@ export function FuturesTab() {
         skeletonRows={3}
       >
         {m && (
-          <div className="border border-border p-6">
+          <div className="qp-panel p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm font-medium">{t("aggregatePerformance")}</p>
-              <span className="border border-border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-dim">
+              <span className="rounded-full border border-border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-dim">
                 {tc("resultType.walk_forward")}
               </span>
             </div>

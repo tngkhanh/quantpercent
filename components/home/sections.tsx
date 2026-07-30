@@ -8,7 +8,7 @@ import { Reveal } from "@/components/reveal";
 import { MetricCounter } from "@/components/home/metric-counter";
 import { ModelCard } from "@/components/models/model-card";
 
-/** "Quant Percent by the numbers" (§7.4) — counts derived from config. */
+/** "Quant Percent by the numbers" with counts derived from config. */
 export async function ByTheNumbers() {
   const t = await getTranslations("home.numbers");
   const figures = [
@@ -20,11 +20,15 @@ export async function ByTheNumbers() {
     <section className="container-qp section-pad">
       <p className="eyebrow">{t("eyebrow")}</p>
       <h2 className="title-lg mt-4 max-w-2xl">{t("title")}</h2>
-      <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-3">
+      <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-3">
         {figures.map((f, i) => (
           <div key={f.label} className="bg-background p-8">
             <Reveal index={i}>
-              <p className="figure text-5xl font-medium tracking-[-0.02em]">
+              <p
+                className={`figure text-5xl font-medium ${
+                  i === 1 ? "text-signal-strong" : "text-brand"
+                }`}
+              >
                 <MetricCounter value={f.value} />
               </p>
               <p className="mt-3 text-sm text-dim">{f.label}</p>
@@ -34,11 +38,11 @@ export async function ByTheNumbers() {
       </div>
       <div className="mt-6 grid gap-4 text-sm text-ink desk:grid-cols-2">
         <p className="flex gap-3">
-          <span aria-hidden="true" className="figure text-dim">—</span>
+          <span aria-hidden="true" className="text-brand">•</span>
           {t("validation")}
         </p>
         <p className="flex gap-3">
-          <span aria-hidden="true" className="figure text-dim">—</span>
+          <span aria-hidden="true" className="text-brand">•</span>
           {t("focus")}
         </p>
       </div>
@@ -52,7 +56,7 @@ export async function ResearchSystems() {
   const tc = await getTranslations("common");
   const models = featuredModels();
   return (
-    <section className="border-t border-border bg-surface">
+    <section className="border-t border-brand/20 bg-surface">
       <div className="container-qp section-pad">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -80,11 +84,11 @@ export async function ResearchSystems() {
   );
 }
 
-/** Closing CTA (§7.8) — no "invest now" style calls, per spec. */
+/** Closing CTA without "invest now" style calls. */
 export async function HomeCta() {
   const t = await getTranslations("home.cta");
   return (
-    <section className="border-t border-border bg-surface">
+    <section className="border-t border-brand/20 bg-brand-soft/40">
       <div className="container-qp section-pad text-center">
         <h2 className="title-lg mx-auto max-w-3xl">{t("title")}</h2>
         <div className="mt-10 flex flex-wrap justify-center gap-3">

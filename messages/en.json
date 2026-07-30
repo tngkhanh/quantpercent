@@ -2,16 +2,16 @@
   "meta": {
     "siteName": "Quant Percent",
     "home": {
-      "title": "Quant Percent — Quantifying Vietnam's Markets",
-      "description": "Quant Percent develops systematic investment models and market intelligence through mathematics, statistics and machine learning."
+      "title": "Quant Percent: Understand Vietnam's Markets Through Data",
+      "description": "Quant Percent builds models that help investors understand market direction, risk and possible outcomes in Vietnam."
     },
     "market": {
       "title": "Market Intelligence",
       "description": "Public dashboard: market state, regime, probabilities, volatility and risk for VN-Index, VN30 and VN30F1M."
     },
     "models": {
-      "title": "Quantitative Models",
-      "description": "Quant Percent's catalogue of quantitative research systems: forecasting, regime detection, volatility and risk."
+      "title": "Market Models",
+      "description": "Models for forecasting, understanding market conditions and measuring risk."
     },
     "performance": {
       "title": "Performance",
@@ -19,7 +19,7 @@
     },
     "about": {
       "title": "About",
-      "description": "Quant Percent is a quantitative research organization developing systematic investment models and market intelligence for Vietnam's financial markets."
+      "description": "Quant Percent is a quantitative research group developing systematic market-analysis and trading models for Vietnam's financial markets."
     },
     "contact": {
       "title": "Contact",
@@ -62,19 +62,19 @@
     "language": "Language"
   },
   "footer": {
-    "tagline": "Quantifying Vietnam's Markets.",
-    "philosophy": "Mathematics. Data. Discipline.",
+    "tagline": "Understand Vietnam's Markets Through Data.",
+    "philosophy": "Clear data. Rigorous testing. Transparent risk.",
     "nav": "Navigation",
     "resources": "Resources",
     "legalNav": "Legal",
     "systemStatus": "System status",
     "legal": "Legal",
     "privacy": "Privacy policy",
-    "disclaimer": "Quant Percent is currently a quantitative research organization. Content on this website is provided for informational and research purposes only and does not constitute personalized investment advice, an offer to invest, or any guarantee of returns.",
+    "disclaimer": "Quant Percent is currently a research group. This website provides information only. It is not investment advice, an offer to invest or a guarantee of returns.",
     "copyright": "© {year} Quant Percent. All rights reserved."
   },
   "common": {
-    "mockNotice": "Market data on this website is illustrative and used for interface development. The Performance section is different: it carries real research results, with sources and limitations stated.",
+    "mockNotice": "The Market Analysis section currently uses illustrative data. Models and Performance use published research results with sources and limitations stated.",
     "illustrative": "Illustrative",
     "researchOutput": "Research output",
     "dataState": {
@@ -117,15 +117,15 @@
       "low_conviction": "Low Conviction"
     },
     "modelStatus": {
-      "active": "Active",
+      "active": "Research version available",
       "paper_trading": "Paper trading",
-      "experimental": "Experimental",
+      "experimental": "In research",
       "archived": "Archived"
     },
     "resultType": {
-      "backtest": "Backtest",
-      "out_of_sample": "Out-of-sample",
-      "walk_forward": "Walk-forward",
+      "backtest": "Test on historical data",
+      "out_of_sample": "Test on previously unseen data",
+      "walk_forward": "Year-by-year test",
       "paper_trading": "Paper trading",
       "live": "Live trading"
     },
@@ -142,34 +142,34 @@
     "page": "Page {page} / {total}"
   },
   "glossary": {
-    "regime": "The market's statistical state (bullish, bearish, sideways, turbulent) classified by a probabilistic model.",
-    "probabilityUp": "The model's estimated probability of an upward move over the forecast horizon.",
-    "volatility": "The dispersion of returns, annualized. Higher volatility means higher short-term risk.",
+    "regime": "How the model describes the market now: rising, falling, moving sideways or experiencing unusually large moves.",
+    "probabilityUp": "The model's estimate of the chance that the market rises over the selected period.",
+    "volatility": "How sharply prices move up and down. Higher volatility usually means greater short-term risk.",
     "riskState": "A composite assessment of current risk based on volatility, drawdown and market state.",
-    "forecastInterval": "The range expected to contain the realized value at a given confidence level (e.g. 95%).",
-    "drawdown": "The decline from the most recent equity peak. Measures the worst loss experienced.",
-    "var": "Value at Risk — the estimated loss not exceeded at a given confidence level over a given horizon.",
-    "es": "Expected Shortfall — the average loss in adverse scenarios beyond the VaR threshold.",
+    "forecastInterval": "A range of possible outcomes. A wider range means the model is less certain.",
+    "drawdown": "The fall from the most recent peak. A 10% drawdown means the value is 10% below that peak.",
+    "var": "Value at Risk (VaR) is an estimated loss threshold under normal conditions. It is not the largest possible loss.",
+    "es": "Expected Shortfall is the average loss in cases that are worse than the VaR threshold.",
     "sharpe": "Excess return per unit of total risk. Higher is better.",
     "sortino": "Like Sharpe, but only penalizes downside volatility.",
     "calmar": "Annualized return divided by maximum drawdown.",
     "profitFactor": "Gross profit divided by gross loss. Above 1 means net profitable.",
     "winRate": "The share of trades that were profitable.",
-    "turnover": "How actively the portfolio trades — more turnover means more cost.",
+    "turnover": "How actively the portfolio trades. More turnover means more cost.",
     "exposure": "The share of time the system holds a market position.",
     "basis": "The spread between the futures price and the underlying index.",
-    "coverage": "The share of realized values falling inside the forecast interval — a check of interval reliability.",
-    "monteCarlo": "Simulating thousands of random scenarios from the return distribution to estimate outcome distributions.",
-    "bootstrap": "Resampling historical returns to estimate confidence intervals for metrics.",
+    "coverage": "The share of actual outcomes that fell inside the forecast range. It shows whether that range was reliable.",
+    "monteCarlo": "Monte Carlo simulation creates many possible scenarios to estimate the range of outcomes and risks.",
+    "bootstrap": "Repeatedly resampling past data to check whether a result is stable or may have occurred by chance.",
     "downsideProbability": "The estimated probability of a negative return over the evaluation horizon.",
     "modelConsensus": "The degree of agreement between independent models on the current market state."
   },
   "home": {
     "hero": {
-      "title": "Quantifying Vietnam's Markets.",
-      "description": "Quant Percent develops systematic investment models and market intelligence through mathematics, statistics and machine learning.",
-      "primaryCta": "Explore Market Intelligence",
-      "secondaryCta": "Discover Our Models"
+      "title": "Understand Vietnam's Markets Through Data.",
+      "description": "Quant Percent helps investors see market direction, risk and possible outcomes more clearly. Every result explains the data, how it was tested and what it cannot prove.",
+      "primaryCta": "View Today's Market",
+      "secondaryCta": "Explore the Models"
     },
     "pulse": {
       "title": "Market pulse",
@@ -179,35 +179,35 @@
       "riskState": "Risk state"
     },
     "numbers": {
-      "eyebrow": "Quant Percent by the numbers",
-      "title": "Current research capability",
-      "models": "quantitative models developed",
-      "strategies": "strategies under evaluation",
-      "horizons": "forecast horizons (1–20 days)",
-      "validation": "Monte Carlo and bootstrap validation",
+      "eyebrow": "What we publish",
+      "title": "Research with clear evidence and limits",
+      "models": "models in the research catalogue",
+      "strategies": "Model Modus validation reports",
+      "horizons": "forecast periods from 1 to 60 sessions",
+      "validation": "multiple checks of result stability",
       "focus": "Vietnam-focused research"
     },
     "systems": {
-      "eyebrow": "Research systems",
-      "title": "Our research systems",
-      "description": "Each system solves a distinct problem — forecasting, regime detection, ranking or risk management — and only publishes reviewed outputs.",
+      "eyebrow": "Our models",
+      "title": "Each model answers a specific question",
+      "description": "Some models estimate market direction, some measure risk and others show how stocks move together. Each page explains the result in plain language.",
       "viewAllModels": "View all models"
     },
     "performance": {
-      "eyebrow": "Performance",
-      "title": "Performance with its conditions attached",
-      "description": "Results always carry their validation type — with drawdowns, cost sensitivity, evaluation periods and each report's limitations.",
-      "cta": "View Performance"
+      "eyebrow": "Test results",
+      "title": "More than a return number",
+      "description": "Each report shows returns alongside losses from peak, trading costs, the data period and remaining uncertainty.",
+      "cta": "View Results and Risks"
     },
     "cta": {
-      "title": "Interested in the future of quantitative investing in Vietnam?",
-      "contact": "Contact Quant Percent",
-      "register": "Register Your Interest"
+      "title": "Want to discuss a model or a research partnership?",
+      "contact": "Talk to Us",
+      "register": "Leave Your Details"
     }
   },
   "market": {
     "title": "Market Intelligence",
-    "description": "Public outputs of our quantitative models: market state, probabilities, forecasts and risk. Updated on the data schedule.",
+    "description": "Follow market direction, the chance of rising or falling, volatility and risk. Each measure includes an explanation of what it means.",
     "tabs": {
       "overview": "Overview",
       "vnindex": "VN-Index",
@@ -229,14 +229,14 @@
       "volume": "Volume",
       "return": "Return",
       "history": "Price history",
-      "forecastTitle": "Multi-horizon forecast",
-      "forecastCenter": "Central forecast",
-      "interval": "{level} forecast interval",
+      "forecastTitle": "Possible outcomes by period",
+      "forecastCenter": "Middle of the forecast range",
+      "interval": "{level} forecast range",
       "actual": "Actual price",
-      "currentDrawdown": "Current drawdown",
+      "currentDrawdown": "Decline from the latest peak",
       "riskScore": "Risk score",
       "forecastHistory": "Forecast history",
-      "expectedReturn": "Expected return",
+      "expectedReturn": "Estimated rise or fall",
       "viewModel": "View model"
     },
     "vn30f1m": {
@@ -261,17 +261,17 @@
       "noResults": "No tickers match the current filters."
     },
     "risk": {
-      "title": "Risk dashboard",
-      "currentDrawdown": "Current drawdown",
-      "rollingDrawdown": "60-day drawdown",
+      "title": "Risk overview",
+      "currentDrawdown": "Decline from the latest peak",
+      "rollingDrawdown": "Largest decline over 60 sessions",
       "volatility": "Volatility",
-      "var": "VaR 95% (1-day)",
-      "es": "Expected Shortfall 95%",
+      "var": "Estimated 95% one-day loss threshold (VaR)",
+      "es": "Average loss in worse cases",
       "downsideProbability": "Downside probability",
-      "mcDistribution": "Monte Carlo drawdown distribution",
-      "mcDescription": "Estimated maximum drawdown distribution from {n} simulated paths over the next 250 sessions.",
-      "stress": "Stress scenarios",
-      "stressDescription": "Estimated portfolio impact of the systematic book under adverse market scenarios.",
+      "mcDistribution": "Possible declines in simulated scenarios",
+      "mcDescription": "{n} simulated paths estimate how far the portfolio could fall from its peak over the next 250 sessions.",
+      "stress": "What if the market worsens?",
+      "stressDescription": "Estimated portfolio change under adverse market conditions.",
       "riskRegime": "Risk regime",
       "scenarios": {
         "vol_shock": "Volatility shock",
@@ -283,15 +283,15 @@
   },
   "models": {
     "title": "Models",
-    "description": "Quant Percent's catalogue of research systems. Each model publishes reviewed outputs only — no features, parameters or trading logic are disclosed.",
+    "description": "Each model answers a different market question. See what it does, how it was tested, what the results support and where its limits remain.",
     "filters": {
       "market": "Market",
-      "category": "Problem type",
+      "category": "Purpose",
       "status": "Status"
     },
     "categories": {
       "forecasting": "Forecasting",
-      "regime": "Regime detection",
+      "regime": "Market direction",
       "trading_system": "Trading system",
       "ranking": "Ranking",
       "volatility": "Volatility",
@@ -299,9 +299,9 @@
     },
     "card": {
       "market": "Market",
-      "category": "Problem",
+      "category": "Purpose",
       "updated": "Updated",
-      "keyOutput": "Key output"
+      "keyOutput": "Main result"
     },
     "locked": {
       "badge": "Sign-in required",
@@ -313,11 +313,11 @@
     },
     "detail": {
       "overview": "Model overview",
-      "problem": "Problem",
-      "assets": "Applied assets",
+      "problem": "Purpose",
+      "assets": "Markets covered",
       "horizons": "Forecast horizons",
       "version": "Version",
-      "currentOutput": "Current output",
+      "currentOutput": "Latest result",
       "forecastChart": "Forecast chart",
       "historicalForecasts": "Historical forecasts",
       "historicalDescription": "Comparing forecasts made at each point in time with the values realized afterwards.",
@@ -329,40 +329,40 @@
       "coverage": "{level} interval coverage",
       "description": "Model description",
       "objective": "Objective",
-      "intuition": "Intuition",
-      "modelType": "Model type",
-      "validation": "Validation process",
-      "outputs": "Output types",
+      "intuition": "Simple explanation",
+      "modelType": "How it works",
+      "validation": "How results were tested",
+      "outputs": "Results provided",
       "limitations": "Limitations",
-      "architecture": "System architecture",
-      "architectureNote": "The layers that make up the system and the techniques used in each. Parameters, weights and entry logic are not disclosed.",
-      "validatedPerformance": "Validated performance",
-      "validatedPerformanceNote": "Independent validation runs of this system, each clearly labeled by result type.",
+      "architecture": "Main parts of the system",
+      "architectureNote": "This section explains what each part does. Detailed data, parameters and trading rules are not disclosed.",
+      "validatedPerformance": "Tested results",
+      "validatedPerformanceNote": "Independent tests of the same system, each labeled with its data period and test type.",
       "disclosureNote": "Quant Percent does not disclose specific input data, feature sets, weights, parameters or trading logic.",
       "notFound": "Model not found."
     }
   },
   "performance": {
-    "title": "Performance",
-    "description": "Real research results for Model Modus — our quantitative trading system for VN30F1M index futures. Every report is clearly labeled by result type — out-of-sample, walk-forward or backtest — and result types are never blended into a single equity curve.",
-    "labelNote": "Simulated results do not guarantee future outcomes. Backtests may be affected by overfitting. Quant Percent has not run paper trading or live trading for this system.",
+    "title": "Test Results",
+    "description": "Research results for Model Modus on VN30F1M futures. Each report states the data period, testing method and included costs. Different test designs are shown separately.",
+    "labelNote": "All current figures come from historical simulation, not real trading, and do not guarantee future results. The model may perform worse when market conditions change.",
     "restatementNote": "The figures below were produced before the 4 July 2026 execution-fill correction, which makes fill assumptions stricter. All reports will be re-run and restated once that work completes.",
-    "reportsHeading": "Validation runs",
+    "reportsHeading": "Test runs",
     "system": {
       "eyebrow": "System",
-      "reportsLead": "The {count} reports below are {count} independent validation runs of this one system — they differ in evaluation window and data split, not in product.",
+      "reportsLead": "The {count} reports below are separate tests of the same system. They differ in data period and test design, not in product.",
       "learnMore": "Explore {name}",
       "market": "Market",
       "timeframe": "Timeframe",
       "evaluated": "Evaluated",
-      "runs": "Validation runs",
-      "curveCaption": "Median-seed equity curve — 2025–2026 test set"
+      "runs": "Test runs",
+      "curveCaption": "Capital change from the middle-ranked run, using 2025–2026 data"
     },
     "strategyCard": {
       "period": "Period",
       "asset": "Asset",
-      "benchmark": "Benchmark",
-      "seeds": "Seeds"
+      "benchmark": "Comparison approach",
+      "seeds": "Runs"
     },
     "detail": {
       "reportInfo": "Report information",
@@ -371,28 +371,28 @@
       "timeframe": "Timeframe",
       "benchmark": "Benchmark",
       "fees": "Transaction fees",
-      "slippage": "Slippage",
+      "slippage": "Execution price difference",
       "split": "Data split",
       "status": "Result type",
       "updated": "Last updated",
-      "seeds": "Seeds",
+      "seeds": "Runs",
       "modelVersion": "Model version",
       "codeVersion": "Code revision",
       "source": "Data source",
-      "caveatsTitle": "Scope and limitations",
-      "equityCurve": "Cumulative equity curve",
-      "drawdown": "Drawdown",
+      "caveatsTitle": "What to know before reading the report",
+      "equityCurve": "Capital change over time",
+      "drawdown": "Decline from the latest peak",
       "returnDistribution": "Per-trade profit distribution",
       "tradeAxis": "Trade number",
       "pointsAxis": "Index points",
       "costAxis": "Cost per trade (points)",
       "pointsUnit": "pts",
       "tradesShort": "{count} trades",
-      "tradeIndexNote": "The horizontal axis is the closed-trade number — the source run records profit per trade without timestamps.",
-      "seriesNote": "Equity curve of the median seed (#{seed}) out of {total} seeds; the horizontal axis is the closed-trade number.",
-      "foldTitle": "Results by fold",
-      "foldNote": "Each fold retrains on all prior data and then tests the next year. Folds are not added together into a single equity curve.",
-      "foldNet": "Fold return",
+      "tradeIndexNote": "The horizontal axis is the closed-trade number. The source run records profit per trade without timestamps.",
+      "seriesNote": "Portfolio value from the middle-ranked run (#{seed}) out of {total} runs; the horizontal axis is the closed-trade number.",
+      "foldTitle": "Results by period",
+      "foldNote": "For each period, the model learns only from earlier data and is then tested on the following year. Periods remain separate to avoid overstating capital growth.",
+      "foldNet": "Return for this period",
       "foldTrain": "Trained on",
       "foldTest": "Tested on",
       "partialYear": "partial year",
@@ -405,27 +405,27 @@
         "expiry": "Contract expiry",
         "trail": "Trailing stop"
       },
-      "seedDistribution": "Outcome distribution across seeds",
-      "seedDistributionNote": "{seeds} initialisation seeds on the same test set; {positive} of seeds ended positive. Trade direction is not yet stable: {long} seeds lean long, {short} lean short.",
+      "seedDistribution": "How much do results change across repeated runs?",
+      "seedDistributionNote": "The model was run {seeds} times on the same data; {positive} runs ended positive. Trade direction remains unstable: {long} runs lean long and {short} lean short.",
       "seedStats": {
         "profitMean": "Mean",
         "profitMedian": "Median",
         "profitMin": "Lowest",
         "profitMax": "Highest"
       },
-      "bootstrapTitle": "Bootstrap confidence intervals",
-      "bootstrapNote": "{n} resamples over the recorded profit series.",
-      "bootstrapMedian": "Median outcome",
-      "bootstrapVar": "5th percentile (adverse case)",
-      "bootstrapPayoff": "Payoff (90% CI)",
-      "bootstrapProb": "Probability payoff > 1",
-      "costStress": "Transaction-cost sensitivity",
+      "bootstrapTitle": "Are results stable when the data changes slightly?",
+      "bootstrapNote": "The recorded profit series was resampled {n} times to estimate how much results could vary.",
+      "bootstrapMedian": "Middle outcome",
+      "bootstrapVar": "Lower-end outcome (bottom 5%)",
+      "bootstrapPayoff": "Average profit-to-loss ratio (90% estimated range)",
+      "bootstrapProb": "Chance that the profit-to-loss ratio is above 1",
+      "costStress": "How do trading costs affect the result?",
       "costStressNote": "Reference config: {fee} points fee and tax per round trip, {slippage} points slippage per side. The table measures mean profit at different applied cost levels.",
       "costPerTrade": "Cost per trade",
-      "pctPositive": "Positive seeds",
+      "pctPositive": "Runs with a positive result",
       "ci95": "95% confidence interval",
-      "ciTitle": "95% confidence intervals across seeds",
-      "ciNote": "Estimated by bootstrap over per-seed results.",
+      "ciTitle": "Estimated 95% range across repeated runs",
+      "ciNote": "Estimated by repeatedly resampling the results from all runs.",
       "metricColumn": "Metric",
       "meanColumn": "Mean",
       "metrics": "Metrics",
@@ -463,24 +463,24 @@
   "about": {
     "title": "About",
     "whatTitle": "What Quant Percent is",
-    "whatText": "Quant Percent is a quantitative research organization developing systematic investment models and market intelligence for Vietnam's financial markets. We build forecasting models, market regime detection systems and risk management tools grounded in mathematics, statistics and machine learning.",
+    "whatText": "Quant Percent is a data-driven market research group. We build models to understand market direction, estimate risk and test rule-based trading methods in Vietnam.",
     "whyTitle": "Why we exist",
-    "whyText": "Vietnam's market is growing fast, yet most investment decisions still rest on sentiment and rumor. Quant Percent was founded on the belief that sourced data, honest validation and statistical discipline create a more durable edge than any intuition.",
+    "whyText": "Quant Percent was created so investors can see results together with how they were tested and what risks remain. We publish weaknesses and unsuccessful findings, not only favourable numbers.",
     "focusTitle": "Market focus",
-    "focusText": "We focus on Vietnam's equity market: the VN-Index, the VN30 basket and the VN30F1M index futures — where data runs deep enough for serious quantitative research.",
+    "focusText": "We focus on the VN-Index, the VN30 equity basket and VN30F1M index futures. This defined scope helps us keep data collection, model development and validation consistent.",
     "philosophyTitle": "Research philosophy",
-    "philosophyText": "Mathematics. Data. Discipline. Every quantitative claim comes with its data, evaluation period and validation method. Forecasts come with uncertainty. Performance comes with drawdowns. Models come with limitations.",
+    "philosophyText": "Every conclusion should state its data, test period and limitations. Forecasts are never certain, returns always involve risk and every model can underperform.",
     "approachTitle": "How we work",
-    "approachText": "Every model passes a fixed verification chain — data quality checks, out-of-sample validation, Monte Carlo simulation and paper trading — before any output is published.",
+    "approachText": "Depending on the model, the process may include data-quality checks, validation on unseen data, scenario simulation and paper trading. The website reports only stages that have actually been completed; Model Modus currently has simulated results only.",
     "visionTitle": "Long-term vision",
-    "visionText": "To build a quantitative asset management organization in Vietnam grounded in mathematics, data, technology and systematic risk management.",
+    "visionText": "To build an asset management organization in Vietnam where decisions are based on data, technology and a clear risk process.",
     "developingTitle": "Areas under development",
     "developingItems": ["Multi-horizon forecasting for indices and stocks", "Quantitative trading systems for derivatives", "Equity analytics and ranking platform", "Risk measurement and simulation tools", "Data infrastructure and model monitoring"],
     "note": "Quant Percent does not currently operate formal asset management and does not raise or accept capital through this website."
   },
   "contact": {
     "title": "Contact",
-    "description": "Interested in quantitative research, data or technology partnerships, or future opportunities — leave us a message.",
+    "description": "Want to learn about a model, discuss a partnership or hear about future products? Leave a message and Quant Percent will respond to your needs.",
     "form": {
       "name": "Full name",
       "email": "Email",
@@ -488,7 +488,7 @@
       "organization": "Organization (optional)",
       "inquiryType": "Inquiry type",
       "inquiryTypes": {
-        "investor_interest": "Investor interest",
+        "investor_interest": "I want to learn about models and future opportunities",
         "research_collaboration": "Research collaboration",
         "data_partnership": "Data partnership",
         "technology_partnership": "Technology partnership",
@@ -511,13 +511,13 @@
         "consentRequired": "You must agree to the privacy policy to submit"
       }
     },
-    "registerNote": "Registering interest is not an investment commitment. Quant Percent is not raising capital; your information is used only to contact you about future research and partnership opportunities."
+    "registerNote": "Leaving your details is not an investment commitment. Quant Percent is not raising or accepting capital; your information is used only to respond and discuss future research or partnership opportunities."
   },
   "legal": {
     "title": "Legal",
     "intro": "Please read the following terms carefully before using content on the Quant Percent website.",
     "items": [
-      { "title": "Nature of content", "text": "Quant Percent is currently a quantitative research organization. Content on this website is provided for informational and research purposes only and does not constitute personalized investment advice, an offer to invest, or any guarantee of returns." },
+      { "title": "Nature of content", "text": "Quant Percent is currently a quantitative research group. Content on this website is provided for informational and research purposes only and does not constitute personalized investment advice, an offer to invest, or any guarantee of returns." },
       { "title": "Forecast uncertainty", "text": "All forecasts carry uncertainty. Forecast intervals and probabilities are statistical estimates, not commitments about outcomes." },
       { "title": "Past results", "text": "Past results, including backtests and paper trading, do not guarantee future outcomes." },
       { "title": "Backtest limitations", "text": "Backtests are built on historical data and may be affected by overfitting, selection bias and execution assumptions." },
@@ -527,7 +527,7 @@
       { "title": "User responsibility", "text": "Users are solely responsible for their own investment decisions. Trading securities and derivatives carries risk of capital loss." },
       { "title": "No substitute for professional advice", "text": "Information on this website does not replace investment, legal or tax advice from licensed professionals." }
     ],
-    "reviewNote": "This legal content will be reviewed by qualified legal counsel in Vietnam before the website goes into production."
+    "reviewNote": "This content requires review by qualified legal counsel in Vietnam before the website goes into production."
   },
   "privacy": {
     "title": "Privacy Policy",
@@ -545,6 +545,13 @@
     "title": "System Status",
     "description": "Operational status of data and model services. This page reflects the mock environment during development.",
     "services": "Services",
+    "serviceNames": {
+      "market_data": "Market data",
+      "model_output": "Model outputs",
+      "performance": "Validation data",
+      "public_api": "Public data gateway",
+      "contact": "Contact form"
+    },
     "dataFreshness": "Data freshness",
     "modelStatus": "Model status",
     "operational": "Operational",
@@ -559,7 +566,7 @@
       "signOut": "Sign out",
       "account": "Account"
     },
-    "mockNotice": "No backend connected yet — the session is stored in this browser only and no credentials are verified.",
+    "mockNotice": "The account feature is a prototype. The session is stored in this browser only and credentials are not verified by a server.",
     "login": {
       "title": "Sign in",
       "description": "Sign in to see the full output of our models.",
@@ -579,10 +586,10 @@
     },
     "forgot": {
       "title": "Forgot password",
-      "description": "Enter your email and we will send password reset instructions.",
-      "submit": "Send instructions",
-      "submitting": "Sending…",
-      "sent": "If this email exists in our system, reset instructions have been sent to your inbox.",
+      "description": "Password recovery is a prototype and does not send email yet.",
+      "submit": "Check the Feature",
+      "submitting": "Processing…",
+      "sent": "This is a prototype, so no recovery email has been sent.",
       "backToLogin": "Back to sign in"
     },
     "fields": {

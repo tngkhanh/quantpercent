@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { IBM_Plex_Mono, Inter } from "next/font/google";
+import { Be_Vietnam_Pro, Geist, IBM_Plex_Mono } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -10,9 +10,15 @@ import { AuthProvider } from "@/lib/auth/auth-context";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const beVietnamPro = Be_Vietnam_Pro({
+  variable: "--font-be-vietnam",
   subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
 });
 
 const plexMono = IBM_Plex_Mono({
@@ -36,7 +42,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: {
       default: t("home.title"),
-      template: `%s — ${t("siteName")}`,
+      template: `%s | ${t("siteName")}`,
     },
     description: t("home.description"),
     alternates: localeAlternates(locale, "/"),
@@ -62,7 +68,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${plexMono.variable} antialiased`}
+      className={`${beVietnamPro.variable} ${geist.variable} ${plexMono.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <script
@@ -76,7 +82,7 @@ export default async function LocaleLayout({
               logo: `${SITE_URL}/icon.svg`,
               description:
                 locale === "vi"
-                  ? "Tổ chức nghiên cứu định lượng cho thị trường tài chính Việt Nam."
+                  ? "Nghiên cứu thị trường tài chính Việt Nam bằng dữ liệu."
                   : "A quantitative research organization for Vietnam's financial markets.",
             }),
           }}

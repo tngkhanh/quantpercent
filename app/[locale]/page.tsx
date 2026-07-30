@@ -26,24 +26,28 @@ export default async function HomePage({
       <section className="relative overflow-hidden">
         <HeroAnimation />
         <div className="container-qp relative flex min-h-[calc(100vh-4rem)] flex-col justify-center py-24">
-          <Reveal>
-            <h1 className="title-xl max-w-4xl">{t("title")}</h1>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink">
-              {t("description")}
-            </p>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button asChild>
-                <Link href="/market-intelligence">{t("primaryCta")}</Link>
-              </Button>
-              <Button asChild variant="ghost">
-                <Link href="/models">{t("secondaryCta")}</Link>
-              </Button>
-            </div>
-          </Reveal>
+          <div className="border-l-[3px] border-brand pl-6 desk:pl-8">
+            <Reveal>
+              <h1 className="title-xl max-w-full desk:max-w-[48vw] xl:max-w-[44rem]">
+                {t("title")}
+              </h1>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink">
+                {t("description")}
+              </p>
+            </Reveal>
+            <Reveal delay={0.3}>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Button asChild>
+                  <Link href="/market-intelligence">{t("primaryCta")}</Link>
+                </Button>
+                <Button asChild variant="ghost">
+                  <Link href="/models">{t("secondaryCta")}</Link>
+                </Button>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
