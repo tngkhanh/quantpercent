@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useAuth } from "@/lib/auth/auth-context";
+import { authErrorKey, useAuth } from "@/lib/auth/auth-context";
 import { FieldError, safeNext } from "@/components/auth/form-utils";
 
 interface FormValues {
@@ -21,11 +21,12 @@ interface FormValues {
 
 export function RegisterForm() {
   const t = useTranslations("auth");
+  const locale = useLocale();
   const { signUp } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = safeNext(searchParams.get("next"));
-  const [failed, setFailed] = useState(false);
+  const [errorKey, setErrorKey] = useState<string | null>(null);
 
   const {
     register,
@@ -42,13 +43,13 @@ export function RegisterForm() {
     },
   });
 
-  const onSubmit = async ({ name, email }: FormValues) => {
-    setFailed(false);
+  const onSubmit = async ({ name, email, password }: FormValues) => {
+    setErrorKey(null);
     try {
-      await signUp({ name, email });
+      await signUp({ name, email, password, locale, consent: true });
       router.replace(next);
-    } catch {
-      setFailed(true);
+    } catch (error) {
+      setErrorKey(authErrorKey(error));
     }
   };
 
@@ -133,9 +134,9 @@ export function RegisterForm() {
         <FieldError message={errors.consent?.message} />
       </div>
 
-      {failed && (
+      {errorKey && (
         <p role="alert" className="text-sm text-negative">
-          {t("error")}
+          {t(`errors.${errorKey}`)}
         </p>
       )}
 

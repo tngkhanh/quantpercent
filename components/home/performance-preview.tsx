@@ -85,7 +85,7 @@ export function PerformancePreview() {
                 </p>
                 <DataFreshnessLabel
                   freshness={metrics.data}
-                  illustrative={false}
+                  provenance="research"
                 />
               </div>
             )}

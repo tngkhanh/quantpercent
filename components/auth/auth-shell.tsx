@@ -30,10 +30,14 @@ export async function AuthShell({
           </div>
         )}
 
-        {/* Honest about the current state: nothing is verified server-side */}
-        <p className="mt-8 border-l-2 border-lightgray pl-4 text-xs leading-relaxed text-dim">
-          {t("mockNotice")}
-        </p>
+        {/* Only shown in offline mode, where nothing is verified. Once
+            NEXT_PUBLIC_API_BASE_URL points at the backend these are real
+            accounts and the notice would be false. */}
+        {!process.env.NEXT_PUBLIC_API_BASE_URL && (
+          <p className="mt-8 border-l-2 border-lightgray pl-4 text-xs leading-relaxed text-dim">
+            {t("mockNotice")}
+          </p>
+        )}
       </div>
     </main>
   );

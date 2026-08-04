@@ -656,7 +656,7 @@ export function StrategyCharts({ slug }: { slug: string }) {
             </Panel>
           )}
 
-          <DataFreshnessLabel freshness={series.data} illustrative={false} />
+          <DataFreshnessLabel freshness={series.data} provenance="research" />
         </div>
       )}
     </DataState>
