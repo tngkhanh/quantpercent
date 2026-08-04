@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { usingMockData } from "@/lib/runtime-mode";
+import { Brand } from "../brand";
 
 const NAV_LINKS = [
   { key: "market", href: "/market-intelligence" },
