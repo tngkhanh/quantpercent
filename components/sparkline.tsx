@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Tiny inline SVG line chart — server-renderable, no chart library. */
+/** Tiny inline SVG line chart that is server-renderable without a chart library. */
 export function Sparkline({
   values,
   width = 140,

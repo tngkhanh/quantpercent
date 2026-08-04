@@ -26,7 +26,7 @@ export async function ValidatedPerformance({
         {t("validatedPerformanceNote")}
       </p>
 
-      <ul className="mt-8 divide-y divide-border border border-border">
+      <ul className="mt-8 divide-y divide-border overflow-hidden rounded-lg border border-border shadow-sm">
         {reports.map((r) => {
           const h = getHeadline(r);
           return (
@@ -38,7 +38,7 @@ export async function ValidatedPerformance({
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2.5">
                     <span className="text-[15px] font-medium">{r.name[locale]}</span>
-                    <span className="border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-dim">
+                    <span className="rounded-full border border-border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-dim">
                       {tc(`resultType.${r.resultType}`)}
                     </span>
                   </p>

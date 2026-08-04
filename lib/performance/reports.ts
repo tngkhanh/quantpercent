@@ -19,7 +19,7 @@ export type SimulationBody = Body<Simulation>;
 
 /**
  * Real research results extracted from the Model-Modus project. Nothing
- * here is generated — every number traces back to a file in that
+ * here is generated. Every number traces back to a file in that
  * project's `results/` directory (see each JSON's `provenance` block).
  *
  * Percentages follow the research project's own convention: a notional

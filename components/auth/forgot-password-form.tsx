@@ -41,7 +41,7 @@ export function ForgotPasswordForm() {
 
   if (sent) {
     return (
-      <div className="border border-border bg-surface p-6" role="status">
+      <div className="rounded-lg border border-border bg-surface p-6 shadow-sm" role="status">
         <p className="text-sm leading-relaxed text-ink">{t("forgot.sent")}</p>
         <Link
           href="/login"

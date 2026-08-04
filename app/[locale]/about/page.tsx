@@ -51,15 +51,15 @@ export default async function AboutPage({
               y1={160}
               x2={i * 30}
               y2={160 - (40 + Math.abs(Math.sin(i * 1.7)) * 100)}
-              stroke="#d9d9d9"
+              stroke={i % 5 === 0 ? "#d97706" : "#cfdbd8"}
               strokeWidth="1.5"
             />
           ))}
           <polyline
             points={Array.from({ length: 41 }, (_, i) => `${i * 30},${110 - Math.sin(i * 0.55) * 32 - i * 0.6}`).join(" ")}
             fill="none"
-            stroke="#0a0a0a"
-            strokeWidth="1.5"
+            stroke="#087f78"
+            strokeWidth="2"
           />
         </svg>
       </div>
@@ -79,8 +79,8 @@ export default async function AboutPage({
           <ul className="mt-6 grid gap-3 desk:grid-cols-2">
             {(t.raw("developingItems") as string[]).map((item) => (
               <li key={item} className="flex gap-3 text-ink">
-                <span className="figure text-dim" aria-hidden="true">
-                  —
+                <span className="text-brand" aria-hidden="true">
+                  •
                 </span>
                 {item}
               </li>
@@ -88,7 +88,7 @@ export default async function AboutPage({
           </ul>
         </Reveal>
 
-        <p className="mt-16 max-w-3xl border-l-2 border-lightgray pl-4 text-sm text-dim">
+        <p className="mt-16 max-w-3xl border-l-2 border-brand pl-4 text-sm text-dim">
           {t("note")}
         </p>
       </section>

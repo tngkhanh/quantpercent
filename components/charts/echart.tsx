@@ -42,18 +42,22 @@ const MONO = "IBM Plex Mono, ui-monospace, monospace";
 
 /** Restrained base style shared by every chart (spec §15). */
 const BASE: EChartsCoreOption = {
-  animationDuration: 600,
-  textStyle: { fontFamily: MONO, color: "#737373", fontSize: 11 },
+  color: ["#087f78", "#d97706", "#0d1110", "#16805d", "#c64032", "#65706d"],
+  animationDuration: 760,
+  animationDurationUpdate: 420,
+  animationEasing: "cubicOut",
+  animationEasingUpdate: "cubicOut",
+  textStyle: { fontFamily: MONO, color: "#65706d", fontSize: 11 },
   grid: { left: 8, right: 8, top: 24, bottom: 8, containLabel: true },
   tooltip: {
     trigger: "axis",
     backgroundColor: "#ffffff",
-    borderColor: "#e7e7e7",
+    borderColor: "#dfe7e5",
     borderWidth: 1,
     borderRadius: 2,
     padding: [8, 10],
-    textStyle: { color: "#0a0a0a", fontFamily: MONO, fontSize: 11 },
-    extraCssText: "box-shadow:none;",
+    textStyle: { color: "#0d1110", fontFamily: MONO, fontSize: 11 },
+    extraCssText: "box-shadow:0 8px 24px rgba(13,17,16,0.08);",
   },
   legend: {
     top: 0,
@@ -61,7 +65,7 @@ const BASE: EChartsCoreOption = {
     itemWidth: 14,
     itemHeight: 2,
     icon: "rect",
-    textStyle: { color: "#737373", fontFamily: MONO, fontSize: 11 },
+    textStyle: { color: "#65706d", fontFamily: MONO, fontSize: 11 },
   },
 };
 
@@ -69,13 +73,10 @@ export function EChart({
   option,
   className,
   ariaLabel,
-  renderDeps = [],
 }: {
   option: EChartsCoreOption;
   className?: string;
   ariaLabel: string;
-  /** Extra values that should trigger a re-render with notMerge */
-  renderDeps?: unknown[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const chartRef = useRef<echarts.ECharts | null>(null);
@@ -89,6 +90,7 @@ export function EChart({
     const el = ref.current;
     if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let revealFrame = 0;
 
     const init = () => {
       if (chartRef.current) return;
@@ -99,6 +101,9 @@ export function EChart({
         ...optionRef.current,
       });
       chartRef.current = chart;
+      revealFrame = window.requestAnimationFrame(() => {
+        el.dataset.chartReady = "true";
+      });
     };
 
     const io = new IntersectionObserver(
@@ -112,8 +117,7 @@ export function EChart({
     );
     io.observe(el);
 
-    // Fallback: IO callbacks are suspended in hidden/background tabs —
-    // make sure charts still initialize shortly after mount.
+    // Initialize shortly after mount if a background tab suspends observers.
     const fallback = window.setTimeout(init, 1500);
 
     const ro = new ResizeObserver(() => chartRef.current?.resize());
@@ -121,6 +125,8 @@ export function EChart({
 
     return () => {
       window.clearTimeout(fallback);
+      window.cancelAnimationFrame(revealFrame);
+      delete el.dataset.chartReady;
       io.disconnect();
       ro.disconnect();
       chartRef.current?.dispose();
@@ -131,27 +137,33 @@ export function EChart({
   // Update options when data changes
   useEffect(() => {
     chartRef.current?.setOption({ ...BASE, ...option }, { notMerge: true });
-  }, [option, ...renderDeps]);
+  }, [option]);
 
   return (
     <div
       ref={ref}
       role="img"
       aria-label={ariaLabel}
-      className={cn("h-72 w-full", className)}
+      className={cn("chart-canvas h-72 w-full", className)}
     />
   );
 }
 
 /** Palette + shared constants for option builders. */
 export const CHART = {
-  ink: "#0a0a0a",
-  dim: "#737373",
-  faint: "#b0b0b0",
-  lightgray: "#d9d9d9",
-  border: "#e7e7e7",
-  surface: "#f7f7f5",
-  positive: "#1f7a4d",
-  negative: "#b3362c",
+  ink: "#0d1110",
+  dim: "#65706d",
+  faint: "#9caaa6",
+  lightgray: "#cfdbd8",
+  border: "#dfe7e5",
+  surface: "#edf3f1",
+  brand: "#087f78",
+  brandDark: "#075f5a",
+  brandSoft: "#dff4f1",
+  signal: "#d97706",
+  signalDark: "#995108",
+  signalSoft: "#fff1d6",
+  positive: "#16805d",
+  negative: "#c64032",
   mono: MONO,
 };

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getModel, publicModels, requiresAuth } from "@/config/models";
+import { getModelResearch } from "@/config/model-research";
 import { DisclosureBanner } from "@/components/layout/disclosure-banner";
 import { StatusBadge } from "@/components/market/badges";
 import { MemberGate } from "@/components/models/member-gate";
 import { Architecture } from "@/components/models/architecture";
 import { ValidatedPerformance } from "@/components/models/validated-performance";
+import { ResearchEvidence } from "@/components/models/research-evidence";
 import {
   CurrentOutput,
   ForecastChart,
@@ -40,6 +42,7 @@ export default async function ModelDetailPage({
   const model = getModel(slug);
   if (!model) notFound();
   const l = locale as "vi" | "en";
+  const research = getModelResearch(slug);
   const t = await getTranslations("models");
   const tc = await getTranslations("common");
   const symbol = model.markets[0];
@@ -50,7 +53,11 @@ export default async function ModelDetailPage({
     {
       label: t("detail.horizons"),
       value: model.horizons
-        .map((h) => tc("horizonDays", { count: h }))
+        .map((h) =>
+          research
+            ? `${h} ${l === "vi" ? "phiên" : h === 1 ? "session" : "sessions"}`
+            : tc("horizonDays", { count: h })
+        )
         .join(" · "),
     },
     { label: t("detail.version"), value: `v${model.version}` },
@@ -80,7 +87,7 @@ export default async function ModelDetailPage({
           <StatusBadge status={model.status} />
         </div>
 
-        <dl className="mt-8 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-4">
+        <dl className="mt-8 grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2 desk:grid-cols-4">
           {overviewRows.map((row) => (
             <div key={row.label} className="bg-background p-5">
               <dt className="text-[11px] uppercase tracking-[0.08em] text-dim">
@@ -101,12 +108,16 @@ export default async function ModelDetailPage({
             </>
           )}
 
-          <Architecture model={model} />
+          {research ? (
+            <ResearchEvidence profile={research} locale={l} />
+          ) : (
+            <Architecture model={model} />
+          )}
 
           {model.show_performance && <ValidatedPerformance systemSlug={model.slug} />}
 
-          {/* Description (§9.2) — objectives and limits only, no internals */}
-          <section>
+          {/* Description includes objectives and limits only, with no internals. */}
+          {!research && <section>
             <h2 className="title-md">{t("detail.description")}</h2>
             <dl className="mt-6 max-w-3xl space-y-6">
               {descriptionRows.map((row) => (
@@ -121,8 +132,8 @@ export default async function ModelDetailPage({
                   <ul className="space-y-1.5 text-ink">
                     {description.outputs[l].map((o) => (
                       <li key={o} className="flex gap-2.5">
-                        <span aria-hidden="true" className="figure text-dim">
-                          —
+                        <span aria-hidden="true" className="text-brand">
+                          •
                         </span>
                         {o}
                       </li>
@@ -138,8 +149,8 @@ export default async function ModelDetailPage({
                   <ul className="space-y-1.5 text-ink">
                     {description.limitations[l].map((o) => (
                       <li key={o} className="flex gap-2.5">
-                        <span aria-hidden="true" className="figure text-dim">
-                          —
+                        <span aria-hidden="true" className="text-signal-strong">
+                          •
                         </span>
                         {o}
                       </li>
@@ -151,7 +162,7 @@ export default async function ModelDetailPage({
             <p className="mt-8 max-w-3xl border-l-2 border-lightgray pl-4 text-sm text-dim">
               {t("detail.disclosureNote")}
             </p>
-          </section>
+          </section>}
         </div>
         </MemberGate>
       </div>

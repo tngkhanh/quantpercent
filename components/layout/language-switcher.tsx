@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-/** VI / EN switch — keeps the current route when changing language. */
+/** VI / EN switch that keeps the current route when changing language. */
 export function LanguageSwitcher({ className }: { className?: string }) {
   const locale = useLocale();
   const router = useRouter();
@@ -17,7 +17,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
     if (target === locale) return;
     // Re-resolve the same dynamic route under the new locale
     router.replace(
-      // @ts-expect-error — pathname+params pair is valid for the current route
+      // @ts-expect-error pathname and params are valid for the current route.
       { pathname, params },
       { locale: target }
     );

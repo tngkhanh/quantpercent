@@ -12,7 +12,7 @@ export function SkeletonLoader({
       {Array.from({ length: rows }, (_, i) => (
         <div
           key={i}
-          className="h-4 rounded-[2px] bg-surface"
+          className="h-4 rounded-md bg-surface"
           style={{ width: `${100 - (i % 3) * 18}%` }}
         />
       ))}

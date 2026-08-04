@@ -1,5 +1,5 @@
 /**
- * Deterministic PRNG for mock data — same seed, same series, so the UI is
+ * Deterministic PRNG for mock data. Same seed, same series, so the UI is
  * stable across requests and reloads. NOT for cryptographic use.
  */
 

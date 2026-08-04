@@ -4,17 +4,17 @@ import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
-// Quant Percent buttons — near-square, restrained, no gradients/shadows (§15.3)
+// Quant Percent buttons are compact, restrained, and use no gradients.
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[2px] text-[13px] font-medium tracking-[0.02em] transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-[13px] font-medium tracking-[0.02em] transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-ink",
+        primary: "bg-primary text-primary-foreground hover:bg-brand-strong",
         outline:
-          "border border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background",
-        ghost: "border border-border bg-transparent text-foreground hover:border-foreground",
-        subtle: "bg-surface text-foreground hover:bg-[#efefec]",
+          "border border-foreground bg-transparent text-foreground hover:border-brand hover:bg-brand hover:text-white",
+        ghost: "border border-border bg-transparent text-foreground hover:border-brand hover:text-brand",
+        subtle: "bg-brand-soft text-brand-strong hover:bg-brand hover:text-white",
       },
       size: {
         default: "px-7 py-3",

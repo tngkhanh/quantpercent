@@ -3,7 +3,7 @@ import type { ModelConfig } from "@/config/models";
 import { Reveal } from "@/components/reveal";
 
 /**
- * Layer-by-layer view of a flagship system. Names techniques only —
+ * Layer-by-layer view of a flagship system. Names techniques only.
  * parameters, weights and entry logic stay unpublished (spec §9.2).
  */
 export async function Architecture({ model }: { model: ModelConfig }) {
@@ -18,7 +18,7 @@ export async function Architecture({ model }: { model: ModelConfig }) {
         {t("architectureNote")}
       </p>
 
-      <ol className="mt-8 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-3">
+      <ol className="mt-8 grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2 desk:grid-cols-3">
         {model.architecture.map((layer, i) => (
           <li key={layer.title.en} className="bg-background p-6">
             <Reveal index={i}>

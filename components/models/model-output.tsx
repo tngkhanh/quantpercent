@@ -54,10 +54,11 @@ export function CurrentOutput({
               <RegimeBadge regime={first.regime} />
               <RiskBadge risk={first.risk_state} />
               <span className="figure text-xs text-dim">
-                P(regime) = {fmtPercent(first.regime_probability, locale)}
+                {locale === "vi" ? "Khả năng của trạng thái này" : "State probability"} ={" "}
+                {fmtPercent(first.regime_probability, locale)}
               </span>
             </div>
-            <div className="mt-4 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-4">
+            <div className="mt-4 grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2 desk:grid-cols-4">
               {records.map((r) => (
                 <div key={r.horizon} className="bg-background p-5">
                   <p className="figure text-xs uppercase tracking-[0.08em] text-dim">
@@ -78,7 +79,9 @@ export function CurrentOutput({
                     {fmtPrice(r.interval_upper, locale)}
                   </p>
                   <p className="figure mt-1 text-xs text-dim">
-                    P(↑) = {fmtPercent(r.probability_up, locale)} · σ ={" "}
+                    {locale === "vi" ? "Khả năng tăng" : "P(↑)"} ={" "}
+                    {fmtPercent(r.probability_up, locale)} ·{" "}
+                    {locale === "vi" ? "Biến động dự kiến" : "σ"} ={" "}
                     {fmtPercent(r.volatility, locale)}
                   </p>
                 </div>
@@ -140,8 +143,39 @@ export function ForecastChart({
       ...records.map((r) => r.interval_upper - r.interval_lower),
     ]);
 
+    const actualLabel = tm("actual");
+    const intervalLabel = tm("interval", { level: "95%" });
+    const forecastLabel = tm("forecastCenter");
+
     return {
-      legend: { show: true },
+      grid: {
+        left: 8,
+        right: 8,
+        top: isMobile ? 86 : 48,
+        bottom: 8,
+        containLabel: true,
+      },
+      legend: {
+        show: true,
+        type: isMobile ? "plain" : "scroll",
+        orient: isMobile ? "vertical" : "horizontal",
+        top: 0,
+        left: 0,
+        right: 0,
+        itemWidth: 14,
+        itemHeight: 6,
+        itemGap: isMobile ? 6 : 18,
+        textStyle: {
+          color: CHART.dim,
+          fontFamily: CHART.mono,
+          fontSize: 11,
+        },
+        data: [
+          { name: actualLabel, icon: "roundRect" },
+          { name: intervalLabel, icon: "roundRect" },
+          { name: forecastLabel, icon: "roundRect" },
+        ],
+      },
       xAxis: {
         type: "category",
         data: categories,
@@ -157,11 +191,11 @@ export function ForecastChart({
       },
       series: [
         {
-          name: tm("actual"),
+          name: actualLabel,
           type: "line",
           data: actual,
           showSymbol: false,
-          lineStyle: { color: CHART.ink, width: 1.5 },
+          lineStyle: { color: CHART.ink, width: 1.8 },
           itemStyle: { color: CHART.ink },
         },
         {
@@ -176,23 +210,23 @@ export function ForecastChart({
           tooltip: { show: false },
         },
         {
-          name: tm("interval", { level: "95%" }),
+          name: intervalLabel,
           type: "line",
           data: bandWidth,
           stack: "band",
           showSymbol: false,
           lineStyle: { opacity: 0 },
-          itemStyle: { color: CHART.lightgray },
-          areaStyle: { color: CHART.lightgray, opacity: 0.45 },
+          itemStyle: { color: CHART.signal },
+          areaStyle: { color: CHART.signalSoft, opacity: 0.72 },
         },
         {
-          name: tm("forecastCenter"),
+          name: forecastLabel,
           type: "line",
           data: center,
           showSymbol: true,
           symbolSize: 5,
-          lineStyle: { color: CHART.dim, width: 1.5, type: "dashed" },
-          itemStyle: { color: CHART.dim },
+          lineStyle: { color: CHART.brand, width: 2, type: "dashed" },
+          itemStyle: { color: CHART.brand },
         },
       ],
     };
@@ -213,10 +247,10 @@ export function ForecastChart({
         skeletonRows={6}
       >
         {option && (
-          <div className="border border-border p-5">
+          <div className="qp-panel p-5">
             <EChart
               option={option}
-              ariaLabel={`${symbol} — ${t("forecastChart")}`}
+              ariaLabel={`${symbol}: ${t("forecastChart")}`}
               className="h-80"
             />
           </div>
@@ -284,7 +318,7 @@ export function HistoricalForecasts({
               <InfoTip text={g("coverage")} />
             </p>
 
-            <div className="mt-4 overflow-x-auto border border-border">
+            <div className="mt-4 overflow-x-auto rounded-lg border border-border shadow-sm">
               <table className="w-full min-w-[560px] text-[13px]">
                 <thead>
                   <tr className="border-b border-border bg-surface text-left">

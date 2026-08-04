@@ -27,7 +27,7 @@ export async function SystemIntro({ systemSlug }: { systemSlug: string }) {
 
   const facts = [
     { label: t("market"), value: model.markets.join(", ") },
-    { label: t("timeframe"), value: "M5" },
+    { label: t("timeframe"), value: locale === "vi" ? "5 phút" : "5 minutes" },
     {
       label: t("evaluated"),
       value: `${periods[0].slice(0, 4)}–${periods[periods.length - 1].slice(0, 4)}`,
@@ -36,7 +36,7 @@ export async function SystemIntro({ systemSlug }: { systemSlug: string }) {
   ];
 
   return (
-    <section className="mt-10 border border-border">
+    <section className="mt-10 overflow-hidden rounded-lg border border-border shadow-sm">
       <div className="grid gap-px bg-border desk:grid-cols-[1.35fr_1fr]">
         <div className="bg-background p-7">
           <p className="eyebrow">{t("eyebrow")}</p>
@@ -57,7 +57,7 @@ export async function SystemIntro({ systemSlug }: { systemSlug: string }) {
 
           <Link
             href={`/models/${model.slug}`}
-            className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium underline-offset-4 hover:underline"
+            className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium text-brand underline-offset-4 hover:text-brand-strong hover:underline"
           >
             {t("learnMore", { name: model.name })}
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -77,7 +77,7 @@ export async function SystemIntro({ systemSlug }: { systemSlug: string }) {
           </dl>
 
           {curve.length > 0 && (
-            <div className="mt-6 text-foreground">
+            <div className="mt-6 text-brand">
               <Sparkline
                 values={curve.map((p) => p.equity_pct)}
                 width={320}

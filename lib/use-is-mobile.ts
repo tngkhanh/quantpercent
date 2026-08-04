@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** True below the given width — used to thin chart data on mobile (§16.5). */
+/** True below the given width. Used to thin chart data on mobile. */
 export function useIsMobile(breakpoint = 640) {
   const [mobile, setMobile] = useState(false);
   useEffect(() => {

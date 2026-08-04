@@ -36,7 +36,7 @@ export function AuthNav({
                 signOut();
                 onNavigate?.();
               }}
-              className="border-b border-border py-5 text-left text-xl font-medium tracking-[-0.01em]"
+              className="border-b border-border py-5 text-left text-xl font-medium tracking-normal"
             >
               {t("signOut")}
             </button>
@@ -46,14 +46,14 @@ export function AuthNav({
             <Link
               href="/login"
               onClick={onNavigate}
-              className="border-b border-border py-5 text-xl font-medium tracking-[-0.01em]"
+              className="border-b border-border py-5 text-xl font-medium tracking-normal"
             >
               {t("signIn")}
             </Link>
             <Link
               href="/register"
               onClick={onNavigate}
-              className="border-b border-border py-5 text-xl font-medium tracking-[-0.01em]"
+              className="border-b border-border py-5 text-xl font-medium tracking-normal"
             >
               {t("signUp")}
             </Link>
@@ -87,13 +87,13 @@ export function AuthNav({
     <div className="flex items-center gap-4">
       <Link
         href="/register"
-        className="text-[13px] font-medium text-dim transition-colors hover:text-foreground"
+        className="text-[13px] font-medium text-dim transition-colors hover:text-brand"
       >
         {t("signUp")}
       </Link>
       <Link
         href="/login"
-        className="bg-foreground px-4 py-2 text-[13px] font-medium text-background transition-colors hover:bg-ink"
+        className="rounded-md bg-foreground px-4 py-2 text-[13px] font-medium text-background transition-colors hover:bg-brand-strong"
       >
         {t("signIn")}
       </Link>

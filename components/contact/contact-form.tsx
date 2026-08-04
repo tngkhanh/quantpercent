@@ -25,7 +25,7 @@ interface FormValues {
   inquiryType: (typeof INQUIRY_TYPES)[number] | "";
   message: string;
   consent: boolean;
-  website: string; // honeypot — hidden from humans
+  website: string; // Honeypot hidden from humans.
 }
 
 type SubmitState = "idle" | "sending" | "success" | "error" | "rate_limited";
@@ -82,7 +82,7 @@ export function ContactForm({
 
   if (state === "success") {
     return (
-      <div className="border border-border bg-surface p-8" role="status">
+      <div className="rounded-lg border border-border bg-surface p-8" role="status">
         <p className="text-lg font-medium">{t("success")}</p>
       </div>
     );
@@ -147,7 +147,7 @@ export function ContactForm({
           id="inquiryType"
           aria-invalid={!!errors.inquiryType}
           className={cn(
-            "mt-2 h-11 w-full rounded-[2px] border border-input bg-background px-3 text-[15px] outline-none transition-colors focus-visible:border-foreground",
+            "mt-2 h-11 w-full rounded-lg border border-input bg-background px-3 text-[15px] outline-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/15",
             errors.inquiryType && "border-destructive"
           )}
           {...register("inquiryType", {
@@ -178,7 +178,7 @@ export function ContactForm({
         {err(errors.message?.message)}
       </div>
 
-      {/* Honeypot — invisible to humans, bots fill it (spam control) */}
+      {/* Honeypot is invisible to humans; bots fill it for spam control. */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" tabIndex={-1} autoComplete="off" {...register("website")} />

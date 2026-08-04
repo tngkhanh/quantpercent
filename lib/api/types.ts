@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Public API schemas (spec §18). These define the exact shape the real
- * FastAPI backend will serve later — the mock route handlers validate
+ * FastAPI backend will serve later. The mock route handlers validate
  * against them so the swap is transparent.
  */
 
@@ -223,7 +223,7 @@ export const PerformanceSeriesSchema = FreshnessSchema.extend({
 });
 export type PerformanceSeries = z.infer<typeof PerformanceSeriesSchema>;
 
-/** Metrics may legitimately be missing — null, never zero-filled (spec §10.4). */
+/** Metrics may legitimately be missing: null, never zero-filled. */
 export const StrategyMetricsSchema = FreshnessSchema.extend({
   strategy_slug: z.string(),
   metrics: z.object({
@@ -357,7 +357,7 @@ export const ModelStatusReportSchema = z.object({
 });
 export type ModelStatusReport = z.infer<typeof ModelStatusReportSchema>;
 
-/** Contact form payload — shared by client form and API route. */
+/** Contact form payload shared by client form and API route. */
 export const ContactPayloadSchema = z.object({
   name: z.string().trim().min(1).max(200),
   email: z.string().trim().email().max(320),
@@ -373,7 +373,7 @@ export const ContactPayloadSchema = z.object({
   message: z.string().trim().min(10).max(5000),
   locale: z.enum(["vi", "en"]),
   consent: z.literal(true),
-  /** Honeypot — must stay empty; bots fill it. */
+  /** Honeypot must stay empty; bots fill it. */
   website: z.string().max(0).optional().or(z.literal("")),
 });
 export type ContactPayload = z.infer<typeof ContactPayloadSchema>;

@@ -10,7 +10,7 @@ import { DataFreshnessLabel } from "@/components/states/data-freshness-label";
 import { Button } from "@/components/ui/button";
 import { fmtNumber, fmtPercent, fmtSignedPercent } from "@/lib/format";
 
-/** Home performance preview (spec §7.7) — clearly labeled result type. */
+/** Home performance preview with a clearly labeled result type. */
 export function PerformancePreview() {
   const t = useTranslations("home.performance");
   const tp = useTranslations("performance");
@@ -53,12 +53,12 @@ export function PerformancePreview() {
             skeletonRows={6}
           >
             {m && metrics.data && (
-              <div className="border border-border p-6">
+              <div className="rounded-lg border border-brand/30 bg-brand-soft/20 p-6 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm font-medium">
                     Model Modus · VN30F1M · 2024–2026
                   </p>
-                  <span className="border border-border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-dim">
+                  <span className="rounded-full border border-signal/35 bg-signal-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-signal-strong">
                     {tc("resultType.walk_forward")}
                   </span>
                 </div>
@@ -69,7 +69,7 @@ export function PerformancePreview() {
                       <dt className="text-[11px] uppercase tracking-[0.06em] text-dim">
                         {tp(`detail.metricNames.${f.key}`)}
                       </dt>
-                      <dd className="figure mt-1.5 text-2xl">
+                      <dd className="figure mt-1.5 text-2xl text-brand-strong">
                         {f.format === "signedPercent"
                           ? fmtSignedPercent(f.value as number, locale, 1)
                           : f.format === "percent"

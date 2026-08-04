@@ -17,7 +17,7 @@ import {
   type MockState,
 } from "@/lib/mock/market";
 
-/** Illustrative forecast records per spec §18 — deterministic per day. */
+/** Illustrative forecast records that are deterministic per day. */
 
 export function latestForecasts(
   model: ModelConfig,

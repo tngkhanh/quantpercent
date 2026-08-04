@@ -30,7 +30,7 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <div className="border border-border p-5">
+    <div className="qp-panel p-5">
       <h3 className="flex items-center gap-2 text-sm font-medium">
         {title} {tip && <InfoTip text={tip} />}
       </h3>
@@ -40,7 +40,7 @@ function Panel({
   );
 }
 
-/** Real research output — no generated series anywhere on this page. */
+/** Real research output. No generated series appear on this page. */
 export function StrategyCharts({ slug }: { slug: string }) {
   const t = useTranslations("performance.detail");
   const g = useTranslations("glossary");
@@ -93,8 +93,8 @@ export function StrategyCharts({ slug }: { slug: string }) {
           type: "line",
           data: points.map((p) => p.equity_pct),
           showSymbol: false,
-          lineStyle: { color: CHART.ink, width: 1.5 },
-          itemStyle: { color: CHART.ink },
+          lineStyle: { color: CHART.brand, width: 2 },
+          itemStyle: { color: CHART.brand },
         },
       ],
     }),
@@ -160,9 +160,13 @@ export function StrategyCharts({ slug }: { slug: string }) {
         {
           name: t("returnDistribution"),
           type: "bar",
-          data: dist.map((d) => d.count),
           barWidth: "70%",
-          itemStyle: { color: CHART.ink },
+          data: dist.map((d) => ({
+            value: d.count,
+            itemStyle: {
+              color: d.bucket >= 0 ? CHART.positive : CHART.negative,
+            },
+          })),
         },
       ],
     };
@@ -196,7 +200,7 @@ export function StrategyCharts({ slug }: { slug: string }) {
           data: (folds ?? []).map((f) => ({
             value: f.net_pct,
             itemStyle: {
-              color: f.net_pct >= 0 ? CHART.ink : CHART.negative,
+              color: f.net_pct >= 0 ? CHART.brand : CHART.negative,
             },
           })),
           barWidth: "45%",
@@ -232,7 +236,7 @@ export function StrategyCharts({ slug }: { slug: string }) {
           type: "bar",
           data: dist.map((d) => d.count),
           barWidth: "70%",
-          itemStyle: { color: CHART.ink },
+          itemStyle: { color: CHART.signal },
         },
       ],
     };
@@ -265,8 +269,8 @@ export function StrategyCharts({ slug }: { slug: string }) {
           type: "line",
           data: scenarios.map((s) => s.profit_mean),
           symbolSize: 6,
-          lineStyle: { color: CHART.ink, width: 1.5 },
-          itemStyle: { color: CHART.ink },
+          lineStyle: { color: CHART.signal, width: 2 },
+          itemStyle: { color: CHART.signal },
         },
       ],
     };
@@ -311,9 +315,9 @@ export function StrategyCharts({ slug }: { slug: string }) {
     >
       {series.data && (
         <div className="space-y-6">
-          {/* Metrics — only values the run actually produced (§10.4) */}
+          {/* Metrics include only values the run actually produced. */}
           {m && (
-            <div className="grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3 desk:grid-cols-5">
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-3 desk:grid-cols-5">
               {METRIC_ORDER.filter(
                 (k) => m[k as keyof typeof m] !== null
               ).map((k) => (
@@ -371,7 +375,7 @@ export function StrategyCharts({ slug }: { slug: string }) {
                         <td className="figure px-3 py-2.5">
                           {f.test_year}
                           {f.partial_year && (
-                            <span className="ml-2 border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-[0.06em] text-dim">
+                            <span className="ml-2 rounded-full border border-border px-2 py-0.5 text-[10px] uppercase tracking-[0.06em] text-dim">
                               {t("partialYear")}
                             </span>
                           )}

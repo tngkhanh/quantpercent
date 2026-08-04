@@ -58,7 +58,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "storage" }, { status: 500 });
   }
 
-  // Optional email notification — internal address never reaches the client
+  // Optional email notification. The internal address never reaches the client.
   if (process.env.RESEND_API_KEY && process.env.CONTACT_NOTIFY_EMAIL) {
     try {
       await fetch("https://api.resend.com/emails", {
@@ -70,7 +70,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           from: "Quant Percent <onboarding@resend.dev>",
           to: [process.env.CONTACT_NOTIFY_EMAIL],
-          subject: `[quantpercent.com] ${record.inquiryType} — ${record.name}`,
+          subject: `[quantpercent.com] ${record.inquiryType}: ${record.name}`,
           text: [
             `Name: ${record.name}`,
             `Email: ${record.email}`,

@@ -38,9 +38,17 @@ export function MarketPulse() {
         >
           {data && (
             <>
-              <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 desk:grid-cols-4 xl:grid-cols-7">
+              <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2 desk:grid-cols-4 xl:grid-cols-7">
                 {data.quotes.map((q) => (
-                  <div key={q.symbol} className="bg-background p-5">
+                  <div
+                    key={q.symbol}
+                    className={cn(
+                      "border-t-2 bg-background p-5",
+                      q.change_percent > 0 && "border-positive",
+                      q.change_percent < 0 && "border-negative",
+                      q.change_percent === 0 && "border-lightgray"
+                    )}
+                  >
                     <p className="text-xs font-medium text-dim">{q.name}</p>
                     <p className="figure mt-2 text-2xl font-medium">
                       {fmtPrice(q.price, locale)}
@@ -59,13 +67,13 @@ export function MarketPulse() {
                     </p>
                   </div>
                 ))}
-                <div className="bg-background p-5">
+                <div className="border-t-2 border-brand bg-background p-5">
                   <p className="flex items-center gap-1.5 text-xs font-medium text-dim">
                     {t("regime")} <InfoTip text={g("regime")} />
                   </p>
                   <RegimeBadge regime={data.regime} className="mt-3" />
                 </div>
-                <div className="bg-background p-5">
+                <div className="border-t-2 border-brand bg-background p-5">
                   <p className="flex items-center gap-1.5 text-xs font-medium text-dim">
                     {t("probabilityUp")} <InfoTip text={g("probabilityUp")} />
                   </p>
@@ -73,7 +81,7 @@ export function MarketPulse() {
                     {fmtPercent(data.probability_up, locale)}
                   </p>
                 </div>
-                <div className="bg-background p-5">
+                <div className="border-t-2 border-signal bg-background p-5">
                   <p className="flex items-center gap-1.5 text-xs font-medium text-dim">
                     {t("volatility")} <InfoTip text={g("volatility")} />
                   </p>
@@ -81,7 +89,7 @@ export function MarketPulse() {
                     {fmtPercent(data.volatility, locale)}
                   </p>
                 </div>
-                <div className="bg-background p-5">
+                <div className="border-t-2 border-negative bg-background p-5">
                   <p className="flex items-center gap-1.5 text-xs font-medium text-dim">
                     {t("riskState")} <InfoTip text={g("riskState")} />
                   </p>

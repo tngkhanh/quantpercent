@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
+import { useHydrated } from "@/lib/use-hydrated";
 
-/** Count-up number — renders the final value directly under reduced motion. */
+/** Count-up number that renders the final value directly under reduced motion. */
 export function MetricCounter({
   value,
   className,
@@ -16,10 +17,12 @@ export function MetricCounter({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduced = useReducedMotion();
+  const hydrated = useHydrated();
+  const shouldReduce = hydrated && reduced;
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (reduced || !inView) return;
+    if (shouldReduce || !inView) return;
     const duration = 1200;
     const start = performance.now();
     let raf = 0;
@@ -31,11 +34,11 @@ export function MetricCounter({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, reduced, value]);
+  }, [inView, shouldReduce, value]);
 
   return (
     <span ref={ref} className={className}>
-      {reduced ? value : display}
+      {shouldReduce ? value : display}
       {suffix}
     </span>
   );

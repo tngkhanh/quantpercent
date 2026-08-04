@@ -60,10 +60,10 @@ function Chip({
     <Link
       href={href}
       className={cn(
-        "border px-3 py-1.5 text-[12px] font-medium transition-colors",
+        "rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-colors",
         active
-          ? "border-foreground bg-foreground text-background"
-          : "border-border text-dim hover:border-foreground hover:text-foreground"
+          ? "border-brand bg-brand text-white"
+          : "border-border text-dim hover:border-brand hover:text-brand"
       )}
     >
       {children}
@@ -71,7 +71,7 @@ function Chip({
   );
 }
 
-/** Models catalogue (§9.1) — filterable by market, problem type and status. */
+/** Models catalogue filterable by market, problem type and status. */
 export default async function ModelsPage({
   params,
   searchParams,
@@ -100,7 +100,7 @@ export default async function ModelsPage({
 
         <div className="mt-10 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="w-24 shrink-0 text-xs font-medium uppercase tracking-[0.08em] text-dim">
+            <span className="w-full shrink-0 text-xs font-medium uppercase tracking-[0.08em] text-dim sm:w-24">
               {t("filters.market")}
             </span>
             <Chip href={filterHref(filters, { market: undefined })} active={!filters.market}>
@@ -117,7 +117,7 @@ export default async function ModelsPage({
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="w-24 shrink-0 text-xs font-medium uppercase tracking-[0.08em] text-dim">
+            <span className="w-full shrink-0 text-xs font-medium uppercase tracking-[0.08em] text-dim sm:w-24">
               {t("filters.status")}
             </span>
             <Chip href={filterHref(filters, { status: undefined })} active={!filters.status}>
@@ -141,11 +141,11 @@ export default async function ModelsPage({
         />
 
         {models.length === 0 ? (
-          <p className="mt-10 border border-border bg-surface p-6 text-sm text-dim">
+          <p className="mt-10 rounded-lg border border-border bg-surface p-6 text-sm text-dim">
             {tc("dataState.empty")}
           </p>
         ) : (
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 desk:grid-cols-3">
+          <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2 desk:grid-cols-3">
             {models.map((m) => (
               <LockedCard
                 key={m.slug}

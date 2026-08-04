@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-ui), -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -55,55 +55,76 @@
   --color-positive: var(--positive);
   --color-negative: var(--negative);
   --color-caution: var(--caution);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-signal: var(--signal);
+  --color-signal-strong: var(--signal-strong);
+  --color-signal-soft: var(--signal-soft);
 
-  --breakpoint-desk: 61.25rem; /* 980px — mobile/desktop nav switch */
+  --breakpoint-desk: 61.25rem;
 }
 
 /*
- * Quant Percent — light, minimal, scientific (Two Sigma-inspired).
+ * Quant Percent light, minimal and scientific visual system.
  * Single light theme; restrained palette per spec §15.1.
  */
 :root {
+  --font-ui: var(--font-geist);
   --background: #ffffff;
-  --foreground: #0a0a0a;
-  --surface: #f7f7f5;
-  --ink: #242424;
-  --dim: #737373;
-  --lightgray: #d9d9d9;
+  --foreground: #0d1110;
+  --surface: #f4f7f6;
+  --ink: #26302e;
+  --dim: #65706d;
+  --lightgray: #cfdbd8;
+  --brand: #087f78;
+  --brand-strong: #075f5a;
+  --brand-soft: #dff4f1;
+  --signal: #d97706;
+  --signal-strong: #995108;
+  --signal-soft: #fff1d6;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #0d1110;
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
-  --primary: #0a0a0a;
+  --popover-foreground: #0d1110;
+  --primary: #0d1110;
   --primary-foreground: #ffffff;
-  --secondary: #f7f7f5;
-  --secondary-foreground: #0a0a0a;
-  --muted: #f7f7f5;
-  --muted-foreground: #737373;
-  --accent: #f7f7f5;
-  --accent-foreground: #0a0a0a;
-  /* Restrained state colors — never the only carrier of meaning (§15.1) */
-  --positive: #1f7a4d;
-  --negative: #b3362c;
-  --caution: #8a6d1a;
-  --destructive: #b3362c;
-  --border: #e7e7e7;
-  --input: #e7e7e7;
-  --ring: #0a0a0a;
-  --chart-1: #0a0a0a;
-  --chart-2: #737373;
-  --chart-3: #b0b0b0;
-  --chart-4: #d9d9d9;
-  --chart-5: #424242;
-  --radius: 2px;
-  --sidebar: #f7f7f5;
-  --sidebar-foreground: #0a0a0a;
-  --sidebar-primary: #0a0a0a;
+  --secondary: #f4f7f6;
+  --secondary-foreground: #0d1110;
+  --muted: #f4f7f6;
+  --muted-foreground: #65706d;
+  --accent: #dff4f1;
+  --accent-foreground: #075f5a;
+  /* State colors are never the only carrier of meaning. */
+  --positive: #16805d;
+  --negative: #c64032;
+  --caution: #995108;
+  --destructive: #c64032;
+  --border: #dfe7e5;
+  --input: #d8e2df;
+  --ring: #087f78;
+  --chart-1: #087f78;
+  --chart-2: #d97706;
+  --chart-3: #0d1110;
+  --chart-4: #16805d;
+  --chart-5: #c64032;
+  --radius: 8px;
+  --sidebar: #f4f7f6;
+  --sidebar-foreground: #0d1110;
+  --sidebar-primary: #087f78;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #efefec;
-  --sidebar-accent-foreground: #0a0a0a;
-  --sidebar-border: #e7e7e7;
-  --sidebar-ring: #0a0a0a;
+  --sidebar-accent: #dff4f1;
+  --sidebar-accent-foreground: #075f5a;
+  --sidebar-border: #dfe7e5;
+  --sidebar-ring: #087f78;
+}
+
+html[lang="vi"] {
+  --font-ui: var(--font-be-vietnam);
+}
+
+html[lang="en"] {
+  --font-ui: var(--font-geist);
 }
 
 @layer base {
@@ -116,17 +137,24 @@
   body {
     @apply bg-background text-foreground overflow-x-hidden antialiased;
     font-feature-settings: "ss01";
-    line-height: 1.65;
+    line-height: 1.62;
+  }
+  html[lang="vi"] body {
+    font-feature-settings: "kern", "liga";
+    line-height: 1.68;
+  }
+  main {
+    animation: qp-page-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   ::selection {
-    background: #0a0a0a;
+    background: var(--brand);
     color: #ffffff;
   }
 }
 
 @layer components {
   .container-qp {
-    @apply mx-auto w-full max-w-[1320px] px-6;
+    @apply box-border mx-auto w-full max-w-[1320px] px-6;
   }
 
   .section-pad {
@@ -135,28 +163,133 @@
 
   /* Small uppercase label above titles */
   .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-dim;
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-brand;
   }
 
-  /* Numeric figures — always monospace with tabular digits */
+  /* Numeric figures use monospace and tabular digits. */
   .figure {
     @apply font-mono tabular-nums;
   }
 
   .title-xl {
-    @apply text-[clamp(40px,5.5vw,76px)] font-semibold leading-[1.05] tracking-[-0.02em];
+    @apply text-[clamp(40px,5.5vw,76px)] font-semibold leading-[1.05] tracking-normal;
   }
 
   .title-lg {
-    @apply text-[clamp(30px,3.8vw,48px)] font-semibold leading-[1.1] tracking-[-0.015em];
+    @apply text-[clamp(30px,3.8vw,48px)] font-semibold leading-[1.1] tracking-normal;
   }
 
   .title-md {
-    @apply text-[clamp(22px,2.6vw,30px)] font-semibold leading-[1.2] tracking-[-0.01em];
+    @apply text-[clamp(22px,2.6vw,30px)] font-semibold leading-[1.2] tracking-normal;
+  }
+
+  .qp-panel {
+    @apply rounded-lg border border-border bg-background;
+    box-shadow: 0 1px 2px rgb(13 17 16 / 0.04);
+  }
+
+  .qp-panel-interactive {
+    @apply rounded-lg border border-border bg-background;
+    box-shadow: 0 1px 2px rgb(13 17 16 / 0.04);
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      box-shadow 280ms ease;
+  }
+
+  .qp-panel-interactive:hover {
+    @apply border-brand/45;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgb(13 17 16 / 0.09);
+  }
+
+  .site-header {
+    transition:
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      background-color 220ms ease;
+    box-shadow: 0 1px 0 rgb(13 17 16 / 0.02);
+  }
+
+  .brand-link {
+    transition:
+      opacity 180ms ease,
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .brand-link:hover {
+    opacity: 0.82;
+    transform: translateY(-1px);
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: -9px;
+    left: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--brand);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  [data-slot="button"] {
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 220ms ease,
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-slot="button"]:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgb(13 17 16 / 0.12);
+  }
+
+  [data-slot="button"]:not(:disabled):active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 6px rgb(13 17 16 / 0.1);
+  }
+
+  .chart-canvas {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 420ms ease,
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chart-canvas[data-chart-ready="true"] {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-/* Reduced motion: kill/simplify all animation (§15.4) */
+@keyframes qp-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion disables or simplifies animation. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

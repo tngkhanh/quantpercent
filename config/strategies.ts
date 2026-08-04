@@ -2,7 +2,7 @@
  * Performance reports published on /performance.
  *
  * Every entry is ONE evaluation run with a single, clearly-labeled result
- * type (spec §10.1) — result types are never blended. The numbers behind
+ * type (spec §10.1). Result types are never blended. The numbers behind
  * these reports are real research output extracted from the Model-Modus
  * project into `config/performance/*.json`; nothing here is simulated for
  * display purposes.
@@ -30,7 +30,7 @@ export interface StrategyConfig {
   resultType: ResultType;
   asset: string;
   timeframe: string;
-  /** Benchmark series was not exported with the runs — stated, not invented. */
+  /** Benchmark series was not exported with the runs. This is stated, not invented. */
   benchmark: Localized;
   periodStart: string;
   periodEnd: string;
@@ -38,7 +38,7 @@ export interface StrategyConfig {
   slippageNote: Localized;
   splitNote: Localized;
   modelVersion: string;
-  /** Code revision that produced the numbers — see caveats. */
+  /** Code revision that produced the numbers. See caveats. */
   codeVersion: string;
   seedNote: Localized;
   summary: Localized;
@@ -46,19 +46,19 @@ export interface StrategyConfig {
   caveats: LocalizedList;
 }
 
-/** Shared caveats — every published run predates the 2026-07-04 fill fix. */
+/** Shared caveats. Every published run predates the 2026-07-04 fill fix. */
 const COMMON_CAVEATS: LocalizedList = {
   vi: [
-    "Kết quả mô phỏng, không phải giao dịch thật. Quant Percent chưa vận hành paper trading hay giao dịch thực cho hệ thống này.",
-    "Số liệu được tạo trước bản sửa mô phỏng khớp lệnh ngày 04/07/2026 (khớp tại giá mở cửa khi giá nhảy qua mức dừng lỗ, và trailing tính bảo thủ theo nến trước). Nhóm nghiên cứu ghi nhận mọi kết quả trước mốc này lạc quan hơn thực tế; toàn bộ báo cáo sẽ được chạy lại và công bố lại.",
-    "Lợi nhuận gốc chưa trừ chi phí giao dịch. Độ nhạy theo chi phí được đo riêng ở báo cáo đa hạt giống.",
-    "Tỷ lệ phần trăm quy trên vốn danh nghĩa 1.000 điểm chỉ số (tương đương 100.000.000 VND, mệnh giá 100.000 VND/điểm); drawdown tính trên đỉnh vốn.",
+    "Đây là kết quả mô phỏng, không phải giao dịch thật. Quant Percent chưa vận hành giao dịch thử nghiệm hoặc giao dịch thực tế cho hệ thống này.",
+    "Số liệu được tạo trước khi cách mô phỏng khớp lệnh được sửa ngày 04/07/2026. Cách tính mới thận trọng hơn khi giá mở cửa vượt qua mức dừng lỗ. Vì kết quả cũ có thể tốt hơn thực tế, toàn bộ báo cáo sẽ được chạy và công bố lại.",
+    "Lợi nhuận công bố chưa trừ chi phí giao dịch. Ảnh hưởng của chi phí được trình bày riêng trong báo cáo chạy nhiều lần.",
+    "Tỷ lệ phần trăm được tính trên mức vốn giả định 1.000 điểm chỉ số, tương đương 100.000.000 VND theo mệnh giá 100.000 VND mỗi điểm. Mức giảm từ đỉnh được tính trên đường tăng trưởng vốn.",
   ],
   en: [
     "Simulated results, not live trading. Quant Percent has not run paper trading or live trading for this system.",
-    "These numbers predate the 4 July 2026 execution-fill correction (fills at the open when price gaps through a stop, and conservative trailing based on the prior bar). The research team records every pre-fix result as more optimistic than reality; all reports will be re-run and restated.",
-    "Headline profit is gross of transaction costs. Cost sensitivity is measured separately in the multi-seed report.",
-    "Percentages are stated against a notional of 1,000 index points (100,000,000 VND at 100,000 VND per point); drawdown is measured against the running equity peak.",
+    "These figures were produced before the order simulation was corrected on 4 July 2026. The new method is more cautious when the opening price moves beyond a stop level. Because the earlier figures may be too optimistic, every report will be rerun and republished.",
+    "Published profit does not include transaction costs. A separate 50-run report shows how costs affect the result.",
+    "Percentages use an assumed starting value of 1,000 index points, equal to 100,000,000 VND at 100,000 VND per point. The largest decline is measured from the highest previous portfolio value.",
   ],
 };
 
@@ -73,87 +73,87 @@ export const STRATEGIES: StrategyConfig[] = [
   {
     slug: "vn30f1m-validation-2024",
     name: {
-      vi: "Model Modus — Kiểm định 2024",
-      en: "Model Modus — 2024 Validation",
+      vi: "Model Modus: Thử nghiệm năm 2024",
+      en: "Model Modus: 2024 Test",
     },
     systemSlug: "model-modus",
     dataset: "validation",
     resultType: "out_of_sample",
     asset: "VN30F1M",
-    timeframe: "M5",
+    timeframe: "5 phút",
     benchmark: {
-      vi: "Không có — chuỗi benchmark chưa được xuất cùng lần chạy",
-      en: "None — no benchmark series was exported with this run",
+      vi: "Chưa có dữ liệu của phương án đầu tư dùng để so sánh",
+      en: "No comparison investment data was available",
     },
     periodStart: "2024-01-02",
     periodEnd: "2024-12-31",
     feesNote: {
       vi: "Chưa trừ phí giao dịch (cấu hình tham chiếu: phí + thuế 0,4 điểm/vòng lệnh)",
-      en: "Gross of fees (reference config: 0.4 points fee + tax per round trip)",
+      en: "Before transaction fees (reference: 0.4 points in fees and tax per completed trade)",
     },
     slippageNote: {
-      vi: "Chưa trừ trượt giá (cấu hình tham chiếu: 0,2 điểm mỗi chiều)",
-      en: "Gross of slippage (reference config: 0.2 points per side)",
+      vi: "Chưa trừ chênh lệch giá khi khớp lệnh (mức tham chiếu: 0,2 điểm mỗi chiều)",
+      en: "Before the difference between expected and executed price (reference: 0.2 points per side)",
     },
     splitNote: {
-      vi: "Huấn luyện 2018–2023, năm 2024 niêm phong hoàn toàn khỏi quá trình huấn luyện và tinh chỉnh",
-      en: "Trained on 2018–2023; 2024 sealed from both training and tuning",
+      vi: "Mô hình chỉ học từ dữ liệu 2018–2023. Dữ liệu năm 2024 được giữ riêng để kiểm tra sau khi mô hình đã hoàn tất.",
+      en: "The model learned only from 2018–2023 data. The year 2024 was kept separate for the final test.",
     },
     modelVersion: "brain-2026-07-02",
     codeVersion: "pre-2026-07-04",
-    seedNote: { vi: "Một hạt giống", en: "Single seed" },
+    seedNote: { vi: "Một lần chạy", en: "One run" },
     summary: {
-      vi: "Năm kiểm định ngoài mẫu đầu tiên của Model Modus, chạy trên dữ liệu chưa từng được dùng để huấn luyện hay tinh chỉnh.",
-      en: "Model Modus's first out-of-sample validation year, run on data never used for training or tuning.",
+      vi: "Lần đầu Model Modus được thử trên một năm dữ liệu hoàn toàn chưa dùng để xây dựng hoặc điều chỉnh mô hình.",
+      en: "The first test of Model Modus on a full year of data that was not used to build or adjust the model.",
     },
     caveats: withCommon({
-      vi: ["Kết quả của một hạt giống duy nhất — chưa phản ánh độ phân tán giữa các lần khởi tạo."],
-      en: ["A single-seed result — it does not capture dispersion across initialisations."],
+      vi: ["Kết quả chỉ đến từ một lần chạy, nên chưa cho biết mô hình có ổn định khi chạy lại hay không."],
+      en: ["This result comes from one run, so it does not show whether repeated runs would be stable."],
     }),
   },
   {
     slug: "vn30f1m-walk-forward",
     name: {
-      vi: "Model Modus — Walk-forward 2024–2026",
-      en: "Model Modus — Walk-forward 2024–2026",
+      vi: "Model Modus: Thử lần lượt từng năm 2024–2026",
+      en: "Model Modus: Year-by-year Test 2024–2026",
     },
     systemSlug: "model-modus",
     dataset: "walkForward",
     resultType: "walk_forward",
     asset: "VN30F1M",
-    timeframe: "M5",
+    timeframe: "5 phút",
     benchmark: {
-      vi: "Không có — chuỗi benchmark chưa được xuất cùng lần chạy",
-      en: "None — no benchmark series was exported with this run",
+      vi: "Chưa có dữ liệu của phương án đầu tư dùng để so sánh",
+      en: "No comparison investment data was available",
     },
     periodStart: "2024-01-02",
     periodEnd: "2026-06-30",
     feesNote: {
       vi: "Chưa trừ phí giao dịch (cấu hình tham chiếu: phí + thuế 0,4 điểm/vòng lệnh)",
-      en: "Gross of fees (reference config: 0.4 points fee + tax per round trip)",
+      en: "Before transaction fees (reference: 0.4 points in fees and tax per completed trade)",
     },
     slippageNote: {
-      vi: "Chưa trừ trượt giá (cấu hình tham chiếu: 0,2 điểm mỗi chiều)",
-      en: "Gross of slippage (reference config: 0.2 points per side)",
+      vi: "Chưa trừ chênh lệch giá khi khớp lệnh (mức tham chiếu: 0,2 điểm mỗi chiều)",
+      en: "Before the difference between expected and executed price (reference: 0.2 points per side)",
     },
     splitNote: {
-      vi: "Walk-forward neo gốc: mỗi fold huấn luyện lại từ 2018 đến năm liền trước rồi kiểm định trên năm kế tiếp (2024, 2025, 2026); mô hình nhận diện trạng thái và biến động cũng khớp lại theo mốc từng fold",
-      en: "Anchored walk-forward: each fold retrains from 2018 up to the prior year, then tests the next year (2024, 2025, 2026); regime and volatility models are refit at each fold cutoff",
+      vi: "Mỗi năm được kiểm tra riêng. Mô hình chỉ học từ dữ liệu năm 2018 đến hết năm liền trước, sau đó mới được thử trên năm kế tiếp. Cách làm này mô phỏng đúng tình huống không biết trước tương lai.",
+      en: "Each year is tested separately. The model learns from 2018 through the previous year, then is tested on the next year. This mirrors a situation where future data is not available.",
     },
     modelVersion: "brain-2026-07-02",
     codeVersion: "pre-2026-07-04",
-    seedNote: { vi: "Một hạt giống (100)", en: "Single seed (100)" },
+    seedNote: { vi: "Một lần chạy (mã 100)", en: "One run (code 100)" },
     summary: {
-      vi: "Kiểm định trượt theo thời gian trên ba năm liên tiếp, mỗi năm được đánh giá bằng mô hình chỉ biết dữ liệu trước đó.",
-      en: "Rolling-in-time validation across three consecutive years, each evaluated by a model that only saw earlier data.",
+      vi: "Thử nghiệm trên ba năm liên tiếp. Ở mỗi năm, mô hình chỉ được biết dữ liệu của những năm trước.",
+      en: "A test over three consecutive years. For each year, the model only knew data from earlier years.",
     },
     caveats: withCommon({
       vi: [
-        "Fold 2026 chỉ có dữ liệu nửa năm (đến 30/06/2026) với 13 lệnh và kết quả âm — quá ít để kết luận.",
-        "Kết quả gộp ba fold chịu ảnh hưởng lớn từ năm 2025; không nên đọc như hiệu suất kỳ vọng hằng năm.",
+        "Giai đoạn năm 2026 chỉ có dữ liệu đến 30/06/2026, gồm 13 lệnh và cho kết quả âm. Số lệnh này chưa đủ để đưa ra kết luận.",
+        "Kết quả chung của ba giai đoạn chịu ảnh hưởng lớn từ năm 2025, vì vậy không nên được hiểu là mức lợi suất kỳ vọng hằng năm.",
       ],
       en: [
-        "The 2026 fold covers only half a year (through 30 June 2026) with 13 trades and a negative result — far too few to conclude anything.",
+        "The 2026 period covers only half a year, through 30 June 2026. It contains 13 trades and a negative result, which is too little evidence for a conclusion.",
         "The combined figure is dominated by 2025; it should not be read as an expected annual return.",
       ],
     }),
@@ -161,48 +161,48 @@ export const STRATEGIES: StrategyConfig[] = [
   {
     slug: "vn30f1m-multiseed-test",
     name: {
-      vi: "Model Modus — Test 2025–2026 (50 hạt giống)",
-      en: "Model Modus — 2025–2026 Test (50 seeds)",
+      vi: "Model Modus: Thử nghiệm 2025–2026 (50 lần chạy)",
+      en: "Model Modus: 2025–2026 Test (50 runs)",
     },
     systemSlug: "model-modus",
     dataset: "multiseed",
     resultType: "backtest",
     asset: "VN30F1M",
-    timeframe: "M5",
+    timeframe: "5 phút",
     benchmark: {
-      vi: "Không có — chuỗi benchmark chưa được xuất cùng lần chạy",
-      en: "None — no benchmark series was exported with this run",
+      vi: "Chưa có dữ liệu của phương án đầu tư dùng để so sánh",
+      en: "No comparison investment data was available",
     },
     periodStart: "2025-01-02",
     periodEnd: "2026-06-30",
     feesNote: {
       vi: "Kết quả gốc chưa trừ phí; bảng độ nhạy đo ở các mức 0,0–0,5 điểm/lệnh",
-      en: "Headline figures are gross of fees; the sensitivity table covers 0.0–0.5 points per trade",
+      en: "Main figures exclude fees; the cost table shows levels from 0.0 to 0.5 points per trade",
     },
     slippageNote: {
-      vi: "Trượt giá gộp chung trong bảng độ nhạy chi phí",
-      en: "Slippage is folded into the same cost-sensitivity table",
+      vi: "Chênh lệch giá khi khớp lệnh được tính chung trong bảng ảnh hưởng của chi phí",
+      en: "The difference between expected and executed price is included in the same cost table",
     },
     splitNote: {
-      vi: "Huấn luyện 2018–2024; bộ test 2025–2026 được mở đúng một lần sau khi mô hình đã đóng băng ngày 02/07/2026",
-      en: "Trained on 2018–2024; the 2025–2026 test set was opened exactly once after the model was frozen on 2 July 2026",
+      vi: "Mô hình học từ dữ liệu 2018–2024. Dữ liệu 2025–2026 chỉ được mở để kiểm tra một lần sau khi mô hình đã ngừng điều chỉnh vào ngày 02/07/2026.",
+      en: "The model learned from 2018–2024 data. The 2025–2026 data was used once for testing after model adjustments stopped on 2 July 2026.",
     },
     modelVersion: "brain-2026-07-02",
     codeVersion: "pre-2026-07-04",
-    seedNote: { vi: "50 hạt giống", en: "50 seeds" },
+    seedNote: { vi: "50 lần chạy", en: "50 runs" },
     summary: {
-      vi: "Phân phối kết quả qua 50 hạt giống khởi tạo trên bộ test niêm phong, kèm khoảng tin cậy bootstrap và độ nhạy theo chi phí giao dịch.",
-      en: "The distribution of outcomes across 50 initialisation seeds on the sealed test set, with bootstrap confidence intervals and transaction-cost sensitivity.",
+      vi: "So sánh 50 lần chạy trên cùng bộ dữ liệu để xem kết quả có ổn định hay không, đồng thời đo ảnh hưởng của chi phí giao dịch.",
+      en: "A comparison of 50 runs on the same test data to see whether results are stable and how transaction costs affect them.",
     },
     caveats: withCommon({
       vi: [
-        "Bộ test chỉ được mở một lần; mọi lần đọc thêm sẽ làm mất tính niêm phong của nó.",
-        "Hướng giao dịch không ổn định giữa các hạt giống: 45/50 hạt thiên về vị thế mua, 5/50 thiên về bán — nhóm nghiên cứu đang xử lý bằng hướng tổ hợp nhiều hạt giống.",
+        "Bộ dữ liệu kiểm tra chỉ được sử dụng một lần. Nếu tiếp tục xem kết quả để điều chỉnh mô hình, lần kiểm tra này sẽ không còn độc lập.",
+        "Hướng giao dịch chưa ổn định giữa các lần chạy: 45/50 lần nghiêng về mua và 5/50 lần nghiêng về bán. Nhóm nghiên cứu đang thử cách kết hợp nhiều lần chạy.",
         "Giai đoạn đánh giá chỉ dài 1,4 năm và bao gồm nửa năm 2026 khuyết dữ liệu.",
       ],
       en: [
-        "The test set was opened once; every additional look erodes its sealed status.",
-        "Trade direction is unstable across seeds: 45 of 50 lean long and 5 lean short — the research team is addressing this with a multi-seed ensemble.",
+        "The test data was used once. Repeatedly checking it while adjusting the model would make the test less independent.",
+        "Trade direction is not stable across runs: 45 of 50 favour buying and 5 favour selling. The research team is testing a way to combine multiple runs.",
         "The evaluation window is only 1.4 years and includes a half-complete 2026.",
       ],
     }),

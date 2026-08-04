@@ -8,7 +8,7 @@ import { SkeletonLoader } from "@/components/states/skeleton-loader";
 import { useAuth } from "@/lib/auth/auth-context";
 
 /**
- * Gates members-only model content on the detail page. UI-level only —
+ * Gates members-only model content on the detail page. UI-level only.
  * once the backend exists, this check belongs on the server.
  */
 export function MemberGate({
@@ -33,7 +33,7 @@ export function MemberGate({
   if (status === "authenticated") return <>{children}</>;
 
   return (
-    <section className="flex flex-col items-center border border-border bg-surface px-6 py-16 text-center">
+    <section className="flex flex-col items-center rounded-lg border border-border bg-surface px-6 py-16 text-center shadow-sm">
       <span className="flex size-12 items-center justify-center rounded-full border border-border bg-background">
         <Lock className="size-5" aria-hidden="true" />
       </span>
