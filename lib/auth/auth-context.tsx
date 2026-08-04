@@ -4,18 +4,26 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useState,
   useSyncExternalStore,
 } from "react";
 
+import { ApiError, apiFetch, apiPost, usingBackend } from "@/lib/api/fetcher";
+
 /**
- * Mock authentication for the MVP. There is no backend yet.
+ * Authentication.
  *
- * The session lives in localStorage and only carries a display name and
- * email; credentials are never stored or verified. This gates the UI
- * only: locked model content is still delivered to the browser. When the
- * real API arrives, replace signIn/signUp with calls to it and move the
- * gating to the server.
+ * Two modes, chosen by whether the site is wired to a backend:
+ *
+ * - **API mode** (NEXT_PUBLIC_API_BASE_URL set): real accounts. The
+ *   session lives in httpOnly cookies the browser never exposes to
+ *   scripts, so there is nothing to read here — the current user comes
+ *   from `GET /auth/me`.
+ * - **Offline mode** (no base URL): the previous localStorage stand-in,
+ *   kept so the site can still be demonstrated without running the
+ *   backend. Nothing is verified in this mode.
  */
 
 const STORAGE_KEY = "qp.auth";
@@ -27,15 +35,31 @@ export interface AuthUser {
 
 type AuthStatus = "loading" | "authenticated" | "anonymous";
 
+interface SignUpInput {
+  name: string;
+  email: string;
+  password: string;
+  locale: string;
+  consent: true;
+}
+
 interface AuthContextValue {
   user: AuthUser | null;
   status: AuthStatus;
-  signIn: (input: { email: string }) => Promise<void>;
-  signUp: (input: { name: string; email: string }) => Promise<void>;
-  signOut: () => void;
+  /** True when accounts are real; false in the offline stand-in. */
+  backed: boolean;
+  signIn: (input: { email: string; password: string }) => Promise<void>;
+  signUp: (input: SignUpInput) => Promise<void>;
+  signOut: () => void | Promise<void>;
 }
 
-/* --- localStorage as an external store ------------------------------- */
+interface ApiUser {
+  user: { id: string; email: string; name: string; locale: string };
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+/* --- Offline mode: localStorage as an external store ------------------ */
 
 const listeners = new Set<() => void>();
 
@@ -45,7 +69,6 @@ function emitChange() {
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  // Writes from other tabs
   const onStorage = (e: StorageEvent) => {
     if (e.key === STORAGE_KEY) listener();
   };
@@ -56,14 +79,9 @@ function subscribe(listener: () => void) {
   };
 }
 
-/** Raw string keeps snapshot identity stable between renders. */
-function getSnapshot() {
-  return window.localStorage.getItem(STORAGE_KEY);
-}
-
+const getSnapshot = () => window.localStorage.getItem(STORAGE_KEY);
 const getServerSnapshot = () => null;
 
-/** False during SSR and hydration, true afterwards. */
 const subscribeToNothing = () => () => {};
 const alwaysTrue = () => true;
 const alwaysFalse = () => false;
@@ -83,11 +101,75 @@ function nameFromEmail(email: string) {
   return local.charAt(0).toUpperCase() + local.slice(1);
 }
 
-/* --- Provider -------------------------------------------------------- */
-
-const AuthContext = createContext<AuthContextValue | null>(null);
+/* --- Provider --------------------------------------------------------- */
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  return usingBackend ? (
+    <ApiAuthProvider>{children}</ApiAuthProvider>
+  ) : (
+    <OfflineAuthProvider>{children}</OfflineAuthProvider>
+  );
+}
+
+function ApiAuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [status, setStatus] = useState<AuthStatus>("loading");
+
+  // The session cookie is httpOnly, so the only way to know who is signed
+  // in is to ask the server
+  useEffect(() => {
+    let cancelled = false;
+    apiFetch<ApiUser>("/api/v1/auth/me")
+      .then((data) => {
+        if (cancelled) return;
+        setUser({ name: data.user.name, email: data.user.email });
+        setStatus("authenticated");
+      })
+      .catch(() => {
+        if (!cancelled) setStatus("anonymous");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const signIn = useCallback(
+    async ({ email, password }: { email: string; password: string }) => {
+      const data = await apiPost<ApiUser>("/api/v1/auth/login", {
+        email,
+        password,
+      });
+      setUser({ name: data.user.name, email: data.user.email });
+      setStatus("authenticated");
+    },
+    []
+  );
+
+  const signUp = useCallback(async (input: SignUpInput) => {
+    const data = await apiPost<ApiUser>("/api/v1/auth/register", input);
+    setUser({ name: data.user.name, email: data.user.email });
+    setStatus("authenticated");
+  }, []);
+
+  const signOut = useCallback(async () => {
+    try {
+      await apiPost("/api/v1/auth/logout");
+    } catch {
+      // Even if the call fails the local session must end
+    }
+    setUser(null);
+    setStatus("anonymous");
+  }, []);
+
+  const value = useMemo(
+    () => ({ user, status, backed: true, signIn, signUp, signOut }),
+    [user, status, signIn, signUp, signOut]
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+function OfflineAuthProvider({ children }: { children: React.ReactNode }) {
   const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const hydrated = useSyncExternalStore(
     subscribeToNothing,
@@ -108,17 +190,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signIn = useCallback(
-    async ({ email }: { email: string }) => {
-      // Simulated round-trip so the form's pending state is visible
-      await new Promise((r) => setTimeout(r, 600));
+    async ({ email }: { email: string; password: string }) => {
+      await new Promise((r) => setTimeout(r, 400));
       persist({ name: nameFromEmail(email), email });
     },
     [persist]
   );
 
   const signUp = useCallback(
-    async ({ name, email }: { name: string; email: string }) => {
-      await new Promise((r) => setTimeout(r, 600));
+    async ({ name, email }: SignUpInput) => {
+      await new Promise((r) => setTimeout(r, 400));
       persist({ name, email });
     },
     [persist]
@@ -130,7 +211,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, status, signIn, signUp, signOut }),
+    () => ({ user, status, backed: false, signIn, signUp, signOut }),
     [user, status, signIn, signUp, signOut]
   );
 
@@ -141,4 +222,14 @@ export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
   return ctx;
+}
+
+/** Maps an API failure to a message key the forms already carry. */
+export function authErrorKey(error: unknown): string {
+  if (error instanceof ApiError) {
+    if (error.status === 401) return "invalidCredentials";
+    if (error.status === 409) return "emailTaken";
+    if (error.status === 429) return "rateLimited";
+  }
+  return "generic";
 }

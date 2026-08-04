@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { featuredModels, modelCount } from "@/config/models";
 import { strategyCount } from "@/config/strategies";
 import { Link } from "@/i18n/navigation";
+import { usingMockData } from "@/lib/runtime-mode";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { MetricCounter } from "@/components/home/metric-counter";
@@ -78,7 +79,9 @@ export async function ResearchSystems() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-6 text-xs text-dim">{tc("mockNotice")}</p>
+        {usingMockData && (
+          <p className="mt-6 text-xs text-dim">{tc("mockNotice")}</p>
+        )}
       </div>
     </section>
   );

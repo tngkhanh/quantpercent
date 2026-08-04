@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Brand } from "@/components/brand";
+import { usingMockData } from "@/lib/runtime-mode";
 
 const NAV_LINKS = [
   { key: "market", href: "/market-intelligence" },
@@ -74,10 +74,13 @@ export async function Footer() {
           <p className="max-w-3xl text-xs leading-relaxed text-white/45">
             {t("disclaimer")}
           </p>
-          <p className="mt-3 max-w-3xl text-xs leading-relaxed text-white/45">
-            {tCommon("mockNotice")}
-          </p>
-          <p className="mt-6 text-xs text-white/45">
+          {/* Only true while the site serves fabricated market data */}
+          {usingMockData && (
+            <p className="mt-3 max-w-3xl text-xs leading-relaxed text-dim">
+              {tCommon("mockNotice")}
+            </p>
+          )}
+          <p className="mt-6 text-xs text-dim">
             {t("copyright", { year: new Date().getFullYear() })}
           </p>
         </div>

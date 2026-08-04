@@ -62,7 +62,23 @@ Giả lập trạng thái UI (spec §16.4) bằng query hoặc env:
 MOCK_STATE=error npm run dev                 # áp dụng toàn cục
 ```
 
-Chuyển sang backend thật: set `NEXT_PUBLIC_API_BASE_URL=https://api.quantpercent.com` — client chỉ gọi qua `lib/api/fetcher.ts`.
+## Hai chế độ chạy
+
+Website chạy được ở hai chế độ, quyết định bởi đúng một biến:
+
+| `NEXT_PUBLIC_API_BASE_URL` | Chế độ | Dữ liệu | Tài khoản |
+|---|---|---|---|
+| để trống | **Ngoại tuyến** | mock API trong `app/api/v1/*` | giả lập, lưu trong trình duyệt |
+| `http://localhost:8000` | **Backend thật** | từ quantpercentBE | tài khoản thật, khoá model members-only thật |
+
+Chế độ ngoại tuyến giữ nguyên để demo giao diện mà không cần dựng backend — không xoá thư mục mock.
+
+**Hai lớp bảo vệ để mock không bị nhầm thành dữ liệu thật:**
+
+1. Ở chế độ ngoại tuyến, trang Market Intelligence và Models có **dải cảnh báo màu** ghi rõ mọi số liệu thị trường là giả lập; nhãn dưới mỗi khối dữ liệu ghi "MINH HỌA". Khi nối backend, các nhãn này tự chuyển thành "DỮ LIỆU THỊ TRƯỜNG" và dải cảnh báo biến mất — nhãn bám theo chế độ, không gắn cứng.
+2. `npm run build` (production) sẽ **báo lỗi và dừng** nếu thiếu `NEXT_PUBLIC_API_BASE_URL`, để không thể vô tình triển khai bản phục vụ số liệu giả. Bản demo cố ý thì dùng `ALLOW_MOCK_PRODUCTION_BUILD=1`.
+
+Hướng dẫn dựng đủ ba tầng (database → backend → website): xem `RUNBOOK.md` trong repo `quantpercentBE`.
 
 ## Thêm một mô hình mới
 

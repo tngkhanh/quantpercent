@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { apiPost, usingBackend } from "@/lib/api/fetcher";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,6 +16,7 @@ interface FormValues {
 
 export function ForgotPasswordForm() {
   const t = useTranslations("auth");
+  const locale = useLocale();
   const [sent, setSent] = useState(false);
 
   const {
@@ -23,10 +25,17 @@ export function ForgotPasswordForm() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ defaultValues: { email: "" } });
 
-  const onSubmit = async () => {
-    // No backend yet. Simulate the request, then show the same
-    // confirmation regardless of whether the address exists.
-    await new Promise((r) => setTimeout(r, 600));
+  const onSubmit = async ({ email }: FormValues) => {
+    try {
+      if (usingBackend) {
+        await apiPost("/api/v1/auth/forgot-password", { email, locale });
+      } else {
+        await new Promise((r) => setTimeout(r, 400));
+      }
+    } catch {
+      // Deliberately swallowed: the confirmation must not reveal whether
+      // the address exists, and a failed send is retried by the user
+    }
     setSent(true);
   };
 

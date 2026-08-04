@@ -8,7 +8,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useAuth } from "@/lib/auth/auth-context";
+import { authErrorKey, useAuth } from "@/lib/auth/auth-context";
 import { FieldError, safeNext } from "@/components/auth/form-utils";
 
 interface FormValues {
@@ -22,7 +22,7 @@ export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = safeNext(searchParams.get("next"));
-  const [failed, setFailed] = useState(false);
+  const [errorKey, setErrorKey] = useState<string | null>(null);
 
   const {
     register,
@@ -30,13 +30,13 @@ export function LoginForm() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ defaultValues: { email: "", password: "" } });
 
-  const onSubmit = async ({ email }: FormValues) => {
-    setFailed(false);
+  const onSubmit = async ({ email, password }: FormValues) => {
+    setErrorKey(null);
     try {
-      await signIn({ email });
+      await signIn({ email, password });
       router.replace(next);
-    } catch {
-      setFailed(true);
+    } catch (error) {
+      setErrorKey(authErrorKey(error));
     }
   };
 
@@ -84,9 +84,9 @@ export function LoginForm() {
         <FieldError message={errors.password?.message} />
       </div>
 
-      {failed && (
+      {errorKey && (
         <p role="alert" className="text-sm text-negative">
-          {t("error")}
+          {t(`errors.${errorKey}`)}
         </p>
       )}
 

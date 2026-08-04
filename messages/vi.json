@@ -48,6 +48,14 @@
     "forgotPassword": {
       "title": "Quên mật khẩu",
       "description": "Khôi phục quyền truy cập tài khoản Quant Percent của bạn."
+    },
+    "resetPassword": {
+      "title": "Đặt lại mật khẩu",
+      "description": "Tạo mật khẩu mới cho tài khoản Quant Percent."
+    },
+    "verifyEmail": {
+      "title": "Xác thực email",
+      "description": "Xác thực địa chỉ email cho tài khoản Quant Percent."
     }
   },
   "nav": {
@@ -74,9 +82,10 @@
     "copyright": "© {year} Quant Percent. Bảo lưu mọi quyền."
   },
   "common": {
-    "mockNotice": "Dữ liệu tại mục Phân tích thị trường hiện dùng để minh họa giao diện. Kết quả tại mục Mô hình và Hiệu suất được lấy từ báo cáo nghiên cứu, có ghi rõ nguồn và giới hạn.",
+    "mockNotice": "CẢNH BÁO: website đang chạy ở chế độ minh họa. Toàn bộ số liệu thị trường trên trang là dữ liệu giả lập phục vụ phát triển giao diện, không phải giá và trạng thái thị trường thật. Riêng mục Hiệu suất là kết quả nghiên cứu thật, có ghi rõ nguồn và giới hạn.",
     "illustrative": "Minh họa",
     "researchOutput": "Kết quả nghiên cứu",
+    "marketData": "Dữ liệu thị trường",
     "dataState": {
       "loading": "Đang tải dữ liệu…",
       "error": "Không tải được dữ liệu. Vui lòng thử lại.",
@@ -592,6 +601,20 @@
       "sent": "Đây là bản thử nghiệm nên chưa có email khôi phục nào được gửi.",
       "backToLogin": "Quay lại đăng nhập"
     },
+    "reset": {
+      "title": "Đặt lại mật khẩu",
+      "description": "Nhập mật khẩu mới cho tài khoản của bạn.",
+      "submit": "Đặt mật khẩu mới",
+      "submitting": "Đang lưu…",
+      "done": "Mật khẩu đã được cập nhật. Mọi phiên đăng nhập cũ đã bị thu hồi — vui lòng đăng nhập lại.",
+      "requestNew": "Gửi lại liên kết đặt lại mật khẩu"
+    },
+    "verify": {
+      "title": "Xác thực email",
+      "description": "Đang xác thực địa chỉ email của bạn.",
+      "done": "Email đã được xác thực. Cảm ơn bạn.",
+      "continue": "Xem các mô hình"
+    },
     "fields": {
       "name": "Họ tên",
       "email": "Email",
@@ -608,6 +631,14 @@
       "confirmRequired": "Vui lòng xác nhận mật khẩu",
       "confirmMismatch": "Mật khẩu xác nhận không khớp",
       "consentRequired": "Bạn cần đồng ý để tạo tài khoản"
+    },
+    "errors": {
+      "generic": "Không thể xử lý yêu cầu. Vui lòng thử lại.",
+      "invalidCredentials": "Email hoặc mật khẩu không đúng.",
+      "emailTaken": "Email này đã được đăng ký. Bạn hãy đăng nhập hoặc dùng chức năng quên mật khẩu.",
+      "rateLimited": "Bạn thử quá nhiều lần. Vui lòng đợi vài phút rồi thử lại.",
+      "invalidToken": "Liên kết không hợp lệ hoặc đã hết hạn. Vui lòng yêu cầu liên kết mới.",
+      "noBackend": "Website đang chạy ở chế độ ngoại tuyến nên chưa kết nối máy chủ tài khoản."
     },
     "error": "Không thể xử lý yêu cầu. Vui lòng thử lại."
   },

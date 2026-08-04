@@ -48,6 +48,14 @@
     "forgotPassword": {
       "title": "Forgot password",
       "description": "Recover access to your Quant Percent account."
+    },
+    "resetPassword": {
+      "title": "Reset password",
+      "description": "Set a new password for your Quant Percent account."
+    },
+    "verifyEmail": {
+      "title": "Verify email",
+      "description": "Verify the email address on your Quant Percent account."
     }
   },
   "nav": {
@@ -74,9 +82,10 @@
     "copyright": "© {year} Quant Percent. All rights reserved."
   },
   "common": {
-    "mockNotice": "The Market Analysis section currently uses illustrative data. Models and Performance use published research results with sources and limitations stated.",
+    "mockNotice": "WARNING: this site is running in demonstration mode. Every market figure shown is fabricated for interface development and is not real market data. The Performance section is different: it carries real research results, with sources and limitations stated.",
     "illustrative": "Illustrative",
     "researchOutput": "Research output",
+    "marketData": "Market data",
     "dataState": {
       "loading": "Loading data…",
       "error": "Failed to load data. Please try again.",
@@ -592,6 +601,20 @@
       "sent": "This is a prototype, so no recovery email has been sent.",
       "backToLogin": "Back to sign in"
     },
+    "reset": {
+      "title": "Reset password",
+      "description": "Enter a new password for your account.",
+      "submit": "Set new password",
+      "submitting": "Saving…",
+      "done": "Your password has been updated. All previous sessions were revoked — please sign in again.",
+      "requestNew": "Send a new reset link"
+    },
+    "verify": {
+      "title": "Verify email",
+      "description": "Verifying your email address.",
+      "done": "Your email is verified. Thank you.",
+      "continue": "Browse the models"
+    },
     "fields": {
       "name": "Full name",
       "email": "Email",
@@ -608,6 +631,14 @@
       "confirmRequired": "Please confirm your password",
       "confirmMismatch": "Passwords do not match",
       "consentRequired": "You must agree to create an account"
+    },
+    "errors": {
+      "generic": "Could not process your request. Please try again.",
+      "invalidCredentials": "Incorrect email or password.",
+      "emailTaken": "That email is already registered. Sign in instead, or reset your password.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "invalidToken": "This link is invalid or has expired. Please request a new one.",
+      "noBackend": "The site is running in offline mode and is not connected to the account server."
     },
     "error": "Could not process your request. Please try again."
   },
